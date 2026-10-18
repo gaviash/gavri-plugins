@@ -78,3 +78,13 @@ enabled = true
 
 [tui]
 screen_reader_detection_done = true
+
+[mcp_servers.rea]
+command = "cmd.exe"
+args = [ "/d", "/c", "npx", "-y", "rea-agents@6.5.0", "mcp" ]
+startup_timeout_sec = 30
+
+[mcp_servers.rea.env]
+GHIDRA_INSTALL_DIR = "C:\\Users\\gavri\\tools\\ghidra_12.1.4_PUBLIC"
+JAVA_HOME = "C:\\Program Files\\Java\\jdk-25"
+REA_JADX_MCP_JAR = "C:\\Users\\gavri\\.local\\share\\rea\\android\\jadx-headless-mcp-0.7.1-all.jar"

@@ -126,6 +126,11 @@
       "path": "plugins/personal-skills/skills/remotion-to-hyperframes"
     },
     {
+      "name": "reverse-engineer-anything",
+      "restore_to": ".agents/skills/reverse-engineer-anything",
+      "path": "plugins/personal-skills/skills/reverse-engineer-anything"
+    },
+    {
       "name": "slideshow",
       "restore_to": ".agents/skills/slideshow",
       "path": "plugins/personal-skills/skills/slideshow"

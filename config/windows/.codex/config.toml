@@ -196,3 +196,13 @@ trusted_hash = "sha256:5b2c1dfa8c7ecc5e8881c8e69479f65d46ed727e0bc5b8e7b4553cee9
 
 [hooks.state."watch@claude-video:hooks/hooks.json:session_start:0:0"]
 trusted_hash = "sha256:bc5ae8b35f547b94bdcc54235e836eb39b2fa30584c69f3cd3766a650232bfae"
+
+[mcp_servers.rea]
+command = "cmd.exe"
+args = [ "/d", "/c", "npx", "-y", "rea-agents@6.5.0", "mcp" ]
+startup_timeout_sec = 30
+
+[mcp_servers.rea.env]
+GHIDRA_INSTALL_DIR = "C:\\Users\\gavri\\tools\\ghidra_12.1.4_PUBLIC"
+JAVA_HOME = "C:\\Program Files\\Java\\jdk-25"
+REA_JADX_MCP_JAR = "C:\\Users\\gavri\\.local\\share\\rea\\android\\jadx-headless-mcp-0.7.1-all.jar"

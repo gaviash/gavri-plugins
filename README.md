@@ -60,7 +60,7 @@ Une archive `humanizer.zip` est créée comme artefact du workflow de vérificat
 
 ## Sauvegarde de la configuration personnelle
 
-Export du 18 octobre 2026 : **29 skills personnels**, **5 skills système** et **23 plugins sauvegardés** avec leurs fichiers et leurs versions présentes. Humanizer est dans son plugin dédié ; les 28 autres skills sont dans **Gavri — Skills personnels**. L'inventaire précise les chemins et l'état d'activation connu ; les anciens dossiers de versions vides sont ignorés.
+Export du 18 octobre 2026 : **30 skills personnels**, **5 skills système** et **23 plugins sauvegardés** avec leurs fichiers et leurs versions présentes. Humanizer est dans son plugin dédié ; les 29 autres skills sont dans **Gavri — Skills personnels**. L'inventaire précise les chemins et l'état d'activation connu ; les anciens dossiers de versions vides sont ignorés.
 
 | Chemin | Contenu |
 | --- | --- |
