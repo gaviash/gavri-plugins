@@ -1,0 +1,61 @@
+{
+  "exported_at": "2026-10-18",
+  "settings_file": "claude/settings.json -> ~/.claude/settings.json",
+  "marketplaces": [
+    { "name": "claude-plugins-official", "repo": "anthropics/claude-plugins-official", "note": "built in, no need to add" },
+    { "name": "ponytail", "repo": "DietrichGebert/ponytail" },
+    { "name": "humanizer", "repo": "blader/humanizer" },
+    { "name": "claude-video", "repo": "bradautomates/claude-video" },
+    { "name": "apify", "repo": "apify/apify-claude-code-plugin" },
+    { "name": "hyperframes", "repo": "heygen-com/hyperframes" }
+  ],
+  "plugins": [
+    { "id": "skill-creator@claude-plugins-official", "version": "ea10b213686c" },
+    { "id": "frontend-design@claude-plugins-official", "version": "ea10b213686c" },
+    { "id": "superpowers@claude-plugins-official", "version": "7.0.0", "hooks": ["SessionStart"] },
+    { "id": "ponytail@ponytail", "version": "5.3.2", "hooks": ["SessionStart", "SubagentStart", "UserPromptSubmit"], "user_config": "defaults (ledger=true, no webhook)" },
+    { "id": "humanizer@humanizer", "version": "3.1.0" },
+    { "id": "watch@claude-video", "version": "0.3.2", "hooks": ["SessionStart"], "requires": ["python>=3.10", "ffmpeg", "yt-dlp", "deno"] },
+    { "id": "apify@apify", "version": "1.0.2", "requires": ["apify-cli"], "auth": "/mcp -> plugin:apify:apify -> Authenticate (OAuth)" },
+    { "id": "hyperframes@hyperframes", "version": "0.8.169", "requires": ["node>=22", "ffmpeg", "chrome"] }
+  ],
+  "user_hooks": [],
+  "skills": [
+    { "name": "find-skills", "path": "~/.claude/skills/find-skills", "install": "npx skills add https://github.com/vercel-labs/skills --skill find-skills -g -a claude-code --copy -y" },
+    { "name": "reverse-engineer-anything", "path": "~/.claude/skills/reverse-engineer-anything", "install": "installed by `npx rea-agents setup --client claude_code --yes` (see mcp_servers.rea)" },
+    { "name": "playwright", "path": "~/.claude/skills/playwright", "install": "copy plugins/personal-skills/skills/playwright from this repo (main branch); in SKILL.md and references/cli.md replace CODEX_HOME/.codex with CLAUDE_HOME/.claude; delete agents/openai.yaml" },
+    { "name": "frontend", "path": "~/.claude/skills/frontend", "install": "copy plugins/personal-skills/skills/frontend from this repo (main branch); personal skill, no upstream" }
+  ],
+  "mcp_servers": [
+    {
+      "name": "rea",
+      "scope": "user",
+      "install": "npx -y rea-agents setup --client claude_code --yes",
+      "env": ["GHIDRA_INSTALL_DIR", "JAVA_HOME", "REA_JADX_MCP_JAR"],
+      "note": "set the env vars before running setup so it writes them into the registration"
+    },
+    {
+      "name": "pdfcraft",
+      "scope": "user",
+      "install": "claude mcp add -s user pdfcraft -- \"C:\\Program Files\\PdfCraft\\pdfcraft-cli.exe\" mcp --root <HOME> --compact",
+      "note": "requires the PdfCraft desktop app (pdfcraft-cli.exe); skip if not installed"
+    }
+  ],
+  "system_dependencies": [
+    { "name": "Node.js", "version": ">=22", "install": "winget install OpenJS.NodeJS.LTS" },
+    { "name": "Python", "version": ">=3.10", "install": "winget install Python.Python.3.12" },
+    { "name": "FFmpeg", "install": "winget install Gyan.FFmpeg" },
+    { "name": "yt-dlp", "install": "winget install yt-dlp.yt-dlp (also pulls Deno)" },
+    { "name": "Deno", "install": "winget install DenoLand.Deno" },
+    { "name": "apify-cli", "install": "npm install -g apify-cli && apify login" },
+    { "name": "JDK", "version": ">=21", "install": "winget install EclipseAdoptium.Temurin.21.JDK (Java 25 already present on this machine)" },
+    { "name": "Ghidra", "version": "12.1.4", "install": "download ghidra_12.1.4_PUBLIC_20260921.zip from NationalSecurityAgency/ghidra releases, check SHA-256 ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db, extract to ~/tools, set GHIDRA_INSTALL_DIR (user env)" },
+    { "name": "jadx-headless-mcp", "version": "0.7.1", "install": "download https://github.com/1013503897/jadx-headless-mcp/releases/download/v0.7.1/jadx-headless-mcp-0.7.1-all.jar to ~/.local/share/rea/android, check SHA-256 6e5eacf500b64292bfb73c49797c1958f6ee44646e43e868039ae7feb573ff75, set REA_JADX_MCP_JAR (user env)" }
+  ],
+  "not_exported": [
+    "~/.claude/settings.local.json (machine-specific permission allowlist; do not apply automatically)",
+    "~/.claude/skills/synced (skills synced from claude.ai, managed by the account)",
+    "~/.claude.json other than mcpServers (auth, history, project state)",
+    "OAuth sessions (Apify), API keys (GEMINI/GROQ/OPENAI for watch), plugin caches"
+  ]
+}

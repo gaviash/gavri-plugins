@@ -1,0 +1,51 @@
+{
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "enableWorkflows": true,
+  "enabledPlugins": {
+    "skill-creator@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true,
+    "superpowers@claude-plugins-official": true,
+    "ponytail@ponytail": true,
+    "humanizer@humanizer": true,
+    "watch@claude-video": true,
+    "apify@apify": true,
+    "hyperframes@hyperframes": true
+  },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "humanizer": {
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer"
+      }
+    },
+    "claude-video": {
+      "source": {
+        "source": "github",
+        "repo": "bradautomates/claude-video"
+      }
+    },
+    "apify": {
+      "source": {
+        "source": "github",
+        "repo": "apify/apify-claude-code-plugin"
+      }
+    },
+    "hyperframes": {
+      "source": {
+        "source": "github",
+        "repo": "heygen-com/hyperframes"
+      }
+    }
+  },
+  "language": "French",
+  "effortLevel": "medium",
+  "autoUpdatesChannel": "latest"
+}
