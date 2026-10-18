@@ -1,17 +1,67 @@
 {
   "name": "gavri-plugins",
-  "interface": { "displayName": "Gavri Plugins" },
+  "interface": {
+    "displayName": "Gavri Plugins"
+  },
   "plugins": [
     {
       "name": "humanizer",
-      "source": { "source": "local", "path": "./plugins/humanizer" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "source": {
+        "source": "local",
+        "path": "./plugins/humanizer"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
       "category": "Productivity"
     },
     {
       "name": "personal-skills",
-      "source": { "source": "local", "path": "./plugins/personal-skills" },
-      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "source": {
+        "source": "local",
+        "path": "./plugins/personal-skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "ponytail",
+      "source": {
+        "source": "local",
+        "path": "./vendor/plugins/ponytail/ponytail/5.3.2"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "apify",
+      "source": {
+        "source": "local",
+        "path": "./vendor/plugins/apify-plugins/apify/1.1.0"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "watch",
+      "source": {
+        "source": "local",
+        "path": "./vendor/plugins/claude-video/watch/0.3.2"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
       "category": "Productivity"
     }
   ]
