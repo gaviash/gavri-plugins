@@ -14,7 +14,8 @@ Instructions pour un agent Claude Code qui doit reproduire cette config sur une 
 4. **Skills** : suivre la commande `install` de chaque entrée de `skills`. Les skills `playwright` et `frontend` viennent de la branche `main` de ce dépôt.
 5. **Serveurs MCP** : suivre la commande `install` de chaque entrée de `mcp_servers`. Pour REA, définir d'abord `GHIDRA_INSTALL_DIR` et `REA_JADX_MCP_JAR`.
 6. **Connexions** (à faire par l'utilisateur) : `/mcp` → `plugin:apify:apify` → Authenticate, puis `apify login`. Les clés API facultatives de `watch` se règlent à sa première utilisation.
-7. Redémarrer Claude Code, puis vérifier avec `claude plugin list` et `claude mcp list`.
+7. **Extension VS Code** : fusionner [vscode-settings.json](vscode-settings.json) dans les réglages utilisateur de VS Code (`%APPDATA%\Code\User\settings.json` sous Windows), sans toucher aux autres clés. Ces réglages ne concernent que l'extension Claude Code ; le reste de la config est partagé avec la CLI.
+8. Redémarrer Claude Code, puis vérifier avec `claude plugin list` et `claude mcp list`.
 
 ## Règles
 

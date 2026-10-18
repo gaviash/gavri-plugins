@@ -1,0 +1,6 @@
+{
+  "claudeCode.preferredLocation": "panel",
+  "claudeCode.useTerminal": true,
+  "claudeCode.hideOnboarding": true,
+  "claudeCode.allowDangerouslySkipPermissions": true
+}
