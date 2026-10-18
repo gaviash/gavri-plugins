@@ -7,7 +7,7 @@ Catalogue privé de plugins réutilisables dans ChatGPT et Codex.
 | Plugin | Usage | Source |
 | --- | --- | --- |
 | [Humanizer](plugins/humanizer/skills/humanizer/SKILL.md) | Réécrire un texte naturellement en conservant son sens et ses faits | [blader/humanizer](https://github.com/blader/humanizer), licence MIT |
-| [Skills personnels](plugins/personal-skills/skills) | Base44 CLI, SDK et dépannage ; frontend ; find-skills ; PDF ; Playwright | Copie des skills personnels installés, avec les ressources locales disponibles |
+| [Skills personnels](plugins/personal-skills/skills) | Base44, frontend, PDF, Playwright, vidéo et animation HyperFrames | Copie des 28 autres skills personnels installés, avec leurs ressources locales |
 
 ## Installer depuis ce lien
 
@@ -60,7 +60,7 @@ Une archive `humanizer.zip` est créée comme artefact du workflow de vérificat
 
 ## Sauvegarde de la configuration personnelle
 
-Export du 18 octobre 2026 : **8 skills personnels**, **23 plugins présents dans le cache** et leurs versions. Les versions sont un inventaire, pas une copie des exécutables ou une garantie qu'ils sont tous activés. Humanizer est dans son plugin dédié ; les 7 autres skills sont dans **Gavri — Skills personnels**.
+Export du 18 octobre 2026 : **29 skills personnels**, **5 skills système** et **23 plugins sauvegardés** avec leurs fichiers et leurs versions présentes. Humanizer est dans son plugin dédié ; les 28 autres skills sont dans **Gavri — Skills personnels**. L'inventaire précise les chemins et l'état d'activation connu ; les anciens dossiers de versions vides sont ignorés.
 
 | Chemin | Contenu |
 | --- | --- |
@@ -71,8 +71,10 @@ Export du 18 octobre 2026 : **8 skills personnels**, **23 plugins présents dans
 | `config/windows/.agents/.skill-lock.json` | Origine et état d'installation des skills tiers |
 | `config/windows/.codex/plugins/data/` | État du mode Ponytail |
 | `config/inventory.json` | Plugins, versions, catalogues et correspondance entre chaque skill et son emplacement d'origine |
+| `vendor/plugins/` | Fichiers des 23 plugins présents sur la machine, classés par catalogue, nom et version |
+| `vendor/system-skills/` | Fichiers des 5 skills système installés, pour référence et sauvegarde |
 
-Les connexions, clés API, jetons, `auth.json`, fichiers `.env`, conversations, mémoires et bases de données ne sont pas inclus. Les skills système et les plugins gérés par OpenAI sont répertoriés ; leurs fichiers sont fournis par l'application. Les skills tiers conservent les licences présentes dans leurs dossiers d'origine. Ce dépôt doit rester privé.
+Les connexions, clés API, jetons, `auth.json`, fichiers `.env`, conversations, mémoires et bases de données ne sont pas inclus. Les dépendances installées (`node_modules`, environnements Python), les doublons `latest` et les métadonnées d'installation ne sont pas copiés. Les fichiers et licences des packages sont conservés tels que présents sur la machine. Ce dépôt doit rester privé.
 
 ### Restaurer sur une autre installation
 
@@ -81,7 +83,7 @@ Les connexions, clés API, jetons, `auth.json`, fichiers `.env`, conversations, 
 3. Fusionner les préférences de `config/portable/config.toml` dans `~/.codex/config.toml`. Conserver les chemins locaux et les réglages de la nouvelle installation. L'instantané Windows sert de référence pour la machine source ; ses chemins de runtimes et de projets ne se transportent pas tels quels.
 4. Ajouter ce catalogue, puis installer **Humanizer** et **Gavri — Skills personnels**. Si les skills sont installés comme plugins, ne pas les copier aussi dans les dossiers personnels : ils apparaîtraient en double.
 5. Pour restaurer les skills comme dossiers au lieu de plugins, utiliser les chemins `path` et `restore_to` de `config/inventory.json`, relatifs respectivement au dépôt et au dossier utilisateur. Restaurer aussi le verrou `.agents/.skill-lock.json` seulement avec les dossiers correspondants.
-6. Réinstaller les plugins tiers à partir des catalogues Git listés dans `config/inventory.json`, puis les activer dans le répertoire des plugins. Les plugins intégrés sont fournis par l'application ; les plugins distants se retrouvent via son annuaire, selon les accès du compte.
+6. Réinstaller les plugins tiers à partir des catalogues Git listés dans `config/inventory.json`, puis les activer dans le répertoire des plugins. Leurs packages sauvegardés sont également disponibles dans `vendor/plugins/<catalogue>/<plugin>/<version>`. Pour les plugins fournis par OpenAI, privilégier la version livrée avec la nouvelle application ou son annuaire : la copie des fichiers ne rétablit pas les outils distants ni les accès du compte. Les skills système sauvegardés servent de référence ; ne pas remplacer automatiquement ceux de la nouvelle application.
 7. Reconnecter les services. Examiner les règles, les projets approuvés et les hooks avant de réutiliser leurs autorisations sur une autre machine.
 
 ### Actualiser la sauvegarde
@@ -92,11 +94,11 @@ Sur la machine dont on veut exporter la configuration, depuis la racine du dép�
 python scripts/export_config.py
 python -m unittest discover -s tests -v
 git diff
-git add config plugins/personal-skills
+git add config plugins/personal-skills vendor
 git commit -m "Actualise ma configuration personnelle"
 git push
 ```
 
 L'export ne s'exécute pas en arrière-plan et ne lit pas les identifiants. Il refuse les champs sensibles non vides du fichier TOML et certains formats de clés connus dans les fichiers copiés. Examiner le diff avant publication reste nécessaire. Il actualise et ajoute les fichiers ; un skill retiré de la machine doit aussi être retiré manuellement du dépôt.
 
-La tâche hebdomadaire met à jour Humanizer uniquement. Les autres skills et les réglages personnels sont actualisés par cet export ou sur demande dans Codex.
+La tâche hebdomadaire met à jour Humanizer uniquement. Les autres skills, les packages des plugins et les réglages personnels sont actualisés par cet export ou sur demande dans Codex.

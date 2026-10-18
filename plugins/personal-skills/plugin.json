@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "personal-skills",
-  "version": "1.0.0",
-  "description": "Skills personnels de Gavri : Base44, frontend, recherche de skills, PDF et Playwright.",
+  "version": "1.1.0",
+  "description": "Skills personnels de Gavri : développement, documents, vidéo et animation HyperFrames.",
   "extensions": {
     "com.openai": {
       "interface": {

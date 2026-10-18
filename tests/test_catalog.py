@@ -7,6 +7,14 @@ from scripts.sync_humanizer import FILES, ROOT, update
 
 
 class CatalogTests(unittest.TestCase):
+    def test_inventory_paths_exist(self):
+        inventory = json.loads((ROOT / "config/inventory.json").read_text(encoding="utf-8"))
+        for plugin in inventory["plugins"]:
+            for version in plugin["versions"]:
+                self.assertTrue((ROOT / plugin["path"] / version).is_dir())
+        for skill in inventory["skills"]:
+            self.assertTrue((ROOT / skill["path"] / "SKILL.md").is_file())
+
     def test_catalog_targets_and_versions(self):
         catalog = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text(encoding="utf-8"))
         for entry in catalog["plugins"]:

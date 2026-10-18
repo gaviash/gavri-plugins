@@ -19,8 +19,11 @@ class ExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             home = Path(folder) / "home"
             root = Path(folder) / "output"
-            for relative in [".codex/rules", ".codex/skills", ".agents/skills/demo", ".codex/plugins/cache"]:
+            for relative in [".codex/rules", ".codex/skills/.system/example", ".agents/skills/demo", ".codex/plugins/cache/catalog/example/1.0.0", ".codex/plugins/cache/catalog/example/latest"]:
                 (home / relative).mkdir(parents=True)
+            (home / ".codex/plugins/cache/catalog/example/1.0.0/plugin.json").write_text('{"name":"example"}')
+            (home / ".codex/plugins/cache/catalog/example/1.0.0/.env").write_text('secret')
+            (home / ".codex/skills/.system/example/SKILL.md").write_text('---\nname: example\n---\n')
             (home / ".codex/config.toml").write_text('model="example"\nnotify=["local.exe"]\n[mcp_servers.node_repl]\ncommand="local.exe"\n[features]\nmulti_agent=true\n')
             (home / ".codex/auth.json").write_text('secret')
             (home / ".agents/skills/demo/SKILL.md").write_text('---\nname: demo\n---\n')
@@ -31,4 +34,7 @@ class ExportTests(unittest.TestCase):
             self.assertIn('multi_agent=true', portable)
             self.assertNotIn("local.exe", portable)
             self.assertTrue((root / "plugins/personal-skills/skills/demo/SKILL.md").is_file())
+            self.assertTrue((root / "vendor/plugins/catalog/example/1.0.0/plugin.json").is_file())
+            self.assertTrue((root / "vendor/system-skills/example/SKILL.md").is_file())
+            self.assertFalse((root / "vendor/plugins/catalog/example/latest").exists())
             self.assertFalse(any(p.name in {".env", "auth.json"} for p in root.rglob("*")))

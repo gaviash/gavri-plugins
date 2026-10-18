@@ -16,6 +16,21 @@
       "path": "plugins/personal-skills/skills/base44-troubleshooter"
     },
     {
+      "name": "embedded-captions",
+      "restore_to": ".agents/skills/embedded-captions",
+      "path": "plugins/personal-skills/skills/embedded-captions"
+    },
+    {
+      "name": "faceless-explainer",
+      "restore_to": ".agents/skills/faceless-explainer",
+      "path": "plugins/personal-skills/skills/faceless-explainer"
+    },
+    {
+      "name": "figma",
+      "restore_to": ".agents/skills/figma",
+      "path": "plugins/personal-skills/skills/figma"
+    },
+    {
       "name": "find-skills",
       "restore_to": ".agents/skills/find-skills",
       "path": "plugins/personal-skills/skills/find-skills"
@@ -26,9 +41,99 @@
       "path": "plugins/personal-skills/skills/frontend"
     },
     {
+      "name": "general-video",
+      "restore_to": ".agents/skills/general-video",
+      "path": "plugins/personal-skills/skills/general-video"
+    },
+    {
       "name": "humanizer",
       "restore_to": ".agents/skills/humanizer",
       "path": "plugins/humanizer/skills/humanizer"
+    },
+    {
+      "name": "hyperframes",
+      "restore_to": ".agents/skills/hyperframes",
+      "path": "plugins/personal-skills/skills/hyperframes"
+    },
+    {
+      "name": "hyperframes-animation",
+      "restore_to": ".agents/skills/hyperframes-animation",
+      "path": "plugins/personal-skills/skills/hyperframes-animation"
+    },
+    {
+      "name": "hyperframes-audio",
+      "restore_to": ".agents/skills/hyperframes-audio",
+      "path": "plugins/personal-skills/skills/hyperframes-audio"
+    },
+    {
+      "name": "hyperframes-cli",
+      "restore_to": ".agents/skills/hyperframes-cli",
+      "path": "plugins/personal-skills/skills/hyperframes-cli"
+    },
+    {
+      "name": "hyperframes-core",
+      "restore_to": ".agents/skills/hyperframes-core",
+      "path": "plugins/personal-skills/skills/hyperframes-core"
+    },
+    {
+      "name": "hyperframes-creative",
+      "restore_to": ".agents/skills/hyperframes-creative",
+      "path": "plugins/personal-skills/skills/hyperframes-creative"
+    },
+    {
+      "name": "hyperframes-keyframes",
+      "restore_to": ".agents/skills/hyperframes-keyframes",
+      "path": "plugins/personal-skills/skills/hyperframes-keyframes"
+    },
+    {
+      "name": "hyperframes-registry",
+      "restore_to": ".agents/skills/hyperframes-registry",
+      "path": "plugins/personal-skills/skills/hyperframes-registry"
+    },
+    {
+      "name": "hyperframes-studio",
+      "restore_to": ".agents/skills/hyperframes-studio",
+      "path": "plugins/personal-skills/skills/hyperframes-studio"
+    },
+    {
+      "name": "media-use",
+      "restore_to": ".agents/skills/media-use",
+      "path": "plugins/personal-skills/skills/media-use"
+    },
+    {
+      "name": "motion-graphics",
+      "restore_to": ".agents/skills/motion-graphics",
+      "path": "plugins/personal-skills/skills/motion-graphics"
+    },
+    {
+      "name": "music-to-video",
+      "restore_to": ".agents/skills/music-to-video",
+      "path": "plugins/personal-skills/skills/music-to-video"
+    },
+    {
+      "name": "pr-to-video",
+      "restore_to": ".agents/skills/pr-to-video",
+      "path": "plugins/personal-skills/skills/pr-to-video"
+    },
+    {
+      "name": "product-launch-video",
+      "restore_to": ".agents/skills/product-launch-video",
+      "path": "plugins/personal-skills/skills/product-launch-video"
+    },
+    {
+      "name": "remotion-to-hyperframes",
+      "restore_to": ".agents/skills/remotion-to-hyperframes",
+      "path": "plugins/personal-skills/skills/remotion-to-hyperframes"
+    },
+    {
+      "name": "slideshow",
+      "restore_to": ".agents/skills/slideshow",
+      "path": "plugins/personal-skills/skills/slideshow"
+    },
+    {
+      "name": "talking-head-recut",
+      "restore_to": ".agents/skills/talking-head-recut",
+      "path": "plugins/personal-skills/skills/talking-head-recut"
     },
     {
       "name": "pdf",
@@ -48,7 +153,8 @@
       "versions": [
         "1.1.0"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/apify-plugins/apify"
     },
     {
       "marketplace": "claude-video",
@@ -56,7 +162,8 @@
       "versions": [
         "0.3.2"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/claude-video/watch"
     },
     {
       "marketplace": "openai-bundled",
@@ -64,7 +171,8 @@
       "versions": [
         "26.1013.40934"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/openai-bundled/browser"
     },
     {
       "marketplace": "openai-bundled",
@@ -72,16 +180,17 @@
       "versions": [
         "26.1013.40934"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/openai-bundled/chrome"
     },
     {
       "marketplace": "openai-bundled",
       "name": "code-review",
       "versions": [
-        "26.1013.31256",
         "26.1013.40934"
       ],
-      "enabled": null
+      "enabled": null,
+      "path": "vendor/plugins/openai-bundled/code-review"
     },
     {
       "marketplace": "openai-bundled",
@@ -89,7 +198,8 @@
       "versions": [
         "0.1.6"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/openai-bundled/codex-app-tools"
     },
     {
       "marketplace": "openai-bundled",
@@ -97,7 +207,8 @@
       "versions": [
         "26.1013.40934"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/openai-bundled/computer-use"
     },
     {
       "marketplace": "openai-bundled",
@@ -105,7 +216,8 @@
       "versions": [
         "26.1013.40934"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/openai-bundled/unified-computer-use"
     },
     {
       "marketplace": "openai-bundled",
@@ -113,7 +225,8 @@
       "versions": [
         "1.0.50"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/openai-bundled/visualize"
     },
     {
       "marketplace": "openai-curated-remote",
@@ -121,7 +234,8 @@
       "versions": [
         "2.0.0"
       ],
-      "enabled": null
+      "enabled": null,
+      "path": "vendor/plugins/openai-curated-remote/app-696609ce0304819185fafa6a660e0f1e"
     },
     {
       "marketplace": "openai-curated-remote",
@@ -129,7 +243,8 @@
       "versions": [
         "4.0.1"
       ],
-      "enabled": null
+      "enabled": null,
+      "path": "vendor/plugins/openai-curated-remote/base44"
     },
     {
       "marketplace": "openai-curated-remote",
@@ -137,7 +252,8 @@
       "versions": [
         "0.1.12-5f7cd798dc99"
       ],
-      "enabled": null
+      "enabled": null,
+      "path": "vendor/plugins/openai-curated-remote/github"
     },
     {
       "marketplace": "openai-curated-remote",
@@ -145,7 +261,8 @@
       "versions": [
         "0.1.6"
       ],
-      "enabled": null
+      "enabled": null,
+      "path": "vendor/plugins/openai-curated-remote/openai-templates"
     },
     {
       "marketplace": "openai-curated-remote",
@@ -153,7 +270,8 @@
       "versions": [
         "0.1.23"
       ],
-      "enabled": null
+      "enabled": null,
+      "path": "vendor/plugins/openai-curated-remote/pages"
     },
     {
       "marketplace": "openai-curated-remote",
@@ -161,7 +279,8 @@
       "versions": [
         "0.1.0"
       ],
-      "enabled": null
+      "enabled": null,
+      "path": "vendor/plugins/openai-curated-remote/plugin-management"
     },
     {
       "marketplace": "openai-curated-remote",
@@ -169,7 +288,8 @@
       "versions": [
         "1.0.0"
       ],
-      "enabled": null
+      "enabled": null,
+      "path": "vendor/plugins/openai-curated-remote/sites"
     },
     {
       "marketplace": "openai-curated-remote",
@@ -177,7 +297,8 @@
       "versions": [
         "0.1.6"
       ],
-      "enabled": null
+      "enabled": null,
+      "path": "vendor/plugins/openai-curated-remote/work-pets"
     },
     {
       "marketplace": "openai-primary-runtime",
@@ -185,7 +306,8 @@
       "versions": [
         "26.1017.11052"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/openai-primary-runtime/documents"
     },
     {
       "marketplace": "openai-primary-runtime",
@@ -193,7 +315,8 @@
       "versions": [
         "26.1017.11052"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/openai-primary-runtime/pdf"
     },
     {
       "marketplace": "openai-primary-runtime",
@@ -201,7 +324,8 @@
       "versions": [
         "26.1017.11052"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/openai-primary-runtime/presentations"
     },
     {
       "marketplace": "openai-primary-runtime",
@@ -209,7 +333,8 @@
       "versions": [
         "26.1017.11052"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/openai-primary-runtime/spreadsheets"
     },
     {
       "marketplace": "openai-primary-runtime",
@@ -217,7 +342,8 @@
       "versions": [
         "26.1017.11052"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/openai-primary-runtime/template-creator"
     },
     {
       "marketplace": "ponytail",
@@ -225,7 +351,8 @@
       "versions": [
         "5.3.2"
       ],
-      "enabled": true
+      "enabled": true,
+      "path": "vendor/plugins/ponytail/ponytail"
     }
   ],
   "marketplaces": {
@@ -260,7 +387,7 @@
   "excluded": [
     "credentials, auth.json and .env",
     "sessions, history, memories and databases",
-    "plugin cache and OpenAI-managed runtime",
+    "installation metadata, duplicate latest folders and dependency caches",
     "global application state containing conversation data"
   ]
 }

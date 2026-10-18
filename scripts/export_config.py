@@ -1,4 +1,4 @@
-"""Back up user configuration and skills, excluding credentials and runtime caches."""
+"""Back up configuration, skills and plugin packages without credentials or sessions."""
 
 import json
 import re
@@ -6,7 +6,7 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDED = {".git", ".github", "__pycache__", "node_modules", ".venv", "auth.json", ".DS_Store"}
+EXCLUDED = {".git", ".github", "__pycache__", "node_modules", ".venv", "auth.json", ".DS_Store", ".codex-remote-plugin-install.json", ".marketplace-plugin-source.json"}
 TOKEN = re.compile(r"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-(?:proj-|ant-)?[A-Za-z0-9_-]{30,}|-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----)")
 SECRET_KEY = re.compile(r"(?:token|secret|password|api[_-]?key|authorization|credential)", re.I)
 
@@ -29,6 +29,17 @@ def safe_bytes(path):
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
+
+
+def copy_package(source, destination):
+    for path in source.rglob("*"):
+        relative = path.relative_to(source)
+        if any(part in EXCLUDED or part.startswith(".env") for part in relative.parts):
+            continue
+        if path.is_symlink() or path.is_junction():
+            raise ValueError(f"Review linked package resource: {relative}")
+        if path.is_file():
+            save(destination / relative, safe_bytes(path))
 
 
 def export(home, root):
@@ -67,17 +78,18 @@ def export(home, root):
             skills.append({"name": folder.name, "restore_to": f"{location}/{folder.name}", "path": "plugins/humanizer/skills/humanizer" if folder.name == "humanizer" else f"plugins/personal-skills/skills/{folder.name}"})
             if folder.name == "humanizer":
                 continue
-            for path in folder.rglob("*"):
-                relative = path.relative_to(folder)
-                if any(part in EXCLUDED or part.startswith(".env") for part in relative.parts):
-                    continue
-                if path.is_symlink() or path.is_junction():
-                    raise ValueError(f"Review linked skill resource: {relative}")
-                if path.is_file():
-                    save(plugin / "skills" / folder.name / relative, safe_bytes(path))
+            copy_package(folder, plugin / "skills" / folder.name)
     cache = home / ".codex/plugins/cache"
-    installed = [{"marketplace": market.name, "name": plugin.name, "versions": sorted(version.name for version in plugin.iterdir() if version.is_dir() and version.name != "latest"), "enabled": config.get("plugins", {}).get(f"{plugin.name}@{market.name}", {}).get("enabled")} for market in sorted(cache.iterdir()) if market.is_dir() for plugin in sorted(market.iterdir()) if plugin.is_dir()]
-    inventory = {"skills": skills, "plugins": installed, "marketplaces": config.get("marketplaces", {}), "system_skills": sorted(p.name for p in (home / ".codex/skills/.system").iterdir() if p.is_dir() and (p / "SKILL.md").is_file()) if (home / ".codex/skills/.system").exists() else [], "excluded": ["credentials, auth.json and .env", "sessions, history, memories and databases", "plugin cache and OpenAI-managed runtime", "global application state containing conversation data"]}
+    installed = [{"marketplace": market.name, "name": plugin.name, "versions": sorted(version.name for version in plugin.iterdir() if version.is_dir() and version.name != "latest" and any(p.is_file() for p in version.rglob("*"))), "enabled": config.get("plugins", {}).get(f"{plugin.name}@{market.name}", {}).get("enabled")} for market in sorted(cache.iterdir()) if market.is_dir() for plugin in sorted(market.iterdir()) if plugin.is_dir()]
+    for entry in installed:
+        entry["path"] = f'vendor/plugins/{entry["marketplace"]}/{entry["name"]}'
+        for version in entry["versions"]:
+            copy_package(cache / entry["marketplace"] / entry["name"] / version, root / entry["path"] / version)
+    system = home / ".codex/skills/.system"
+    system_skills = sorted(p.name for p in system.iterdir() if p.is_dir() and (p / "SKILL.md").is_file()) if system.exists() else []
+    for name in system_skills:
+        copy_package(system / name, root / "vendor/system-skills" / name)
+    inventory = {"skills": skills, "plugins": installed, "marketplaces": config.get("marketplaces", {}), "system_skills": system_skills, "excluded": ["credentials, auth.json and .env", "sessions, history, memories and databases", "installation metadata, duplicate latest folders and dependency caches", "global application state containing conversation data"]}
     save(root / "config/inventory.json", (json.dumps(inventory, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     print(f"Exported {len(skills)} user skills and {len(installed)} plugin inventory entries")
 
