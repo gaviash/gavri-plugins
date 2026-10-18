@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-10-18",
+  "snapshot_sources": [
+    "~/.codex/config.toml",
+    "~/.agents/.skill-lock.json",
+    "~/.agents/skills",
+    "~/.codex/skills",
+    "codex plugin list --json"
+  ],
+  "settings_file": "codex/config.toml",
+  "windows_settings_file": "codex/windows.toml",
+  "user_instructions_file": "codex/USER_AGENTS.md",
+  "branches": {
+    "claude": {
+      "ref": "claude",
+      "commit": "bd08fad078c35f6e1f7c4c715a5fb833b244b666",
+      "url": "https://github.com/gaviash/gavri-plugins/tree/claude/claude"
+    },
+    "chatgpt": {
+      "ref": "chatgpt/selected-integrations-20261018",
+      "commit": "25bdca5af0f2e73ae88073f1c46d13cb31121bcf",
+      "url": "https://github.com/gaviash/gavri-plugins/tree/chatgpt/selected-integrations-20261018",
+      "role": "Marketplace for ChatGPT, not a second installation route for the same local skills."
+    }
+  },
+  "components": [
+    {
+      "id": "ponytail",
+      "title": "Ponytail",
+      "kind": "plugin",
+      "observed_version": "5.3.2",
+      "enabled": true,
+      "source": {
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "ref": "09c434ab73ca43761c5d8b0c5d341926c2fba710",
+        "manifest_path": ".codex-plugin/plugin.json",
+        "plugin_version": "5.3.2",
+        "version_matches_observed": true
+      },
+      "marketplace": "ponytail",
+      "install": [
+        "codex plugin marketplace add https://github.com/DietrichGebert/ponytail.git --ref 09c434ab73ca43761c5d8b0c5d341926c2fba710",
+        "codex plugin add ponytail@ponytail"
+      ],
+      "verify": "codex plugin list --json",
+      "hooks": [
+        "Review the plugin's hooks before trusting them; do not copy trusted_hash from another computer."
+      ],
+      "requires": [
+        "node"
+      ]
+    },
+    {
+      "id": "watch",
+      "title": "Watch / Claude Video",
+      "kind": "plugin",
+      "observed_version": "0.3.2",
+      "enabled": true,
+      "source": {
+        "url": "https://github.com/bradautomates/claude-video",
+        "ref": "03ceb42f7fa2c4439aca01752118044baabffb8f",
+        "manifest_path": ".codex-plugin/plugin.json",
+        "plugin_version": "0.3.2",
+        "version_matches_observed": true
+      },
+      "marketplace": "claude-video",
+      "install": [
+        "codex plugin marketplace add https://github.com/bradautomates/claude-video.git --ref 03ceb42f7fa2c4439aca01752118044baabffb8f",
+        "codex plugin add watch@claude-video"
+      ],
+      "verify": "codex plugin list --json",
+      "hooks": [
+        "Review the plugin's hooks before trusting them; do not copy trusted_hash from another computer."
+      ],
+      "requires": [
+        "python",
+        "ffmpeg",
+        "yt-dlp",
+        "deno"
+      ]
+    },
+    {
+      "id": "apify",
+      "title": "Apify",
+      "kind": "plugin",
+      "observed_version": "1.1.0",
+      "enabled": true,
+      "source": {
+        "url": "https://github.com/apify/apify-codex-plugin",
+        "ref": "7641328239844cb15d8e5de846dce7761730d479",
+        "manifest_path": "apify/.codex-plugin/plugin.json",
+        "plugin_version": "1.1.0",
+        "version_matches_observed": true
+      },
+      "marketplace": "apify-plugins",
+      "install": [
+        "codex plugin marketplace add https://github.com/apify/apify-codex-plugin.git --ref 7641328239844cb15d8e5de846dce7761730d479",
+        "codex plugin add apify@apify-plugins"
+      ],
+      "verify": "codex plugin list --json",
+      "hooks": [],
+      "requires": [
+        "node",
+        "apify-cli"
+      ]
+    },
+    {
+      "id": "humanizer",
+      "title": "Humanizer",
+      "kind": "skill_bundle",
+      "covers_skills": [
+        "humanizer"
+      ],
+      "source": {
+        "url": "https://github.com/blader/humanizer",
+        "ref": "8c307f367c91bd974002f10f2be2965d642c13df",
+        "paths": [
+          "."
+        ]
+      },
+      "install": [
+        "python \"<SKILL_INSTALLER>\" --repo blader/humanizer --ref 8c307f367c91bd974002f10f2be2965d642c13df --path . --dest \"<AGENT_SKILLS>\" --name humanizer"
+      ],
+      "verify": "Check every covers_skills entry in <AGENT_SKILLS>; keep supporting resources, not just SKILL.md.",
+      "requires": []
+    },
+    {
+      "id": "hyperframes",
+      "title": "HyperFrames (tous les workflows)",
+      "kind": "skill_bundle",
+      "covers_skills": [
+        "embedded-captions",
+        "faceless-explainer",
+        "figma",
+        "general-video",
+        "hyperframes",
+        "hyperframes-animation",
+        "hyperframes-audio",
+        "hyperframes-cli",
+        "hyperframes-core",
+        "hyperframes-creative",
+        "hyperframes-keyframes",
+        "hyperframes-registry",
+        "hyperframes-studio",
+        "media-use",
+        "motion-graphics",
+        "music-to-video",
+        "pr-to-video",
+        "product-launch-video",
+        "remotion-to-hyperframes",
+        "slideshow",
+        "talking-head-recut"
+      ],
+      "source": {
+        "url": "https://github.com/heygen-com/hyperframes",
+        "ref": "dc0e80e73af185cc892ea90d5a9f1412a055e9a1",
+        "paths": [
+          "skills/embedded-captions",
+          "skills/faceless-explainer",
+          "skills/figma",
+          "skills/general-video",
+          "skills/hyperframes",
+          "skills/hyperframes-animation",
+          "skills/hyperframes-audio",
+          "skills/hyperframes-cli",
+          "skills/hyperframes-core",
+          "skills/hyperframes-creative",
+          "skills/hyperframes-keyframes",
+          "skills/hyperframes-registry",
+          "skills/hyperframes-studio",
+          "skills/media-use",
+          "skills/motion-graphics",
+          "skills/music-to-video",
+          "skills/pr-to-video",
+          "skills/product-launch-video",
+          "skills/remotion-to-hyperframes",
+          "skills/slideshow",
+          "skills/talking-head-recut"
+        ]
+      },
+      "install": [
+        "python \"<SKILL_INSTALLER>\" --repo heygen-com/hyperframes --ref dc0e80e73af185cc892ea90d5a9f1412a055e9a1 --path skills/embedded-captions skills/faceless-explainer skills/figma skills/general-video skills/hyperframes skills/hyperframes-animation skills/hyperframes-audio skills/hyperframes-cli skills/hyperframes-core skills/hyperframes-creative skills/hyperframes-keyframes skills/hyperframes-registry skills/hyperframes-studio skills/media-use skills/motion-graphics skills/music-to-video skills/pr-to-video skills/product-launch-video skills/remotion-to-hyperframes skills/slideshow skills/talking-head-recut --dest \"<AGENT_SKILLS>\""
+      ],
+      "verify": "Check every covers_skills entry in <AGENT_SKILLS>; keep supporting resources, not just SKILL.md.",
+      "requires": [
+        "node",
+        "ffmpeg",
+        "chrome",
+        "hyperframes-cli"
+      ]
+    },
+    {
+      "id": "find-skills",
+      "title": "Find Skills",
+      "kind": "skill_bundle",
+      "covers_skills": [
+        "find-skills"
+      ],
+      "source": {
+        "url": "https://github.com/vercel-labs/skills",
+        "ref": "13e4063a1cf913f5606d57d42ab83a86f5001e04",
+        "paths": [
+          "skills/find-skills"
+        ]
+      },
+      "install": [
+        "python \"<SKILL_INSTALLER>\" --repo vercel-labs/skills --ref 13e4063a1cf913f5606d57d42ab83a86f5001e04 --path skills/find-skills --dest \"<AGENT_SKILLS>\""
+      ],
+      "verify": "Check every covers_skills entry in <AGENT_SKILLS>; keep supporting resources, not just SKILL.md.",
+      "requires": [
+        "node"
+      ]
+    },
+    {
+      "id": "pdf",
+      "title": "Pdf",
+      "kind": "skill_bundle",
+      "covers_skills": [
+        "pdf"
+      ],
+      "source": {
+        "url": "https://github.com/openai/skills",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "paths": [
+          "skills/.curated/pdf"
+        ]
+      },
+      "install": [
+        "python \"<SKILL_INSTALLER>\" --repo openai/skills --ref 49f948faa9258a0c61caceaf225e179651397431 --path skills/.curated/pdf --dest \"<CODEX_SKILLS>\""
+      ],
+      "verify": "Check every covers_skills entry in <CODEX_SKILLS>; keep supporting resources, not just SKILL.md.",
+      "requires": [
+        "python",
+        "pdf-python",
+        "poppler"
+      ]
+    },
+    {
+      "id": "playwright",
+      "title": "Playwright",
+      "kind": "skill_bundle",
+      "covers_skills": [
+        "playwright"
+      ],
+      "source": {
+        "url": "https://github.com/openai/skills",
+        "ref": "49f948faa9258a0c61caceaf225e179651397431",
+        "paths": [
+          "skills/.curated/playwright"
+        ]
+      },
+      "install": [
+        "python \"<SKILL_INSTALLER>\" --repo openai/skills --ref 49f948faa9258a0c61caceaf225e179651397431 --path skills/.curated/playwright --dest \"<CODEX_SKILLS>\""
+      ],
+      "verify": "Check every covers_skills entry in <CODEX_SKILLS>; keep supporting resources, not just SKILL.md.",
+      "requires": [
+        "node",
+        "chrome",
+        "playwright-cli",
+        "bash"
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend personnel",
+      "kind": "local_skill",
+      "covers_skills": [
+        "frontend"
+      ],
+      "source": {
+        "path": "codex/local-skills/frontend/SKILL.md",
+        "sha256": "e6cdaf2d96f26ce4d137f3f35eb510fa294be8e0ca8ed93b9b8588d0ab69401e",
+        "reason": "Personal skill without a known upstream source."
+      },
+      "install": [
+        "Copy codex/local-skills/frontend to <AGENT_SKILLS>/frontend after backing up any existing skill."
+      ],
+      "requires": []
+    },
+    {
+      "id": "rea",
+      "title": "REA — Reverse Engineer Anything",
+      "kind": "mcp_and_skill",
+      "observed_version": "6.5.0",
+      "covers_skills": [
+        "reverse-engineer-anything"
+      ],
+      "source": {
+        "url": "https://github.com/morluto/rea",
+        "package": "rea-agents@6.5.0",
+        "registry": "https://www.npmjs.com/package/rea-agents/v/6.5.0",
+        "integrity": "sha512-C6BG7LyrAdR74mSjertM6PrxJkcNZ2bfQNOJornPo9erDEp2tyPRVYPnV5Yodr+1RqewCQla68WulXlVnveD+A=="
+      },
+      "install": [
+        "npx -y rea-agents@6.5.0 setup --client codex --dry-run --json",
+        "npx -y rea-agents@6.5.0 setup --client codex --yes"
+      ],
+      "verify": "codex mcp list; npx -y rea-agents@6.5.0 doctor --client codex --json; verify REA tools in a new session",
+      "requires": [
+        "node"
+      ],
+      "providers_for_full_observed_setup": [
+        "java",
+        "ghidra",
+        "jadx"
+      ],
+      "environment": {
+        "GHIDRA_INSTALL_DIR": "<GHIDRA_INSTALL_DIR>",
+        "JAVA_HOME": "<JAVA_HOME>",
+        "REA_JADX_MCP_JAR": "<REA_JADX_MCP_JAR>"
+      },
+      "startup_timeout_sec": 30,
+      "note": "Setup supplies the matching skill too. Do not install it twice. Provider paths must be resolved on the target machine; no Hopper installation requested."
+    },
+    {
+      "id": "gmail",
+      "title": "Gmail",
+      "kind": "account_plugin",
+      "plugin_id": "gmail@openai-curated-remote",
+      "observed_version": "0.1.10",
+      "enabled": true,
+      "source": {
+        "url": "https://chatgpt.com/plugins",
+        "remote_id": "plugin_connector_1p_95d39881713c8191931482a62d6edff9"
+      },
+      "install": [
+        "codex plugin add gmail@openai-curated-remote"
+      ],
+      "fallback": "Open /plugins or the ChatGPT desktop plugin directory, find this title and connect the intended account. Respect workspace availability; report unavailable or auth-required rather than marking installed.",
+      "verify": "codex plugin list --json, then a read-only test explicitly requested by the user",
+      "auth": "Interactive account authorization; credentials and mailbox/Drive contents are never copied.",
+      "requires": []
+    },
+    {
+      "id": "google-drive",
+      "title": "Google Drive (Docs, Sheets et Slides)",
+      "kind": "account_plugin",
+      "plugin_id": "google-drive@openai-curated-remote",
+      "observed_version": "0.1.22",
+      "enabled": true,
+      "source": {
+        "url": "https://chatgpt.com/plugins",
+        "remote_id": "plugin_connector_1p_ab21a553bfbc81919ea8fd1858e3ffa7"
+      },
+      "install": [
+        "codex plugin add google-drive@openai-curated-remote"
+      ],
+      "fallback": "Open /plugins or the ChatGPT desktop plugin directory, find this title and connect the intended account. Respect workspace availability; report unavailable or auth-required rather than marking installed.",
+      "verify": "codex plugin list --json, then a read-only test explicitly requested by the user",
+      "auth": "Interactive account authorization; credentials and mailbox/Drive contents are never copied.",
+      "requires": []
+    },
+    {
+      "id": "github",
+      "title": "GitHub",
+      "kind": "account_plugin",
+      "plugin_id": "github@openai-curated-remote",
+      "observed_version": "0.1.12-5f7cd798dc99",
+      "enabled": true,
+      "source": {
+        "url": "https://chatgpt.com/plugins",
+        "remote_id": "plugin_connector_1p_1a69035c238881919c4190932b2df699"
+      },
+      "install": [
+        "codex plugin add github@openai-curated-remote"
+      ],
+      "fallback": "Open /plugins or the ChatGPT desktop plugin directory, find this title and connect the intended account. Respect workspace availability; report unavailable or auth-required rather than marking installed.",
+      "verify": "codex plugin list --json, then a read-only test explicitly requested by the user",
+      "auth": "Interactive account authorization; credentials and mailbox/Drive contents are never copied.",
+      "requires": []
+    },
+    {
+      "id": "app-696609ce0304819185fafa6a660e0f1e",
+      "title": "Mermaid Chart",
+      "kind": "account_plugin",
+      "plugin_id": "app-696609ce0304819185fafa6a660e0f1e@openai-curated-remote",
+      "observed_version": "2.0.0",
+      "enabled": true,
+      "source": {
+        "url": "https://chatgpt.com/plugins",
+        "remote_id": "plugin_asdk_app_696609ce0304819185fafa6a660e0f1e"
+      },
+      "install": [
+        "codex plugin add app-696609ce0304819185fafa6a660e0f1e@openai-curated-remote"
+      ],
+      "fallback": "Open /plugins or the ChatGPT desktop plugin directory, find this title and connect the intended account. Respect workspace availability; report unavailable or auth-required rather than marking installed.",
+      "verify": "codex plugin list --json, then a read-only test explicitly requested by the user",
+      "auth": "Interactive account authorization; credentials and mailbox/Drive contents are never copied.",
+      "requires": []
+    },
+    {
+      "id": "plugin-creator",
+      "title": "Plugin Creator",
+      "kind": "account_plugin",
+      "plugin_id": "plugin-creator@openai-curated-remote",
+      "observed_version": "0.1.27",
+      "enabled": true,
+      "source": {
+        "url": "https://chatgpt.com/plugins",
+        "remote_id": "plugin_connector_1p_e1a10c53223481918a42f1510ec46c1e"
+      },
+      "install": [
+        "codex plugin add plugin-creator@openai-curated-remote"
+      ],
+      "fallback": "Open /plugins or the ChatGPT desktop plugin directory, find this title and connect the intended account. Respect workspace availability; report unavailable or auth-required rather than marking installed.",
+      "verify": "codex plugin list --json, then a read-only test explicitly requested by the user",
+      "auth": "Interactive account authorization; credentials and mailbox/Drive contents are never copied.",
+      "requires": []
+    }
+  ],
+  "system_dependencies": [
+    {
+      "id": "node",
+      "name": "Node.js / npm / npx",
+      "requirement": ">=22",
+      "source": "https://nodejs.org/en/download",
+      "windows_recipe": "winget install OpenJS.NodeJS.LTS"
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "requirement": ">=3.10 (choose a version supported by the packages)",
+      "source": "https://www.python.org/downloads/",
+      "windows_recipe": "winget install Python.Python.3.12"
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "requirement": "",
+      "source": "https://ffmpeg.org/download.html",
+      "windows_recipe": "winget install Gyan.FFmpeg"
+    },
+    {
+      "id": "yt-dlp",
+      "name": "yt-dlp",
+      "requirement": "",
+      "source": "https://github.com/yt-dlp/yt-dlp",
+      "windows_recipe": "winget install yt-dlp.yt-dlp"
+    },
+    {
+      "id": "deno",
+      "name": "Deno",
+      "requirement": "",
+      "source": "https://docs.deno.com/runtime/getting_started/installation/",
+      "windows_recipe": "winget install DenoLand.Deno"
+    },
+    {
+      "id": "chrome",
+      "name": "Chrome or a supported Chromium browser",
+      "requirement": "",
+      "source": "https://www.google.com/chrome/",
+      "windows_recipe": "winget install Google.Chrome"
+    },
+    {
+      "id": "apify-cli",
+      "name": "Apify CLI",
+      "requirement": "observed 1.10.0",
+      "source": "https://github.com/apify/apify-cli",
+      "windows_recipe": "npm install -g apify-cli"
+    },
+    {
+      "id": "hyperframes-cli",
+      "name": "HyperFrames CLI",
+      "requirement": "",
+      "source": "https://www.npmjs.com/package/hyperframes",
+      "windows_recipe": "npx hyperframes --version"
+    },
+    {
+      "id": "playwright-cli",
+      "name": "Playwright CLI",
+      "requirement": "",
+      "source": "https://www.npmjs.com/package/@playwright/cli",
+      "windows_recipe": "npm install -g @playwright/cli"
+    },
+    {
+      "id": "bash",
+      "name": "Bash (Git Bash on Windows)",
+      "requirement": "",
+      "source": "https://git-scm.com/downloads",
+      "windows_recipe": "winget install Git.Git"
+    },
+    {
+      "id": "pdf-python",
+      "name": "PDF Python libraries",
+      "requirement": "reportlab, pdfplumber, pypdf",
+      "source": "https://github.com/openai/skills/tree/main/skills/.curated/pdf",
+      "windows_recipe": "python -m pip install reportlab pdfplumber pypdf"
+    },
+    {
+      "id": "poppler",
+      "name": "Poppler (pdftoppm)",
+      "requirement": "",
+      "source": "https://poppler.freedesktop.org/",
+      "windows_recipe": "winget search poppler (select and verify an available package; apt: poppler-utils; brew: poppler)"
+    },
+    {
+      "id": "java",
+      "name": "JDK",
+      "requirement": ">=21, observed 25",
+      "source": "https://adoptium.net/",
+      "windows_recipe": "winget install EclipseAdoptium.Temurin.21.JDK"
+    },
+    {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "requirement": "12.1.4",
+      "source": "https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.1.4_build",
+      "windows_recipe": "Download the matching official archive, verify checksum, extract and set GHIDRA_INSTALL_DIR.",
+      "asset": "ghidra_12.1.4_PUBLIC_20260921.zip",
+      "sha256": "ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db",
+      "checksum_origin": "Verified against the official GitHub release asset digest.",
+      "download_url": "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.1.4_build/ghidra_12.1.4_PUBLIC_20260921.zip"
+    },
+    {
+      "id": "jadx",
+      "name": "jadx-headless-mcp",
+      "requirement": "0.7.1",
+      "source": "https://github.com/1013503897/jadx-headless-mcp/releases/download/v0.7.1/jadx-headless-mcp-0.7.1-all.jar",
+      "windows_recipe": "Download JAR and set REA_JADX_MCP_JAR.",
+      "sha256": "6e5eacf500b64292bfb73c49797c1958f6ee44646e43e868039ae7feb573ff75"
+    },
+    {
+      "id": "codex",
+      "name": "Codex CLI",
+      "requirement": "observed 0.163.0; requires plugin add/marketplace commands",
+      "source": "https://learn.chatgpt.com/docs/cli",
+      "windows_recipe": "npm install -g @openai/codex"
+    },
+    {
+      "id": "github-cli",
+      "name": "GitHub CLI",
+      "requirement": "for private repository access if Git credentials are not already configured",
+      "source": "https://cli.github.com/",
+      "windows_recipe": "winget install GitHub.cli; then gh auth login"
+    }
+  ],
+  "observed_local_skill_names": [
+    "embedded-captions",
+    "faceless-explainer",
+    "figma",
+    "find-skills",
+    "frontend",
+    "general-video",
+    "humanizer",
+    "hyperframes",
+    "hyperframes-animation",
+    "hyperframes-audio",
+    "hyperframes-cli",
+    "hyperframes-core",
+    "hyperframes-creative",
+    "hyperframes-keyframes",
+    "hyperframes-registry",
+    "hyperframes-studio",
+    "media-use",
+    "motion-graphics",
+    "music-to-video",
+    "pdf",
+    "playwright",
+    "pr-to-video",
+    "product-launch-video",
+    "remotion-to-hyperframes",
+    "reverse-engineer-anything",
+    "slideshow",
+    "talking-head-recut"
+  ],
+  "observed_folder_hashes": {
+    "embedded-captions": "870296ea2ca6850434cfd8a90c26ab849f14a648",
+    "faceless-explainer": "3e005b45a59d815e70eeda7a6677e4fdbfaa28a0",
+    "figma": "00d8cd2eb6b34cd994bb391b556dda13b1b1e71c",
+    "find-skills": "76a98a285cb0434f3d39e1a873823556330e398b",
+    "general-video": "ce11f731c639aab22d08c6f6d6c97499ddfb0b64",
+    "humanizer": "8c307f367c91bd974002f10f2be2965d642c13df",
+    "hyperframes": "85b42c0ba5f986597dc6a0f1b91086756f7316eb",
+    "hyperframes-animation": "34d472ffc620da974ebef48882b9b81971712ecb",
+    "hyperframes-audio": "a0f60ce0e9bfc8f7b406b8f366cd899150b3f765",
+    "hyperframes-cli": "aee8c579e00d5f4f598e0717cc7f980f4c3a9f51",
+    "hyperframes-core": "2585691179d4e90b29fc406fb6cac55ff30b6699",
+    "hyperframes-creative": "240b73aca6fa12575f473909b99dc96527fe0d6a",
+    "hyperframes-keyframes": "3f631bbe5e46e487c9d73af4cbc60a0cc4f48cd3",
+    "hyperframes-registry": "44e994d09c67b38791680e8f3ee33d454f7b98e2",
+    "hyperframes-studio": "d6839000fac37b56ff86526e115074f8d7ecc2bd",
+    "media-use": "cc2b1fc4a9e85619da48de709316c86a6e32a66c",
+    "motion-graphics": "00a46ea0b7f9b1f55eb0c798dc0a82207c0ebaa6",
+    "music-to-video": "cd5cb49b2ccc621f3dc5a7f21b7d88d4d1880a27",
+    "pr-to-video": "f972a43fc85313c8d4a147aa4876ce28ec5e5d48",
+    "product-launch-video": "7bc4bd98cd0d89b90b473030d59d98732aff439e",
+    "remotion-to-hyperframes": "5053f1396fbb4e34c5c768e1ff66d99b179231d9",
+    "slideshow": "c83e2e8a0660a1fa128fbfbeadda6b43619f86bc",
+    "talking-head-recut": "75c87dc69aabf334e1ce771e6b7acf147cb163ad"
+  },
+  "hash_note": "Folder hashes are provenance from the skills lock, not Git commit selectors. Source refs are verified current commits, not a claim of byte-identical historical installs.",
+  "ponytail_mode": "full",
+  "machine_specific_state_not_restored": {
+    "trusted_projects_count": 21,
+    "command_rules_lines": 12,
+    "per_path_editor_preferences": "Not copied: target filesystem differs.",
+    "hooks": "Ponytail and Watch trust hashes are not copied; inspect newly installed hooks.",
+    "personal_AGENTS": "Empty on the source machine; portable preferences are in codex/USER_AGENTS.md.",
+    "ui_onboarding": "Screen-reader detection and model-availability onboarding markers are not installation preferences."
+  },
+  "not_exported": [
+    "Base44, including its local skills and remote plugin",
+    "Built-in Codex plugins and system skills",
+    "Projects trusted on the source machine, command allowlists, hook trust hashes",
+    "Codex-generated node_repl, browser pipes, notifications and runtime cache paths",
+    "Secrets, .env, auth.json, account OAuth state, mail and Drive contents",
+    "Sessions, memories, databases and plugin caches"
+  ],
+  "cross_agent_note": "Claude's marketplace IDs and Claude-only plugins are not Codex installation commands. Adapt a shared component explicitly when adding it to the other agent; do not enable a Claude-only plugin just because it appears in that branch.",
+  "duplicate_sources_observed": [
+    "Humanizer is exposed from both personal skills and a workspace plugin in this session; install one copy.",
+    "Watch is exposed from both its Git marketplace and a workspace plugin; install one copy."
+  ]
+}

@@ -1,0 +1,3 @@
+# Réglage observé sous Windows ; comparer avec la politique de la machine cible.
+[windows]
+sandbox = "elevated"

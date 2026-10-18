@@ -1,0 +1,21 @@
+# À fusionner dans ~/.codex/config.toml ; conserver les réglages locaux compatibles.
+personality = "pragmatic"
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+sandbox_mode = "workspace-write"
+service_tier = "default"
+approvals_reviewer = "user"
+
+[features]
+multi_agent = true
+js_repl = false
+
+[desktop]
+localeOverride = "fr-FR"
+default-service-tier = "priority"
+followUpQueueMode = "queue"
+keepRemoteControlAwakeWhilePluggedIn = true
+conversationDetailMode = "STEPS_COMMANDS"
+
+[desktop.open-in-target-preferences]
+global = "vscode"
