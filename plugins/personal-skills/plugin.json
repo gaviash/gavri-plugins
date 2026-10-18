@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "personal-skills",
+  "version": "1.0.0",
+  "description": "Skills personnels de Gavri : Base44, frontend, recherche de skills, PDF et Playwright.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Gavri — Skills personnels",
+        "shortDescription": "Mes workflows de développement et de documents.",
+        "developerName": "Gavri",
+        "category": "Productivity"
+      }
+    }
+  }
+}

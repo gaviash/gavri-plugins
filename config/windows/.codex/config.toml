@@ -1,0 +1,198 @@
+personality = "pragmatic"
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+sandbox_mode = "workspace-write"
+service_tier = "default"
+
+approvals_reviewer = "user"
+notify = [ "C:\\Users\\gavri\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\78fb63cda1a9e2b2\\bin\\node_modules\\@oai\\sky\\bin\\windows\\codex-computer-use.exe", "turn-ended" ]
+[features]
+multi_agent = true
+js_repl = false
+
+[windows]
+sandbox = "elevated"
+
+[projects.'C:\Users\gavri\Desktop\fac\L2(DANT)\S2\Java\entrainement']
+trust_level = "trusted"
+
+[projects.'C:\Users\gavri\Desktop\fac\L2(DANT)\S2\Java\entrainement\TME_SOLO3']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\fac\uacn']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\fac\dev']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\fac\l2(dant)\s2\java\projet']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\eytan\mailmate-v2\mailmate-v2']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\eytan\backend_proton']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\eytan']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\eytan\crm-prod-20260601']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\eytan\crm_eythan']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\fac\uacn_1']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\downloads']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\fac\uacn_capacitor']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\fac\l3(dant)\systeme\tme1']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\fac\l3(dant)\java\1\tp\tme 1-3']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\fac\l3(dant)\java\2\td']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\fac\l3(dant)\systeme\3\td']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\fac\l3(dant)\systeme\3\tp']
+trust_level = "trusted"
+
+[projects.'c:\users\gavri\desktop\fac\cv']
+trust_level = "trusted"
+
+[desktop]
+localeOverride = "fr-FR"
+default-service-tier = "priority"
+followUpQueueMode = "queue"
+keepRemoteControlAwakeWhilePluggedIn = true
+conversationDetailMode = "STEPS_COMMANDS"
+
+[desktop.open-in-target-preferences]
+global = "vscode"
+
+[desktop.open-in-target-preferences.perPath]
+'C:\Users\gavri\Desktop' = "fileManager"
+'\\?\C:\Users\gavri\Desktop' = "vscode"
+
+[marketplaces.openai-bundled]
+source_type = "local"
+source = '\\?\C:\Users\gavri\.codex\.tmp\bundled-marketplaces\openai-bundled'
+
+[marketplaces.openai-primary-runtime]
+source_type = "local"
+source = '\\?\C:\Users\gavri\.cache\codex-runtimes\codex-primary-runtime\plugins\openai-primary-runtime'
+
+[marketplaces.ponytail]
+source_type = "git"
+source = "https://github.com/DietrichGebert/ponytail.git"
+
+[marketplaces.claude-video]
+source_type = "git"
+source = "https://github.com/bradautomates/claude-video.git"
+
+[marketplaces.apify-plugins]
+source_type = "git"
+source = "https://github.com/apify/apify-codex-plugin.git"
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."ponytail@ponytail"]
+enabled = true
+
+[plugins."watch@claude-video"]
+enabled = true
+
+[plugins."apify@apify-plugins"]
+enabled = true
+
+[mcp_servers.node_repl]
+args = []
+command = 'C:\Users\gavri\AppData\Local\OpenAI\Codex\runtimes\cua_node\78fb63cda1a9e2b2\bin\node_repl.exe'
+env_vars = ["CODEX_WINDOWS_REGISTERED_CORE"]
+startup_timeout_sec = 120
+
+[mcp_servers.node_repl.env]
+NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
+NODE_REPL_NODE_MODULE_DIRS = 'C:\Users\gavri\AppData\Local\OpenAI\Codex\runtimes\cua_node\78fb63cda1a9e2b2\bin\node_modules'
+NODE_REPL_NODE_PATH = 'C:\Users\gavri\AppData\Local\OpenAI\Codex\runtimes\cua_node\78fb63cda1a9e2b2\bin\node.exe'
+NODE_REPL_TRUSTED_CODE_PATHS = 'C:\Users\gavri\.codex;C:\Users\gavri\AppData\Local\OpenAI\Codex\runtimes\cua_node\78fb63cda1a9e2b2\bin\node_modules'
+CODEX_HOME = 'C:\Users\gavri\.codex'
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
+BROWSER_USE_TINYSKY_ENABLED = "1"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
+BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
+BROWSER_USE_CODEX_APP_VERSION = "26.1013.40934"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"C:/Users/gavri/.codex/plugins/cache/openai-bundled/browser/26.1013.40934/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+SKY_CUA_NATIVE_PIPE = "1"
+SKY_CUA_NATIVE_PIPE_DIRECTORY = '\\.\pipe\codex-computer-use-2303a70b-c736-49fa-bfa3-925c1059c646'
+CODEX_CLI_PATH = 'C:\Users\gavri\AppData\Local\OpenAI\Codex\bin\896a0166b774037a\codex.exe'
+NODE_REPL_UNTRUSTED_ENV_ALLOWLIST = "CODEX_WINDOWS_REGISTERED_CORE"
+
+[tui]
+screen_reader_detection_done = true
+
+[tui.model_availability_nux]
+gpt-6-astra = 1
+"gpt-6.1-sol" = 4
+
+[hooks.state]
+
+[hooks.state."ponytail@ponytail:hooks/claude-codex-hooks.json:session_start:0:0"]
+trusted_hash = "sha256:defea43402fc8edba23234c694a1117cf80efc2da38968a40a1004cd9d63f725"
+
+[hooks.state."ponytail@ponytail:hooks/claude-codex-hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:5aa5ec474e0bb546f207794993b37fdf7507e54a64e09216be164c5b7b42a197"
+
+[hooks.state."ponytail@ponytail:hooks/claude-codex-hooks.json:subagent_start:0:0"]
+trusted_hash = "sha256:5b2c1dfa8c7ecc5e8881c8e69479f65d46ed727e0bc5b8e7b4553cee9e5c3daf"
+
+[hooks.state."watch@claude-video:hooks/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:bc5ae8b35f547b94bdcc54235e836eb39b2fa30584c69f3cd3766a650232bfae"

@@ -1,0 +1,266 @@
+{
+  "skills": [
+    {
+      "name": "base44-cli",
+      "restore_to": ".agents/skills/base44-cli",
+      "path": "plugins/personal-skills/skills/base44-cli"
+    },
+    {
+      "name": "base44-sdk",
+      "restore_to": ".agents/skills/base44-sdk",
+      "path": "plugins/personal-skills/skills/base44-sdk"
+    },
+    {
+      "name": "base44-troubleshooter",
+      "restore_to": ".agents/skills/base44-troubleshooter",
+      "path": "plugins/personal-skills/skills/base44-troubleshooter"
+    },
+    {
+      "name": "find-skills",
+      "restore_to": ".agents/skills/find-skills",
+      "path": "plugins/personal-skills/skills/find-skills"
+    },
+    {
+      "name": "frontend",
+      "restore_to": ".agents/skills/frontend",
+      "path": "plugins/personal-skills/skills/frontend"
+    },
+    {
+      "name": "humanizer",
+      "restore_to": ".agents/skills/humanizer",
+      "path": "plugins/humanizer/skills/humanizer"
+    },
+    {
+      "name": "pdf",
+      "restore_to": ".codex/skills/pdf",
+      "path": "plugins/personal-skills/skills/pdf"
+    },
+    {
+      "name": "playwright",
+      "restore_to": ".codex/skills/playwright",
+      "path": "plugins/personal-skills/skills/playwright"
+    }
+  ],
+  "plugins": [
+    {
+      "marketplace": "apify-plugins",
+      "name": "apify",
+      "versions": [
+        "1.1.0"
+      ],
+      "enabled": true
+    },
+    {
+      "marketplace": "claude-video",
+      "name": "watch",
+      "versions": [
+        "0.3.2"
+      ],
+      "enabled": true
+    },
+    {
+      "marketplace": "openai-bundled",
+      "name": "browser",
+      "versions": [
+        "26.1013.40934"
+      ],
+      "enabled": true
+    },
+    {
+      "marketplace": "openai-bundled",
+      "name": "chrome",
+      "versions": [
+        "26.1013.40934"
+      ],
+      "enabled": true
+    },
+    {
+      "marketplace": "openai-bundled",
+      "name": "code-review",
+      "versions": [
+        "26.1013.31256",
+        "26.1013.40934"
+      ],
+      "enabled": null
+    },
+    {
+      "marketplace": "openai-bundled",
+      "name": "codex-app-tools",
+      "versions": [
+        "0.1.6"
+      ],
+      "enabled": true
+    },
+    {
+      "marketplace": "openai-bundled",
+      "name": "computer-use",
+      "versions": [
+        "26.1013.40934"
+      ],
+      "enabled": true
+    },
+    {
+      "marketplace": "openai-bundled",
+      "name": "unified-computer-use",
+      "versions": [
+        "26.1013.40934"
+      ],
+      "enabled": true
+    },
+    {
+      "marketplace": "openai-bundled",
+      "name": "visualize",
+      "versions": [
+        "1.0.50"
+      ],
+      "enabled": true
+    },
+    {
+      "marketplace": "openai-curated-remote",
+      "name": "app-696609ce0304819185fafa6a660e0f1e",
+      "versions": [
+        "2.0.0"
+      ],
+      "enabled": null
+    },
+    {
+      "marketplace": "openai-curated-remote",
+      "name": "base44",
+      "versions": [
+        "4.0.1"
+      ],
+      "enabled": null
+    },
+    {
+      "marketplace": "openai-curated-remote",
+      "name": "github",
+      "versions": [
+        "0.1.12-5f7cd798dc99"
+      ],
+      "enabled": null
+    },
+    {
+      "marketplace": "openai-curated-remote",
+      "name": "openai-templates",
+      "versions": [
+        "0.1.6"
+      ],
+      "enabled": null
+    },
+    {
+      "marketplace": "openai-curated-remote",
+      "name": "pages",
+      "versions": [
+        "0.1.23"
+      ],
+      "enabled": null
+    },
+    {
+      "marketplace": "openai-curated-remote",
+      "name": "plugin-management",
+      "versions": [
+        "0.1.0"
+      ],
+      "enabled": null
+    },
+    {
+      "marketplace": "openai-curated-remote",
+      "name": "sites",
+      "versions": [
+        "1.0.0"
+      ],
+      "enabled": null
+    },
+    {
+      "marketplace": "openai-curated-remote",
+      "name": "work-pets",
+      "versions": [
+        "0.1.6"
+      ],
+      "enabled": null
+    },
+    {
+      "marketplace": "openai-primary-runtime",
+      "name": "documents",
+      "versions": [
+        "26.1017.11052"
+      ],
+      "enabled": true
+    },
+    {
+      "marketplace": "openai-primary-runtime",
+      "name": "pdf",
+      "versions": [
+        "26.1017.11052"
+      ],
+      "enabled": true
+    },
+    {
+      "marketplace": "openai-primary-runtime",
+      "name": "presentations",
+      "versions": [
+        "26.1017.11052"
+      ],
+      "enabled": true
+    },
+    {
+      "marketplace": "openai-primary-runtime",
+      "name": "spreadsheets",
+      "versions": [
+        "26.1017.11052"
+      ],
+      "enabled": true
+    },
+    {
+      "marketplace": "openai-primary-runtime",
+      "name": "template-creator",
+      "versions": [
+        "26.1017.11052"
+      ],
+      "enabled": true
+    },
+    {
+      "marketplace": "ponytail",
+      "name": "ponytail",
+      "versions": [
+        "5.3.2"
+      ],
+      "enabled": true
+    }
+  ],
+  "marketplaces": {
+    "openai-bundled": {
+      "source_type": "local",
+      "source": "\\\\?\\C:\\Users\\gavri\\.codex\\.tmp\\bundled-marketplaces\\openai-bundled"
+    },
+    "openai-primary-runtime": {
+      "source_type": "local",
+      "source": "\\\\?\\C:\\Users\\gavri\\.cache\\codex-runtimes\\codex-primary-runtime\\plugins\\openai-primary-runtime"
+    },
+    "ponytail": {
+      "source_type": "git",
+      "source": "https://github.com/DietrichGebert/ponytail.git"
+    },
+    "claude-video": {
+      "source_type": "git",
+      "source": "https://github.com/bradautomates/claude-video.git"
+    },
+    "apify-plugins": {
+      "source_type": "git",
+      "source": "https://github.com/apify/apify-codex-plugin.git"
+    }
+  },
+  "system_skills": [
+    "imagegen",
+    "openai-docs",
+    "review-agent",
+    "skill-creator",
+    "skill-installer"
+  ],
+  "excluded": [
+    "credentials, auth.json and .env",
+    "sessions, history, memories and databases",
+    "plugin cache and OpenAI-managed runtime",
+    "global application state containing conversation data"
+  ]
+}

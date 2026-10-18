@@ -1,0 +1,80 @@
+personality = "pragmatic"
+model = "gpt-6.1-sol"
+model_reasoning_effort = "medium"
+sandbox_mode = "workspace-write"
+service_tier = "default"
+
+approvals_reviewer = "user"
+[features]
+multi_agent = true
+js_repl = false
+
+[windows]
+sandbox = "elevated"
+
+[desktop]
+localeOverride = "fr-FR"
+default-service-tier = "priority"
+followUpQueueMode = "queue"
+keepRemoteControlAwakeWhilePluggedIn = true
+conversationDetailMode = "STEPS_COMMANDS"
+
+[desktop.open-in-target-preferences]
+global = "vscode"
+
+[marketplaces.ponytail]
+source_type = "git"
+source = "https://github.com/DietrichGebert/ponytail.git"
+
+[marketplaces.claude-video]
+source_type = "git"
+source = "https://github.com/bradautomates/claude-video.git"
+
+[marketplaces.apify-plugins]
+source_type = "git"
+source = "https://github.com/apify/apify-codex-plugin.git"
+
+[plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."documents@openai-primary-runtime"]
+enabled = true
+
+[plugins."spreadsheets@openai-primary-runtime"]
+enabled = true
+
+[plugins."presentations@openai-primary-runtime"]
+enabled = true
+
+[plugins."pdf@openai-primary-runtime"]
+enabled = true
+
+[plugins."template-creator@openai-primary-runtime"]
+enabled = true
+
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."chrome@openai-bundled"]
+enabled = true
+
+[plugins."visualize@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."ponytail@ponytail"]
+enabled = true
+
+[plugins."watch@claude-video"]
+enabled = true
+
+[plugins."apify@apify-plugins"]
+enabled = true
+
+[tui]
+screen_reader_detection_done = true

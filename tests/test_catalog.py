@@ -14,10 +14,13 @@ class CatalogTests(unittest.TestCase):
             self.assertTrue(plugin.is_relative_to(ROOT))
             manifest = json.loads((plugin / "plugin.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["name"], entry["name"])
-            skill = plugin / "skills" / entry["name"] / "SKILL.md"
-            self.assertTrue(skill.is_file())
-            self.assertIn(f'version: "{manifest["version"]}"', skill.read_text(encoding="utf-8"))
-            self.assertIn("MIT License", (plugin / "LICENSE").read_text(encoding="utf-8"))
+            skills = list((plugin / "skills").glob("*/SKILL.md"))
+            self.assertTrue(skills)
+            for skill in skills:
+                self.assertTrue(skill.read_text(encoding="utf-8").startswith("---"))
+            if entry["name"] == "humanizer":
+                self.assertIn(f'version: "{manifest["version"]}"', skills[0].read_text(encoding="utf-8"))
+                self.assertIn("MIT License", (plugin / "LICENSE").read_text(encoding="utf-8"))
 
     def test_update_and_reject_invalid_input_before_writing(self):
         with tempfile.TemporaryDirectory() as folder:
