@@ -42,6 +42,36 @@ def copy_package(source, destination):
             save(destination / relative, safe_bytes(path))
 
 
+def write_inventory(root, inventory):
+    lines = ["# Contenu du dépôt", "", "Liste générée à chaque export de la configuration. Les liens pointent vers les fichiers sauvegardés ; leur présence ne signifie pas qu'ils sont tous actifs ou compatibles avec tous les agents.", "", "## Configuration et maintenance", ""]
+    for folder in ["config/windows", "config/portable", "scripts", "tests", ".github/workflows"]:
+        for path in sorted((root / folder).rglob("*")):
+            if path.is_file() and "__pycache__" not in path.parts:
+                relative = path.relative_to(root).as_posix()
+                lines.append(f"- [{relative}]({relative})")
+    lines += ["", "- [Inventaire technique et sources](config/inventory.json)", "- [Guide d'installation et de restauration](README.md)", "- [Instructions de maintenance](AGENTS.md)", "- [Catalogue des plugins installables](.agents/plugins/marketplace.json)", "", "## Plugins installables du catalogue", ""]
+    for path in sorted((root / "plugins").glob("*/plugin.json")):
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        lines.append(f"- [{manifest['name']}]({path.relative_to(root).as_posix()})")
+    lines += ["", "## Skills personnels", "", f"{len(inventory['skills'])} skills, répartis entre les plugins Humanizer et Skills personnels.", "", "| Skill | Fichiers |", "| --- | --- |"]
+    for skill in sorted(inventory["skills"], key=lambda item: item["name"]):
+        lines.append(f"| {skill['name']} | [SKILL.md]({skill['path']}/SKILL.md) |")
+    lines += ["", "## Skills système sauvegardés", ""]
+    for name in inventory["system_skills"]:
+        lines.append(f"- [{name}](vendor/system-skills/{name}/SKILL.md)")
+    lines += ["", "## Packages des plugins sauvegardés", "", "L'état indiqué est celui connu dans la configuration exportée. « Non précisé » ne signifie pas désactivé.", "", "| Catalogue | Plugin | Versions sauvegardées | État configuré |", "| --- | --- | --- | --- |"]
+    for plugin in inventory["plugins"]:
+        state = "Activé" if plugin["enabled"] is True else "Désactivé" if plugin["enabled"] is False else "Non précisé"
+        versions = ", ".join(f"[{version}]({plugin['path']}/{version})" for version in plugin["versions"])
+        lines.append(f"| {plugin['marketplace']} | {plugin['name']} | {versions} | {state} |")
+    config_path = root / "config/windows/.codex/config.toml"
+    config = tomllib.loads(config_path.read_text(encoding="utf-8"))
+    lines += ["", "## Serveurs MCP déclarés", "", "Les déclarations sont sauvegardées ; les services et connexions ne sont pas inclus.", ""]
+    lines += [f"- `{name}`" for name in sorted(config.get("mcp_servers", {}))]
+    lines += ["", "## Exclusions", "", "Identifiants, clés et jetons, fichiers `.env` et `auth.json`, conversations, historiques, mémoires, bases de données et dépendances installées. Les métadonnées d'installation et les dossiers `latest` en double sont exclus.", "", "La tâche hebdomadaire propose les mises à jour Humanizer. Le reste de la sauvegarde et cette liste sont actualisés par `python scripts/export_config.py` ou lors d'une maintenance demandée.", ""]
+    save(root / "INVENTAIRE.md", "\n".join(lines).encode("utf-8"))
+
+
 def export(home, root):
     source = home / ".codex/config.toml"
     raw = safe_bytes(source)
@@ -91,6 +121,7 @@ def export(home, root):
         copy_package(system / name, root / "vendor/system-skills" / name)
     inventory = {"skills": skills, "plugins": installed, "marketplaces": config.get("marketplaces", {}), "system_skills": system_skills, "excluded": ["credentials, auth.json and .env", "sessions, history, memories and databases", "installation metadata, duplicate latest folders and dependency caches", "global application state containing conversation data"]}
     save(root / "config/inventory.json", (json.dumps(inventory, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
+    write_inventory(root, inventory)
     print(f"Exported {len(skills)} user skills and {len(installed)} plugin inventory entries")
 
 

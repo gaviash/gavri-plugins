@@ -2,6 +2,8 @@
 
 Catalogue privé de plugins réutilisables dans ChatGPT et Codex.
 
+**[Voir la liste complète des éléments inclus](INVENTAIRE.md)** : configurations, skills, packages des plugins, versions, serveurs MCP et automatisations. Cette liste est actualisée à chaque export.
+
 ## Catalogue
 
 | Plugin | Usage | Source |
@@ -94,7 +96,7 @@ Sur la machine dont on veut exporter la configuration, depuis la racine du dép�
 python scripts/export_config.py
 python -m unittest discover -s tests -v
 git diff
-git add config plugins/personal-skills vendor
+git add config plugins/personal-skills vendor INVENTAIRE.md
 git commit -m "Actualise ma configuration personnelle"
 git push
 ```

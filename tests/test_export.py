@@ -38,3 +38,8 @@ class ExportTests(unittest.TestCase):
             self.assertTrue((root / "vendor/system-skills/example/SKILL.md").is_file())
             self.assertFalse((root / "vendor/plugins/catalog/example/latest").exists())
             self.assertFalse(any(p.name in {".env", "auth.json"} for p in root.rglob("*")))
+            listing = (root / "INVENTAIRE.md").read_text(encoding="utf-8")
+            self.assertIn("plugins/personal-skills/skills/demo/SKILL.md", listing)
+            self.assertIn("vendor/plugins/catalog/example/1.0.0", listing)
+            self.assertIn("`node_repl`", listing)
+            self.assertNotIn("local.exe", listing)
