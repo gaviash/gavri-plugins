@@ -2,7 +2,7 @@
 
 Catalogue privé de plugins réutilisables dans ChatGPT et Codex.
 
-**[Voir la liste complète des éléments inclus](INVENTAIRE.md)** : configurations, skills, packages des plugins, versions, serveurs MCP et automatisations. Cette liste est actualisée à chaque export.
+**[Voir les ensembles inclus](INVENTAIRE.md)** : HyperFrames, Humanizer, REA, Base44, Watch et les autres outils, regroupés sans doublons. Les fichiers et versions sont détaillés dans l'[inventaire technique](config/inventory.json). La liste est actualisée à chaque export.
 
 ## Catalogue
 

@@ -42,33 +42,88 @@ def copy_package(source, destination):
             save(destination / relative, safe_bytes(path))
 
 
-def write_inventory(root, inventory):
-    lines = ["# Contenu du dépôt", "", "Liste générée à chaque export de la configuration. Les liens pointent vers les fichiers sauvegardés ; leur présence ne signifie pas qu'ils sont tous actifs ou compatibles avec tous les agents.", "", "## Configuration et maintenance", ""]
-    for folder in ["config/windows", "config/portable", "scripts", "tests", ".github/workflows"]:
-        for path in sorted((root / folder).rglob("*")):
-            if path.is_file() and "__pycache__" not in path.parts:
-                relative = path.relative_to(root).as_posix()
-                lines.append(f"- [{relative}]({relative})")
-    lines += ["", "- [Inventaire technique et sources](config/inventory.json)", "- [Guide d'installation et de restauration](README.md)", "- [Instructions de maintenance](AGENTS.md)", "- [Catalogue des plugins installables](.agents/plugins/marketplace.json)", "", "## Plugins installables du catalogue", ""]
-    for path in sorted((root / "plugins").glob("*/plugin.json")):
-        manifest = json.loads(path.read_text(encoding="utf-8"))
-        lines.append(f"- [{manifest['name']}]({path.relative_to(root).as_posix()})")
-    lines += ["", "## Skills personnels", "", f"{len(inventory['skills'])} skills, répartis entre les plugins Humanizer et Skills personnels.", "", "| Skill | Fichiers |", "| --- | --- |"]
-    for skill in sorted(inventory["skills"], key=lambda item: item["name"]):
-        lines.append(f"| {skill['name']} | [SKILL.md]({skill['path']}/SKILL.md) |")
-    lines += ["", "## Skills système sauvegardés", ""]
-    for name in inventory["system_skills"]:
-        lines.append(f"- [{name}](vendor/system-skills/{name}/SKILL.md)")
-    lines += ["", "## Packages des plugins sauvegardés", "", "L'état indiqué est celui connu dans la configuration exportée. « Non précisé » ne signifie pas désactivé.", "", "| Catalogue | Plugin | Versions sauvegardées | État configuré |", "| --- | --- | --- | --- |"]
+BUNDLE_INFO = {
+    "hyperframes": ("HyperFrames", "Création vidéo et animation : promos, vidéos explicatives, sous-titres, musique, Figma et présentations."),
+    "humanizer": ("Humanizer", "Réécriture naturelle en conservant le sens et les faits."),
+    "rea": ("REA — Reverse Engineer Anything", "Reverse engineering ; skill et déclaration du serveur MCP REA."),
+    "base44": ("Base44", "Développement Base44 : CLI, SDK, dépannage et travail dans le sandbox distant."),
+    "watch": ("Watch / Claude Video", "Analyse de vidéos à partir des images et de la transcription."),
+    "ponytail": ("Ponytail", "Développement minimal, revue de code, audit et suivi de la dette."),
+    "apify": ("Apify", "Scraping, développement d’Actors et intégration du SDK."),
+    "frontend": ("Frontend", "Conventions et bonnes pratiques de développement d’interfaces."),
+    "find-skills": ("Find Skills", "Recherche de skills à installer."),
+    "playwright": ("Playwright", "Automatisation du navigateur depuis le terminal."),
+    "pdf": ("PDF", "Lecture, création, rendu et vérification de PDF ; copies locale et OpenAI regroupées."),
+    "office": ("Documents et modèles OpenAI", "Documents Word, feuilles de calcul, présentations et modèles réutilisables."),
+    "computer-use": ("Navigation et contrôle de l’ordinateur", "Navigateur, Chrome, contrôle de l’ordinateur et backend Node REPL."),
+    "codex-tools": ("Outils Codex", "Revue de code, outils de l’application et gestion des plugins."),
+    "github": ("GitHub", "Accès aux dépôts, issues et pull requests."),
+    "pages": ("ChatGPT Pages / Space", "Création, modification et organisation des pages et espaces."),
+    "sites": ("Sites", "Création et gestion de sites web."),
+    "work-pets": ("Work Pets", "Création et gestion des compagnons animés ChatGPT."),
+    "visualize": ("Visualize", "Visualisations et outils interactifs dans la conversation."),
+    "system": ("Skills système OpenAI", "Génération d’images, documentation OpenAI, revue, création et installation de skills."),
+}
+PLUGIN_BUNDLES = {
+    **dict.fromkeys(["documents", "presentations", "spreadsheets", "template-creator", "openai-templates"], "office"),
+    **dict.fromkeys(["browser", "chrome", "computer-use", "unified-computer-use"], "computer-use"),
+    **dict.fromkeys(["code-review", "codex-app-tools", "plugin-management"], "codex-tools"),
+}
+
+
+def inventory_bundles(root, inventory):
+    lock_path = root / "config/windows/.agents/.skill-lock.json"
+    origins = json.loads(lock_path.read_text(encoding="utf-8")).get("skills", {}) if lock_path.exists() else {}
+    sources = {"heygen-com/hyperframes": "hyperframes", "base44/skills": "base44", "blader/humanizer": "humanizer", "vercel-labs/skills": "find-skills"}
+    bundles = {}
+    for skill in inventory["skills"]:
+        name = skill["name"]
+        key = sources.get(origins.get(name, {}).get("source"), name)
+        if name == "reverse-engineer-anything":
+            key = "rea"
+        if name.startswith("base44-"):
+            key = "base44"
+        target = f"{skill['path']}/SKILL.md"
+        bundles.setdefault(key, (name, "Skill personnel sauvegardé.", target))
+        if name == key:
+            bundles[key] = (name, "Skill personnel sauvegardé.", target)
     for plugin in inventory["plugins"]:
-        state = "Activé" if plugin["enabled"] is True else "Désactivé" if plugin["enabled"] is False else "Non précisé"
-        versions = ", ".join(f"[{version}]({plugin['path']}/{version})" for version in plugin["versions"])
-        lines.append(f"| {plugin['marketplace']} | {plugin['name']} | {versions} | {state} |")
-    config_path = root / "config/windows/.codex/config.toml"
-    config = tomllib.loads(config_path.read_text(encoding="utf-8"))
-    lines += ["", "## Serveurs MCP déclarés", "", "Les déclarations sont sauvegardées ; les services et connexions ne sont pas inclus.", ""]
-    lines += [f"- `{name}`" for name in sorted(config.get("mcp_servers", {}))]
-    lines += ["", "## Exclusions", "", "Identifiants, clés et jetons, fichiers `.env` et `auth.json`, conversations, historiques, mémoires, bases de données et dépendances installées. Les métadonnées d'installation et les dossiers `latest` en double sont exclus.", "", "La tâche hebdomadaire propose les mises à jour Humanizer. Le reste de la sauvegarde et cette liste sont actualisés par `python scripts/export_config.py` ou lors d'une maintenance demandée.", ""]
+        name = plugin["name"]
+        key = PLUGIN_BUNDLES.get(name, name)
+        if not plugin["versions"]:
+            continue
+        target = f"{plugin['path']}/{plugin['versions'][-1]}"
+        title, description = name, "Plugin sauvegardé."
+        for manifest_path in [root / target / "plugin.json", root / target / ".codex-plugin/plugin.json"]:
+            if manifest_path.exists():
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                title = manifest.get("interface", {}).get("displayName", name)
+                break
+        if title == "Mermaid Chart":
+            description = "Création, validation et affichage de diagrammes Mermaid."
+        bundles.setdefault(key, (title, description, target))
+    if inventory["system_skills"]:
+        bundles["system"] = ("", "", "vendor/system-skills")
+    config = tomllib.loads((root / "config/windows/.codex/config.toml").read_text(encoding="utf-8"))
+    for name in config.get("mcp_servers", {}):
+        key = {"rea": "rea", "node_repl": "computer-use"}.get(name, name)
+        bundles.setdefault(key, (name, "Serveur MCP déclaré ; connexion à rétablir sur la nouvelle installation.", "config/windows/.codex/config.toml"))
+    return {key: (*BUNDLE_INFO.get(key, (title, description)), target) for key, (title, description, target) in bundles.items()}
+
+
+def write_inventory(root, inventory):
+    lines = ["# Mes ensembles sauvegardés", "", "Une ligne par ensemble installé. Les sous-skills d’un même outil et ses copies locale/plugin sont regroupés."]
+    bundles = inventory_bundles(root, inventory)
+    primary = [key for key in ["hyperframes", "humanizer", "rea", "base44", "watch", "ponytail", "apify"] if key in bundles]
+    other = sorted(set(bundles) - set(primary), key=lambda key: bundles[key][0].casefold())
+    for heading, keys in [("Bundles ajoutés", primary), ("Autres outils et composants OpenAI", other)]:
+        if not keys:
+            continue
+        lines += ["", f"## {heading}", "", "| Ensemble | À quoi il sert | Référence |", "| --- | --- | --- |"]
+        for key in keys:
+            title, description, target = bundles[key]
+            lines.append(f"| **{title}** | {description} | [Fichiers]({target}) |")
+    lines += ["", "HyperFrames comprend tous ses workflows vidéo et ses modules techniques. Base44 regroupe CLI, SDK et dépannage. REA regroupe le skill et le MCP. Watch et Ponytail incluent leurs propres sous-skills. Le détail de chaque fichier et les versions restent dans l’[inventaire technique](config/inventory.json).", "", "## Installation depuis ce dépôt", "", "Le catalogue distribue les skills personnels dans deux packages : **Humanizer** et **Gavri — Skills personnels**. Ce sont les packages d’installation ; les ensembles ci-dessus décrivent les outils qu’ils contiennent ou dont les fichiers sont sauvegardés.", "", "Voir le [guide d’installation et de restauration](README.md). Les packages OpenAI archivés ne rétablissent pas les connexions aux services.", "", "## Configuration et maintenance incluses", "", "- [Configuration Windows](config/windows/.codex/config.toml) et [version portable](config/portable/config.toml).", "- [Instructions, règles et état Ponytail](config/windows/.codex) ; [sources des skills](config/windows/.agents/.skill-lock.json).", "- [Scripts d’export et de mise à jour](scripts), [tests](tests) et [automatisations GitHub](.github/workflows).", "- [Consignes de maintenance](AGENTS.md) et [catalogue d’installation](.agents/plugins/marketplace.json).", "", "## Actualisation", "", "Cette liste est régénérée à chaque export. La tâche hebdomadaire propose les mises à jour Humanizer ; les autres ensembles sont sauvegardés lors des exports ou d’une maintenance demandée.", "", "Les identifiants, clés, jetons, conversations, historiques, mémoires et dépendances installées sont exclus. La présence d’un ensemble dans la sauvegarde ne garantit pas son activation ni sa compatibilité avec tous les agents.", ""]
     save(root / "INVENTAIRE.md", "\n".join(lines).encode("utf-8"))
 
 

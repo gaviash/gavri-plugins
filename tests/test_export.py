@@ -1,11 +1,29 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.export_config import check_config, export, safe_bytes
+from scripts.export_config import check_config, export, inventory_bundles, safe_bytes
 
 
 class ExportTests(unittest.TestCase):
+    def test_bundles_merge_related_skills_and_plugin_copies(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "config/windows/.agents").mkdir(parents=True)
+            (root / "config/windows/.codex").mkdir(parents=True)
+            (root / "config/windows/.codex/config.toml").write_text('[mcp_servers.rea]\n[mcp_servers.node_repl]\n')
+            lock = {"skills": {name: {"source": "heygen-com/hyperframes"} for name in ["figma", "hyperframes", "media-use"]}}
+            (root / "config/windows/.agents/.skill-lock.json").write_text(json.dumps(lock))
+            inventory = {
+                "skills": [{"name": name, "path": f"skills/{name}"} for name in ["figma", "hyperframes", "media-use", "base44-cli", "base44-sdk", "reverse-engineer-anything", "pdf", "new-skill"]],
+                "plugins": [{"name": name, "path": f"plugins/{name}", "versions": ["1.0.0"]} for name in ["base44", "pdf", "browser", "chrome"]],
+                "system_skills": [],
+            }
+            bundles = inventory_bundles(root, inventory)
+            self.assertEqual(set(bundles), {"hyperframes", "base44", "rea", "pdf", "computer-use", "new-skill"})
+            self.assertEqual(bundles["hyperframes"][2], "skills/hyperframes/SKILL.md")
+
     def test_secret_fields_and_tokens_are_rejected(self):
         with self.assertRaises(ValueError):
             check_config({"mcp": {"API_KEY": "private-value"}})
@@ -41,5 +59,5 @@ class ExportTests(unittest.TestCase):
             listing = (root / "INVENTAIRE.md").read_text(encoding="utf-8")
             self.assertIn("plugins/personal-skills/skills/demo/SKILL.md", listing)
             self.assertIn("vendor/plugins/catalog/example/1.0.0", listing)
-            self.assertIn("`node_repl`", listing)
+            self.assertIn("config/windows/.codex/config.toml", listing)
             self.assertNotIn("local.exe", listing)
