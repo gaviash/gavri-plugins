@@ -5,7 +5,6 @@ sandbox_mode = "workspace-write"
 service_tier = "default"
 
 approvals_reviewer = "user"
-notify = [ "C:\\Users\\gavri\\AppData\\Local\\OpenAI\\Codex\\runtimes\\cua_node\\78fb63cda1a9e2b2\\bin\\node_modules\\@oai\\sky\\bin\\windows\\codex-computer-use.exe", "turn-ended" ]
 [features]
 multi_agent = true
 js_repl = false
@@ -90,14 +89,6 @@ global = "vscode"
 'C:\Users\gavri\Desktop' = "fileManager"
 '\\?\C:\Users\gavri\Desktop' = "vscode"
 
-[marketplaces.openai-bundled]
-source_type = "local"
-source = '\\?\C:\Users\gavri\.codex\.tmp\bundled-marketplaces\openai-bundled'
-
-[marketplaces.openai-primary-runtime]
-source_type = "local"
-source = '\\?\C:\Users\gavri\.cache\codex-runtimes\codex-primary-runtime\plugins\openai-primary-runtime'
-
 [marketplaces.ponytail]
 source_type = "git"
 source = "https://github.com/DietrichGebert/ponytail.git"
@@ -110,39 +101,6 @@ source = "https://github.com/bradautomates/claude-video.git"
 source_type = "git"
 source = "https://github.com/apify/apify-codex-plugin.git"
 
-[plugins."browser@openai-bundled"]
-enabled = true
-
-[plugins."documents@openai-primary-runtime"]
-enabled = true
-
-[plugins."spreadsheets@openai-primary-runtime"]
-enabled = true
-
-[plugins."presentations@openai-primary-runtime"]
-enabled = true
-
-[plugins."pdf@openai-primary-runtime"]
-enabled = true
-
-[plugins."template-creator@openai-primary-runtime"]
-enabled = true
-
-[plugins."codex-app-tools@openai-bundled"]
-enabled = true
-
-[plugins."chrome@openai-bundled"]
-enabled = true
-
-[plugins."visualize@openai-bundled"]
-enabled = true
-
-[plugins."unified-computer-use@openai-bundled"]
-enabled = true
-
-[plugins."computer-use@openai-bundled"]
-enabled = true
-
 [plugins."ponytail@ponytail"]
 enabled = true
 
@@ -151,30 +109,6 @@ enabled = true
 
 [plugins."apify@apify-plugins"]
 enabled = true
-
-[mcp_servers.node_repl]
-args = []
-command = 'C:\Users\gavri\AppData\Local\OpenAI\Codex\runtimes\cua_node\78fb63cda1a9e2b2\bin\node_repl.exe'
-env_vars = ["CODEX_WINDOWS_REGISTERED_CORE"]
-startup_timeout_sec = 120
-
-[mcp_servers.node_repl.env]
-NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
-NODE_REPL_NODE_MODULE_DIRS = 'C:\Users\gavri\AppData\Local\OpenAI\Codex\runtimes\cua_node\78fb63cda1a9e2b2\bin\node_modules'
-NODE_REPL_NODE_PATH = 'C:\Users\gavri\AppData\Local\OpenAI\Codex\runtimes\cua_node\78fb63cda1a9e2b2\bin\node.exe'
-NODE_REPL_TRUSTED_CODE_PATHS = 'C:\Users\gavri\.codex;C:\Users\gavri\AppData\Local\OpenAI\Codex\runtimes\cua_node\78fb63cda1a9e2b2\bin\node_modules'
-CODEX_HOME = 'C:\Users\gavri\.codex'
-BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
-BROWSER_USE_TINYSKY_ENABLED = "1"
-NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
-NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
-BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1013.40934"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"C:/Users/gavri/.codex/plugins/cache/openai-bundled/browser/26.1013.40934/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
-SKY_CUA_NATIVE_PIPE = "1"
-SKY_CUA_NATIVE_PIPE_DIRECTORY = '\\.\pipe\codex-computer-use-2303a70b-c736-49fa-bfa3-925c1059c646'
-CODEX_CLI_PATH = 'C:\Users\gavri\AppData\Local\OpenAI\Codex\bin\896a0166b774037a\codex.exe'
-NODE_REPL_UNTRUSTED_ENV_ALLOWLIST = "CODEX_WINDOWS_REGISTERED_CORE"
 
 [tui]
 screen_reader_detection_done = true

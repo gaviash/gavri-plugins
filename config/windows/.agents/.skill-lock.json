@@ -1,36 +1,6 @@
 {
   "version": 3,
   "skills": {
-    "base44-cli": {
-      "source": "base44/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/base44/skills.git",
-      "skillPath": "skills/base44-cli/SKILL.md",
-      "skillFolderHash": "2d81eb33827b0dfd1e73b826428a86356f8eb8a6",
-      "pluginName": "base44",
-      "installedAt": "2026-04-22T16:19:47.030Z",
-      "updatedAt": "2026-04-22T16:19:47.030Z"
-    },
-    "base44-sdk": {
-      "source": "base44/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/base44/skills.git",
-      "skillPath": "skills/base44-sdk/SKILL.md",
-      "skillFolderHash": "805c9e7b6d351ca1e8656089684873293a32a179",
-      "pluginName": "base44",
-      "installedAt": "2026-04-22T16:19:47.478Z",
-      "updatedAt": "2026-04-22T16:19:47.478Z"
-    },
-    "base44-troubleshooter": {
-      "source": "base44/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/base44/skills.git",
-      "skillPath": "skills/base44-troubleshooter/SKILL.md",
-      "skillFolderHash": "4e6f20dc2ca38ea9ee4e35ddfe8c006e4eeb8434",
-      "pluginName": "base44",
-      "installedAt": "2026-04-22T16:19:47.892Z",
-      "updatedAt": "2026-04-22T16:19:47.892Z"
-    },
     "find-skills": {
       "source": "vercel-labs/skills",
       "sourceType": "github",

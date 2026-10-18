@@ -1,4 +1,3 @@
-prefix_rule(pattern=["npx.cmd", "base44", "whoami"], decision="allow")
 prefix_rule(pattern=[".\\.venv\\Scripts\\python.exe", "transcribe_at1.py"], decision="allow")
 prefix_rule(pattern=["C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "-Command", "wsl.exe -d Ubuntu -- bash -lc \"id gavriel && if [ -e /home/gavriel/Xcode_26.6_Universal.xip ]; then stat -c '%n %s bytes' /home/gavriel/Xcode_26.6_Universal.xip; fi\""], decision="allow")
 prefix_rule(pattern=["C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "-Command", "wsl.exe -d Ubuntu -u gavriel -- bash -lc \"cp -- /mnt/c/Users/gavri/Downloads/Xcode_26.6_Universal.xip /home/gavriel/Xcode_26.6_Universal.xip && stat -c '%n %s bytes, owner %U:%G' /home/gavriel/Xcode_26.6_Universal.xip\""], decision="allow")
