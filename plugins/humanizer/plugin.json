@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "humanizer",
+  "version": "3.1.0",
+  "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Humanizer",
+        "shortDescription": "Réécrit les textes dans un style naturel en conservant les faits.",
+        "developerName": "Gavri · Humanizer par Siqi Chen",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Réécris ce texte avec Humanizer en gardant mon ton et toutes les informations."
+        ]
+      }
+    }
+  }
+}
