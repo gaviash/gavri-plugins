@@ -20,6 +20,7 @@ Instructions pour un agent Claude Code qui doit reproduire cette config sur une 
 
 - Ne pas appliquer `settings.local.json` ni d'autorisations venant d'une autre machine.
 - Ne versionner ni secrets, ni jetons, ni historique.
+- Ne JAMAIS ajouter Claude en co-auteur des commits ou des PR : pas de ligne `Co-Authored-By`, `Claude-Session` ni « Generated with Claude Code ». `settings.json` le garantit avec `attribution` vide et `includeCoAuthoredBy: false`.
 - Tout outil ajouté à Claude Code s'installe aussi dans Codex (voir la branche `main`), et inversement.
 
 ## Mettre à jour cet inventaire

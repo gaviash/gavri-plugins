@@ -47,5 +47,10 @@
   },
   "language": "French",
   "effortLevel": "medium",
-  "autoUpdatesChannel": "latest"
+  "autoUpdatesChannel": "latest",
+  "includeCoAuthoredBy": false,
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  }
 }
