@@ -1,5 +1,7 @@
 # Gavri Plugins
 
+> **Agent Claude Code : pour restaurer la config Claude Code, suis [claude/INSTALL.md](claude/INSTALL.md).**
+
 Catalogue privé de plugins réutilisables dans ChatGPT et Codex.
 
 **[Voir les ensembles inclus](INVENTAIRE.md)** : HyperFrames, Humanizer, REA, Watch et les autres outils ajoutés, regroupés sans doublons. Les fichiers et versions sont détaillés dans l'[inventaire technique](config/inventory.json). La liste est actualisée à chaque export.

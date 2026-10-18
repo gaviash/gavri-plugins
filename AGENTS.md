@@ -1,5 +1,7 @@
 # Maintenance du catalogue
 
+> **Agent Claude Code : pour restaurer la config Claude Code, suis [claude/INSTALL.md](claude/INSTALL.md).**
+
 Ce dépôt privé est la source de distribution des plugins personnels de Gavri.
 
 - Un plugin par dossier `plugins/<nom>`, déclaré dans `.agents/plugins/marketplace.json`.
