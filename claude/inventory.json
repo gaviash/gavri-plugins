@@ -1,5 +1,6 @@
 {
   "exported_at": "2026-10-18",
+  "updated_at": "2026-10-20",
   "settings_file": "claude/settings.json -> ~/.claude/settings.json",
   "marketplaces": [
     { "name": "claude-plugins-official", "repo": "anthropics/claude-plugins-official", "note": "built in, no need to add" },
@@ -21,6 +22,7 @@
   ],
   "user_hooks": [],
   "skills": [
+    { "name": "security-audit", "path": "~/.claude/skills/security-audit", "source": {"url": "https://github.com/cloudflare/security-audit-skill", "ref": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8", "path": "skills/security-audit", "license": "MIT"}, "install": "npx skills@1.7.4 add https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit --skill security-audit -g -a claude-code --copy -y", "requires": ["node>=22"], "verify": "Check the complete skill folder against the pinned source; run node --test validate-findings.test.cjs validate-coverage-ledger.test.cjs from that folder, then restart Claude Code and check /security-audit.", "note": "Keep all supporting files; copy the root LICENSE from the same repository at c1c8a8c1471069fb0e188eeaff69b8e8db6564a8 into the installed skill. Standalone skill, no plugin or Cloudflare account. Full audits require sub-agents and the OS-enforced sandbox specified in SKILL.md; installation does not start an audit." },
     { "name": "find-skills", "path": "~/.claude/skills/find-skills", "install": "npx skills add https://github.com/vercel-labs/skills --skill find-skills -g -a claude-code --copy -y" },
     { "name": "reverse-engineer-anything", "path": "~/.claude/skills/reverse-engineer-anything", "install": "installed by `npx rea-agents setup --client claude_code --yes` (see mcp_servers.rea)" },
     { "name": "playwright", "path": "~/.claude/skills/playwright", "install": "copy plugins/personal-skills/skills/playwright from this repo (main branch); in SKILL.md and references/cli.md replace CODEX_HOME/.codex with CLAUDE_HOME/.claude; delete agents/openai.yaml" },

@@ -11,11 +11,11 @@ Instructions pour un agent Claude Code qui doit reproduire cette config sur une 
    claude plugin marketplace add <repo>          # pour chaque entrée de marketplaces (sauf claude-plugins-official)
    claude plugin install <id> --scope user       # pour chaque entrée de plugins
    ```
-4. **Skills** : suivre la commande `install` de chaque entrée de `skills`. Les skills `playwright` et `frontend` viennent de la branche `main` de ce dépôt.
+4. **Skills** : suivre la commande `install` de chaque entrée de `skills`. Security Audit de [Cloudflare](https://github.com/cloudflare/security-audit-skill) est fixé au commit indiqué dans l’inventaire ; sauvegarder et comparer toute copie existante avant installation. Conserver toutes ses références, ses validateurs et la licence MIT du même commit. Il ne nécessite ni marketplace, ni hook, ni MCP, ni compte Cloudflare. Node.js suffit pour ses validateurs ; un audit complet nécessite aussi les sous-agents et le bac à sable décrits dans le skill. L’installation ne lance aucun audit. Les skills `playwright` et `frontend` viennent de la branche `main` de ce dépôt.
 5. **Serveurs MCP** : suivre la commande `install` de chaque entrée de `mcp_servers`. Pour REA, définir d'abord `GHIDRA_INSTALL_DIR` et `REA_JADX_MCP_JAR`.
 6. **Connexions** (à faire par l'utilisateur) : `/mcp` → `plugin:apify:apify` → Authenticate, puis `apify login`. Les clés API facultatives de `watch` se règlent à sa première utilisation.
 7. **Extension VS Code** : fusionner [vscode-settings.json](vscode-settings.json) dans les réglages utilisateur de VS Code (`%APPDATA%\Code\User\settings.json` sous Windows), sans toucher aux autres clés. Ces réglages ne concernent que l'extension Claude Code ; le reste de la config est partagé avec la CLI.
-8. Redémarrer Claude Code, puis vérifier avec `claude plugin list` et `claude mcp list`.
+8. Redémarrer Claude Code, puis vérifier avec `claude plugin list` et `claude mcp list`. Vérifier séparément les skills personnels : `/security-audit` doit être disponible. Dans `~/.claude/skills/security-audit`, lancer `node --test validate-findings.test.cjs validate-coverage-ledger.test.cjs`.
 
 ## Règles
 

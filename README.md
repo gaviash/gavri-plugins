@@ -4,6 +4,8 @@
 
 Catalogue privé de plugins réutilisables dans ChatGPT et Codex.
 
+Ajout Claude Code du **20 octobre 2026** : [Security Audit de Cloudflare](https://github.com/cloudflare/security-audit-skill), skill autonome installé depuis un commit fixé. La source, la commande de réinstallation et les vérifications figurent dans [l’inventaire Claude](claude/inventory.json) et son [guide](claude/INSTALL.md).
+
 **[Voir les ensembles inclus](INVENTAIRE.md)** : HyperFrames, Humanizer, REA, Watch et les autres outils ajoutés, regroupés sans doublons. Les fichiers et versions sont détaillés dans l'[inventaire technique](config/inventory.json). La liste est actualisée à chaque export.
 
 ## Catalogue
