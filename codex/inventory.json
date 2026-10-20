@@ -213,6 +213,32 @@
       ]
     },
     {
+      "id": "security-audit",
+      "title": "Security Audit — Cloudflare",
+      "kind": "skill_bundle",
+      "covers_skills": [
+        "security-audit"
+      ],
+      "source": {
+        "url": "https://github.com/cloudflare/security-audit-skill",
+        "ref": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+        "paths": [
+          "skills/security-audit"
+        ],
+        "license": "MIT"
+      },
+      "install": [
+        "python \"<SKILL_INSTALLER>\" --repo cloudflare/security-audit-skill --ref c1c8a8c1471069fb0e188eeaff69b8e8db6564a8 --path skills/security-audit --dest \"<CODEX_SKILLS>\"",
+        "Copy LICENSE from the same repository at c1c8a8c1471069fb0e188eeaff69b8e8db6564a8 to <CODEX_SKILLS>/security-audit/LICENSE."
+      ],
+      "verify": "Check the complete skill folder against the pinned source; run node --test validate-findings.test.cjs validate-coverage-ledger.test.cjs from that folder. Open a new session to load the skill.",
+      "requires": [
+        "node",
+        "python"
+      ],
+      "note": "Standalone agent-neutral skill; no marketplace, hooks, MCP server or API key. Full audits require sub-agents and an OS-enforced sandbox as specified by the skill; installation does not start an audit."
+    },
+    {
       "id": "pdf",
       "title": "Pdf",
       "kind": "skill_bundle",
@@ -561,6 +587,7 @@
     "product-launch-video",
     "remotion-to-hyperframes",
     "reverse-engineer-anything",
+    "security-audit",
     "slideshow",
     "talking-head-recut"
   ],
@@ -611,5 +638,6 @@
   "duplicate_sources_observed": [
     "Humanizer is exposed from both personal skills and a workspace plugin in this session; install one copy.",
     "Watch is exposed from both its Git marketplace and a workspace plugin; install one copy."
-  ]
+  ],
+  "updated_at": "2026-10-20"
 }

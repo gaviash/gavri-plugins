@@ -47,7 +47,9 @@ Les commandes de `skill_bundle` utilisent trois marqueurs à remplacer :
 
 Le helper accepte `--repo`, `--ref`, `--path`, `--dest` et `--name`. Un chemin source est un **dossier entier**. Conserver scripts, ressources, références et licences. Si le helper n'est pas disponible, récupérer le dépôt au commit indiqué et copier les mêmes dossiers ; contrôler la révision avant copie.
 
-HyperFrames s'installe avec ses **21** entrées `covers_skills`. Les autres commandes concernent Humanizer, Find Skills, PDF et Playwright. Ne pas installer une deuxième copie si un package équivalent fournit déjà le même skill. Le helper refuse un dossier existant : comparer, sauvegarder et résoudre ce cas au lieu de supprimer aveuglément.
+HyperFrames s'installe avec ses **21** entrées `covers_skills`. Les autres commandes concernent Humanizer, Find Skills, Security Audit de Cloudflare, PDF et Playwright. Ne pas installer une deuxième copie si un package équivalent fournit déjà le même skill. Le helper refuse un dossier existant : comparer, sauvegarder et résoudre ce cas au lieu de supprimer aveuglément.
+
+Pour Security Audit, utiliser `<CODEX_SKILLS>` et conserver le dossier entier ainsi que la licence MIT du même commit. Node.js exécute ses validateurs sans dépendance npm. Le skill est autonome : aucun plugin, hook, MCP ou compte Cloudflare à configurer. Les audits complets nécessitent des sous-agents et le bac à sable défini dans le skill ; cette installation ne lance aucun audit.
 
 Pour Frontend, vérifier le SHA-256 de `local-skills/frontend/SKILL.md`, puis copier le dossier dans `<AGENT_SKILLS>/frontend`. C'est la seule copie de skill fournie directement sur cette branche, faute de source amont connue.
 

@@ -14,7 +14,7 @@ L'accès au dépôt privé doit être autorisé dans Git ou GitHub CLI. Cette br
 
 ## Ensembles inclus
 
-État vérifié le **18 octobre 2026** : **15 composants**, couvrant les **27 skills personnels** retenus, les plugins supplémentaires et les connexions de compte disponibles.
+Inventaire du **18 octobre 2026**, complété le **20 octobre** avec Security Audit : **16 composants**, couvrant les **28 skills personnels** retenus, les plugins supplémentaires et les connexions de compte disponibles.
 
 | Ensemble | Source et méthode |
 | --- | --- |
@@ -24,6 +24,7 @@ L'accès au dépôt privé doit être autorisé dans Git ou GitHub CLI. Cette br
 | Ponytail | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) : plugin 5.3.2 et mode `full` |
 | Watch / Claude Video | [bradautomates/claude-video](https://github.com/bradautomates/claude-video) : plugin 0.3.2 |
 | Apify | [apify/apify-codex-plugin](https://github.com/apify/apify-codex-plugin) : plugin Codex 1.1.0 |
+| Security Audit — Cloudflare | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) : skill autonome, source fixée par commit, références et validateurs inclus |
 | Find Skills | [vercel-labs/skills](https://github.com/vercel-labs/skills) : skill `find-skills` |
 | Frontend personnel | [Contenu local](codex/local-skills/frontend/SKILL.md), sans source amont connue |
 | PDF | [openai/skills](https://github.com/openai/skills/tree/main/skills/.curated/pdf) : skill personnel, à ignorer si une copie équivalente est déjà disponible |
