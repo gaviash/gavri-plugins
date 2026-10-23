@@ -1,6 +1,6 @@
 {
   "exported_at": "2026-10-18",
-  "updated_at": "2026-10-20",
+  "updated_at": "2026-10-23",
   "settings_file": "claude/settings.json -> ~/.claude/settings.json",
   "marketplaces": [
     { "name": "claude-plugins-official", "repo": "anthropics/claude-plugins-official", "note": "built in, no need to add" },
@@ -8,7 +8,9 @@
     { "name": "humanizer", "repo": "blader/humanizer" },
     { "name": "claude-video", "repo": "bradautomates/claude-video" },
     { "name": "apify", "repo": "apify/apify-claude-code-plugin" },
-    { "name": "hyperframes", "repo": "heygen-com/hyperframes" }
+    { "name": "hyperframes", "repo": "heygen-com/hyperframes" },
+    { "name": "claude-kit", "repo": "johnnyvizz/claude-kit", "url": "https://github.com/johnnyvizz/claude-kit", "verified_commit": "c871c153ead54ad9547cc717d0f3e5a676c73986" },
+    { "name": "gavri-plugins", "repo": "gaviash/gavri-plugins", "ref": "claude", "url": "https://github.com/gaviash/gavri-plugins/tree/claude", "add": "claude plugin marketplace add https://github.com/gaviash/gavri-plugins.git#claude", "note": "home-made mods, files in plugins/<name> on this branch; private repo, needs a git credential for github.com" }
   ],
   "plugins": [
     { "id": "skill-creator@claude-plugins-official", "version": "ea10b213686c" },
@@ -18,11 +20,14 @@
     { "id": "humanizer@humanizer", "version": "3.1.0" },
     { "id": "watch@claude-video", "version": "0.3.2", "hooks": ["SessionStart"], "requires": ["python>=3.10", "ffmpeg", "yt-dlp", "deno"] },
     { "id": "apify@apify", "version": "1.0.2", "requires": ["apify-cli"], "auth": "/mcp -> plugin:apify:apify -> Authenticate (OAuth)" },
-    { "id": "hyperframes@hyperframes", "version": "0.8.169", "requires": ["node>=22", "ffmpeg", "chrome"] }
+    { "id": "hyperframes@hyperframes", "version": "0.8.169", "requires": ["node>=22", "ffmpeg", "chrome"] },
+    { "id": "session-band@claude-kit", "version": "0.2.0", "kind": "mod", "url": "https://github.com/johnnyvizz/claude-kit/tree/main/plugins/session-band", "install": "claude plugin marketplace add johnnyvizz/claude-kit && claude plugin install session-band@claude-kit --scope user", "note": "band above the prompt: turn, speed, cost, prompt cache countdown, context" },
+    { "id": "handoff@gavri-plugins", "version": "0.2.0", "kind": "mod", "home_made": true, "path": "plugins/handoff", "install": "claude plugin marketplace add https://github.com/gaviash/gavri-plugins.git#claude && claude plugin install handoff@gavri-plugins --scope user", "verify": "claude plugin test plugins/handoff, then /handoff in a session", "note": "Claude Code only (function-hooks mod, no Codex equivalent); calls sonnet via the session's own client" }
   ],
   "user_hooks": [],
   "skills": [
     { "name": "security-audit", "path": "~/.claude/skills/security-audit", "source": {"url": "https://github.com/cloudflare/security-audit-skill", "ref": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8", "path": "skills/security-audit", "license": "MIT"}, "install": "npx skills@1.7.4 add https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit --skill security-audit -g -a claude-code --copy -y", "requires": ["node>=22"], "verify": "Check the complete skill folder against the pinned source; run node --test validate-findings.test.cjs validate-coverage-ledger.test.cjs from that folder, then restart Claude Code and check /security-audit.", "note": "Keep all supporting files; copy the root LICENSE from the same repository at c1c8a8c1471069fb0e188eeaff69b8e8db6564a8 into the installed skill. Standalone skill, no plugin or Cloudflare account. Full audits require sub-agents and the OS-enforced sandbox specified in SKILL.md; installation does not start an audit." },
+    { "name": "excalidraw-diagram-generator", "path": "~/.claude/skills/excalidraw-diagram-generator", "source": {"url": "https://github.com/github/awesome-copilot", "path": "skills/excalidraw-diagram-generator", "folder_hash": "dd3f9353c4106a8929217b399865db3952f8c13f"}, "install": "npx skills add https://github.com/github/awesome-copilot --skill excalidraw-diagram-generator -g -a claude-code --copy -y" },
     { "name": "find-skills", "path": "~/.claude/skills/find-skills", "install": "npx skills add https://github.com/vercel-labs/skills --skill find-skills -g -a claude-code --copy -y" },
     { "name": "reverse-engineer-anything", "path": "~/.claude/skills/reverse-engineer-anything", "install": "installed by `npx rea-agents setup --client claude_code --yes` (see mcp_servers.rea)" },
     { "name": "playwright", "path": "~/.claude/skills/playwright", "install": "copy plugins/personal-skills/skills/playwright from this repo (main branch); in SKILL.md and references/cli.md replace CODEX_HOME/.codex with CLAUDE_HOME/.claude; delete agents/openai.yaml" },

@@ -12,7 +12,9 @@
     "humanizer@humanizer": true,
     "watch@claude-video": true,
     "apify@apify": true,
-    "hyperframes@hyperframes": true
+    "hyperframes@hyperframes": true,
+    "session-band@claude-kit": true,
+    "handoff@gavri-plugins": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -43,6 +45,19 @@
       "source": {
         "source": "github",
         "repo": "heygen-com/hyperframes"
+      }
+    },
+    "claude-kit": {
+      "source": {
+        "source": "github",
+        "repo": "johnnyvizz/claude-kit"
+      }
+    },
+    "gavri-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "gaviash/gavri-plugins",
+        "ref": "claude"
       }
     }
   },
