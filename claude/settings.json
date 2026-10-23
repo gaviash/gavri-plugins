@@ -55,8 +55,8 @@
     },
     "gavri-plugins": {
       "source": {
-        "source": "github",
-        "repo": "gaviash/gavri-plugins",
+        "source": "git",
+        "url": "https://github.com/gaviash/gavri-plugins.git",
         "ref": "claude"
       }
     }
