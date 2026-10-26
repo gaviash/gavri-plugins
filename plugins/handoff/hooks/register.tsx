@@ -8,7 +8,7 @@ const PANE = 'handoff'
 const MODEL = 'sonnet'
 const LIMIT = 120_000
 // Marge au-dessus des 650 mots demandés : c'est la consigne qui borne la longueur, pas cette limite.
-const MAX_TOKENS = 3000
+const MAX_TOKENS = 8000
 const STEPS = ['Lecture de la conversation', 'Contexte du projet', `Rédaction (${MODEL})`]
 const job = atom({ plugin: 'handoff', key: 'job' } as const, null, { shape: 'job-2' })
 const DOCS = ['README.md', 'CLAUDE.md', 'AGENTS.md']
@@ -75,16 +75,19 @@ async function run($: EngineInterface, note: string) {
       system: RULES,
       prompt: `${note ? `Note de l'utilisateur : ${note}\n\n` : ''}PROJET\n${project}\n\nCONVERSATION (condensée)\n${transcript}`,
       maxTokens: MAX_TOKENS,
+      // La réflexion compte dans maxTokens ; un résumé n'en a pas besoin.
+      effort: 'low',
       timeoutMs: 300_000,
     })
     if (!r.isAnswered) throw new Error(`modèle sans réponse (${r.reason})`)
-    // L'API ne donne pas de raison d'arrêt : atteindre la limite veut dire un texte coupé.
-    if (r.usage.output_tokens >= MAX_TOKENS) throw new Error(`handoff tronqué à ${MAX_TOKENS} tokens, relance /handoff`)
 
     const resume = `${r.text.trim()}\n\nReprends le travail là où il s'est arrêté.`
-    const tokens = r.usage.input_tokens + r.usage.output_tokens
-    await update($, job, (): Job => ({ step: 3, status: 'done', resume, tokens }))
-    $.ui.toast('Handoff prêt à copier.')
+    const output = r.usage.output_tokens
+    const tokens = r.usage.input_tokens + output
+    // L'API ne donne pas de raison d'arrêt : atteindre la limite veut dire un texte coupé, qu'on montre quand même.
+    const truncated = output >= MAX_TOKENS
+    await update($, job, (): Job => ({ step: 3, status: 'done', resume, tokens, output, truncated }))
+    $.ui.toast(truncated ? 'Handoff tronqué : vérifie la fin avant de copier.' : 'Handoff prêt à copier.')
   } catch (err) {
     await update($, job, (j): Job => ({ step: j?.step ?? 0, status: 'error', error: String(err) }))
   }
@@ -128,7 +131,8 @@ export const register: Register = on => {
         {j.status === 'error' && <Text color="red">{j.error}</Text>}
         {j.status === 'done' && j.resume && (
           <Box flexDirection="column" marginTop={1}>
-            <Text dimColor>{j.resume.length} caractères · {j.tokens} tokens</Text>
+            <Text dimColor>{j.resume.length} caractères · {j.tokens} tokens · {j.output} en sortie</Text>
+            {j.truncated && <Text color="warning">Tronqué à {MAX_TOKENS} tokens : la fin manque.</Text>}
             <Text>Handoff prêt à coller dans une autre session.</Text>
             <Box marginTop={1}>
               <Button key="prompt" label="Copier le handoff" variant="primary" onPress={copy(j.resume)} />

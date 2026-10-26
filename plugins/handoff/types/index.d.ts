@@ -4,6 +4,8 @@ export type Job = {
   error?: string
   resume?: string
   tokens?: number
+  output?: number
+  truncated?: boolean
 }
 
 declare module 'claude-code' {
