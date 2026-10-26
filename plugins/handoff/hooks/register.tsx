@@ -7,25 +7,25 @@ const PANE = 'handoff'
 // Un modèle léger hors contexte : il lit un résumé de la conversation au lieu de tout l'historique.
 const MODEL = 'sonnet'
 const LIMIT = 120_000
+// Marge au-dessus des 500 mots demandés : c'est la consigne qui borne la longueur, pas cette limite.
+const MAX_TOKENS = 3000
 const STEPS = ['Lecture de la conversation', 'Contexte du projet', `Rédaction (${MODEL})`]
 const job = atom({ plugin: 'handoff', key: 'job' } as const, null, { shape: 'job-2' })
 const DOCS = ['README.md', 'CLAUDE.md', 'AGENTS.md']
 
 // La nouvelle session lit déjà le repo et ses docs : le handoff ne porte que ce qu'elle ne peut pas retrouver.
-const RULES = `Tu écris le prompt de reprise qu'une nouvelle session Claude Code reçoit pour continuer la conversation actuelle,comme un AGENTS.md propre à cette conversation.
-Le but : que la nouvelle session comprenne le projet et l'utilisateur sans rien relire ni rien redemander.
-Garde uniquement ce qui changerait son travail : les changements importants, les décisions et leur raison, ce que l'utilisateur a corrigé ou refusé, la suite.
-Pas d'historique pas à pas, pas de liste de toutes les actions, pas de détails mineurs ni de tentatives sans conséquence.
-Réponds UNIQUEMENT par le document Markdown, pas torp long, en puces courtes, en omettant une section vide :
+const RULES = `Tu écris le prompt de reprise qu'une nouvelle session Claude Code reçoit pour continuer la conversation actuelle.
+Cette session a déjà accès au repo et lit README.md, CLAUDE.md et AGENTS.md : ne décris pas le projet et ne recopie pas ces fichiers.
+Garde uniquement ce qui changerait son travail. Pas d'historique pas à pas, pas de détails mineurs, pas de chiffres de mesure, pas de nombre de tests.
+Réponds UNIQUEMENT par le document Markdown, 500 mots maximum, en puces courtes d'une ligne, en omettant une section vide :
 # Contexte : <titre>
-## Le projet (ce qu'est le repo, à quoi il sert, stack, organisation des dossiers importants)
-## Règles et conventions (celles du projet et celles fixées pendant la conversation)
-## L'utilisateur (langue, préférences, façon de travailler, ce qu'il a corrigé ou refusé)
-## La conversation (ce qu'on cherchait à faire, ce qui a été fait, où on en est)
-## Ce qu'on a essayé et décidé (chaque tentative gardée ou abandonnée, et pourquoi)
-## Points d'attention (pièges, limites connues, choses à ne pas refaire)
+## Règles et conventions (seulement celles fixées pendant la conversation, absentes des fichiers du repo)
+## L'utilisateur (langue, façon de travailler, ce qu'il a corrigé ou refusé ; 3 à 5 puces)
+## La conversation (l'objectif, les changements importants en une ligne chacun, où on en est)
+## Ce qu'on a essayé et décidé (seulement les choix qui engagent la suite, avec leur raison en quelques mots)
+## Points d'attention (pièges, limites connues, et ce qui reste incertain à vérifier dans le code)
 Ne parle pas de git : ni commits, ni modifications non committées, ni fichiers non suivis.
-Sois factuel et dense , n'invente rien, écris dans la langue de la conversation.`
+Sois factuel, n'invente rien, ne te contredis pas, écris dans la langue de la conversation.`
 
 const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}…` : s)
 
@@ -74,10 +74,12 @@ async function run($: EngineInterface, note: string) {
       model: MODEL,
       system: RULES,
       prompt: `${note ? `Note de l'utilisateur : ${note}\n\n` : ''}PROJET\n${project}\n\nCONVERSATION (condensée)\n${transcript}`,
-      maxTokens: 2000,
+      maxTokens: MAX_TOKENS,
       timeoutMs: 300_000,
     })
     if (!r.isAnswered) throw new Error(`modèle sans réponse (${r.reason})`)
+    // L'API ne donne pas de raison d'arrêt : atteindre la limite veut dire un texte coupé.
+    if (r.usage.output_tokens >= MAX_TOKENS) throw new Error(`handoff tronqué à ${MAX_TOKENS} tokens, relance /handoff`)
 
     const resume = `${r.text.trim()}\n\nReprends le travail là où il s'est arrêté.`
     const tokens = r.usage.input_tokens + r.usage.output_tokens
