@@ -43,6 +43,9 @@ def check():
         config = tomllib.loads((ROOT / inventory[key]).read_text(encoding="utf-8"))
         assert not {"projects", "hooks", "mcp_servers", "notify"} & config.keys()
     assert not (ROOT / "vendor").exists() and not (ROOT / "plugins").exists(), "Heavy package copy reintroduced"
+    config = tomllib.loads((ROOT / inventory["settings_file"]).read_text(encoding="utf-8"))
+    assert config["sandbox_mode"] == "danger-full-access", "Expected YOLO sandbox mode"
+    assert config["approval_policy"] == "never", "Expected YOLO approval policy"
     for document in ROOT.rglob("*.md"):
         if ".tmp" in document.parts:
             continue

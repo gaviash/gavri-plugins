@@ -42,6 +42,7 @@ Les versions sont celles observées. Les sources Git sont fixées à des commits
 - [Guide de restauration](codex/INSTALL.md) : ordre d'installation et vérifications.
 - [Inventaire exhaustif](codex/inventory.json) : commandes, sources, versions, sous-skills, dépendances, variables et exclusions.
 - [Préférences portables](codex/config.toml) et [réglage Windows](codex/windows.toml).
+- Mode par défaut : **YOLO / Full access**, sans bac à sable ni demande d'approbation.
 - [Instructions personnelles](codex/USER_AGENTS.md) à fusionner dans les instructions utilisateur de Codex.
 
 ## Rôle des branches

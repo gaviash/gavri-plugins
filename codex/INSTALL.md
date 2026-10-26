@@ -15,6 +15,8 @@ Les composants intégrés à Codex et Base44 sont exclus volontairement. Ne pas 
 
 Fusionner les clés de [config.toml](config.toml) dans la configuration utilisateur, sans supprimer les autres tables. Sous Windows uniquement, examiner puis fusionner [windows.toml](windows.toml) si la politique de la destination le permet. Ne pas modifier une politique administrée. Si le modèle ou une option n'est pas disponible, signaler la différence et conserver une valeur compatible existante plutôt que d'en inventer une.
 
+Le mode par défaut demandé par Gavri est **YOLO / Full access** : `sandbox_mode = "danger-full-access"` et `approval_policy = "never"`. Il donne accès aux fichiers et au réseau sans bac à sable ni demande d'approbation. Redémarrer Codex ou ouvrir une nouvelle session pour charger ces valeurs ; un profil, une configuration de projet ou une option de lancement peut les remplacer.
+
 Fusionner [USER_AGENTS.md](USER_AGENTS.md) dans le `AGENTS.md` utilisateur existant. Le fichier personnel de la source est vide ; ces préférences portables reprennent le français, Ponytail full et l'absence d'attribution automatique observée dans la configuration Claude.
 
 Les chemins de projets approuvés, préférences d'éditeur par dossier, règles d'autorisation de commandes, validations de hooks, pipes navigateur et notifications du runtime sont propres à la machine et ne doivent pas être copiés. Leurs catégories sont explicitement recensées dans `machine_specific_state_not_restored`.
