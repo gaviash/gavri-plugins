@@ -7,7 +7,7 @@ const PANE = 'handoff'
 // Un modèle léger hors contexte : il lit un résumé de la conversation au lieu de tout l'historique.
 const MODEL = 'sonnet'
 const LIMIT = 120_000
-// Marge au-dessus des 500 mots demandés : c'est la consigne qui borne la longueur, pas cette limite.
+// Marge au-dessus des 650 mots demandés : c'est la consigne qui borne la longueur, pas cette limite.
 const MAX_TOKENS = 3000
 const STEPS = ['Lecture de la conversation', 'Contexte du projet', `Rédaction (${MODEL})`]
 const job = atom({ plugin: 'handoff', key: 'job' } as const, null, { shape: 'job-2' })
@@ -17,7 +17,7 @@ const DOCS = ['README.md', 'CLAUDE.md', 'AGENTS.md']
 const RULES = `Tu écris le prompt de reprise qu'une nouvelle session Claude Code reçoit pour continuer la conversation actuelle.
 Cette session a déjà accès au repo et lit README.md, CLAUDE.md et AGENTS.md : ne décris pas le projet et ne recopie pas ces fichiers.
 Garde uniquement ce qui changerait son travail. Pas d'historique pas à pas, pas de détails mineurs, pas de chiffres de mesure, pas de nombre de tests.
-Réponds UNIQUEMENT par le document Markdown, 500 mots maximum, en puces courtes d'une ligne, en omettant une section vide :
+Réponds UNIQUEMENT par le document Markdown, 650 mots maximum, en puces courtes d'une ligne, en omettant une section vide :
 # Contexte : <titre>
 ## Règles et conventions (seulement celles fixées pendant la conversation, absentes des fichiers du repo)
 ## L'utilisateur (langue, façon de travailler, ce qu'il a corrigé ou refusé ; 3 à 5 puces)
