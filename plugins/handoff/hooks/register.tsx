@@ -11,9 +11,12 @@ const STEPS = ['Lecture de la conversation', 'Contexte du projet', `Rédaction (
 const job = atom({ plugin: 'handoff', key: 'job' } as const, null, { shape: 'job-2' })
 const DOCS = ['README.md', 'CLAUDE.md', 'AGENTS.md']
 
-const RULES = `Tu écris le contexte qu'une nouvelle session Claude Code reçoit pour continuer la conversation actuelle, comme un AGENTS.md propre à cette conversation.
+// La nouvelle session lit déjà le repo et ses docs : le handoff ne porte que ce qu'elle ne peut pas retrouver.
+const RULES = `Tu écris le prompt de reprise qu'une nouvelle session Claude Code reçoit pour continuer la conversation actuelle,comme un AGENTS.md propre à cette conversation.
 Le but : que la nouvelle session comprenne le projet et l'utilisateur sans rien relire ni rien redemander.
-Réponds UNIQUEMENT par le document Markdown, avec exactement ces sections :
+Garde uniquement ce qui changerait son travail : les changements importants, les décisions et leur raison, ce que l'utilisateur a corrigé ou refusé, la suite.
+Pas d'historique pas à pas, pas de liste de toutes les actions, pas de détails mineurs ni de tentatives sans conséquence.
+Réponds UNIQUEMENT par le document Markdown, pas torp long, en puces courtes, en omettant une section vide :
 # Contexte : <titre>
 ## Le projet (ce qu'est le repo, à quoi il sert, stack, organisation des dossiers importants)
 ## Règles et conventions (celles du projet et celles fixées pendant la conversation)
@@ -22,7 +25,7 @@ Réponds UNIQUEMENT par le document Markdown, avec exactement ces sections :
 ## Ce qu'on a essayé et décidé (chaque tentative gardée ou abandonnée, et pourquoi)
 ## Points d'attention (pièges, limites connues, choses à ne pas refaire)
 Ne parle pas de git : ni commits, ni modifications non committées, ni fichiers non suivis.
-Sois factuel et dense, n'invente rien, écris dans la langue de la conversation.`
+Sois factuel et dense , n'invente rien, écris dans la langue de la conversation.`
 
 const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}…` : s)
 
@@ -71,7 +74,7 @@ async function run($: EngineInterface, note: string) {
       model: MODEL,
       system: RULES,
       prompt: `${note ? `Note de l'utilisateur : ${note}\n\n` : ''}PROJET\n${project}\n\nCONVERSATION (condensée)\n${transcript}`,
-      maxTokens: 8000,
+      maxTokens: 2000,
       timeoutMs: 300_000,
     })
     if (!r.isAnswered) throw new Error(`modèle sans réponse (${r.reason})`)
