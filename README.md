@@ -14,7 +14,7 @@ L'accès au dépôt privé doit être autorisé dans Git ou GitHub CLI. Cette br
 
 ## Ensembles inclus
 
-Inventaire du **18 octobre 2026**, complété le **20 octobre** avec Security Audit : **16 composants**, couvrant les **28 skills personnels** retenus, les plugins supplémentaires et les connexions de compte disponibles.
+Inventaire du **18 octobre 2026**, complété le **20 octobre** avec Security Audit et le **26 octobre** avec Excalidraw : **17 composants**, couvrant les **29 skills personnels** retenus, les plugins supplémentaires et les connexions de compte disponibles.
 
 | Ensemble | Source et méthode |
 | --- | --- |
@@ -26,6 +26,7 @@ Inventaire du **18 octobre 2026**, complété le **20 octobre** avec Security Au
 | Apify | [apify/apify-codex-plugin](https://github.com/apify/apify-codex-plugin) : plugin Codex 1.1.0 |
 | Security Audit — Cloudflare | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) : skill autonome, source fixée par commit, références et validateurs inclus |
 | Find Skills | [vercel-labs/skills](https://github.com/vercel-labs/skills) : skill `find-skills` |
+| Excalidraw Diagram Generator | [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/b1a00457c0b8794243883f387e7de71e88800e3e/skills/excalidraw-diagram-generator) : skill complet avec scripts Python, références et modèles |
 | Frontend personnel | [Contenu local](codex/local-skills/frontend/SKILL.md), sans source amont connue |
 | PDF | [openai/skills](https://github.com/openai/skills/tree/main/skills/.curated/pdf) : skill personnel, à ignorer si une copie équivalente est déjà disponible |
 | Playwright | [openai/skills](https://github.com/openai/skills/tree/main/skills/.curated/playwright) : skill et ressources CLI |
@@ -42,6 +43,7 @@ Les versions sont celles observées. Les sources Git sont fixées à des commits
 - [Guide de restauration](codex/INSTALL.md) : ordre d'installation et vérifications.
 - [Inventaire exhaustif](codex/inventory.json) : commandes, sources, versions, sous-skills, dépendances, variables et exclusions.
 - [Préférences portables](codex/config.toml) et [réglage Windows](codex/windows.toml).
+- Vitesse de défilement de la souris dans la TUI : `tui.mouse_scroll_speed = 4.0`.
 - Mode par défaut : **YOLO / Full access**, sans bac à sable ni demande d'approbation.
 - [Instructions personnelles](codex/USER_AGENTS.md) à fusionner dans les instructions utilisateur de Codex.
 

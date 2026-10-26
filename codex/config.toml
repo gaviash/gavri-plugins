@@ -20,3 +20,6 @@ conversationDetailMode = "STEPS_COMMANDS"
 
 [desktop.open-in-target-preferences]
 global = "vscode"
+
+[tui]
+mouse_scroll_speed = 4.0

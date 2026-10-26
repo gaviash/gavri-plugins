@@ -213,6 +213,28 @@
       ]
     },
     {
+      "id": "excalidraw-diagram-generator",
+      "title": "Excalidraw Diagram Generator",
+      "kind": "skill_bundle",
+      "covers_skills": [
+        "excalidraw-diagram-generator"
+      ],
+      "source": {
+        "url": "https://github.com/github/awesome-copilot",
+        "ref": "b1a00457c0b8794243883f387e7de71e88800e3e",
+        "paths": [
+          "skills/excalidraw-diagram-generator"
+        ]
+      },
+      "install": [
+        "python \"<SKILL_INSTALLER>\" --repo github/awesome-copilot --ref b1a00457c0b8794243883f387e7de71e88800e3e --path skills/excalidraw-diagram-generator --dest \"<AGENT_SKILLS>\""
+      ],
+      "verify": "Check the complete skill folder in <AGENT_SKILLS>/excalidraw-diagram-generator, including scripts, references and templates; keep supporting resources, not just SKILL.md.",
+      "requires": [
+        "python"
+      ]
+    },
+    {
       "id": "security-audit",
       "title": "Security Audit — Cloudflare",
       "kind": "skill_bundle",
@@ -563,6 +585,7 @@
   ],
   "observed_local_skill_names": [
     "embedded-captions",
+    "excalidraw-diagram-generator",
     "faceless-explainer",
     "figma",
     "find-skills",
@@ -593,6 +616,7 @@
   ],
   "observed_folder_hashes": {
     "embedded-captions": "870296ea2ca6850434cfd8a90c26ab849f14a648",
+    "excalidraw-diagram-generator": "dd3f9353c4106a8929217b399865db3952f8c13f",
     "faceless-explainer": "3e005b45a59d815e70eeda7a6677e4fdbfaa28a0",
     "figma": "00d8cd2eb6b34cd994bb391b556dda13b1b1e71c",
     "find-skills": "76a98a285cb0434f3d39e1a873823556330e398b",
@@ -639,5 +663,5 @@
     "Humanizer is exposed from both personal skills and a workspace plugin in this session; install one copy.",
     "Watch is exposed from both its Git marketplace and a workspace plugin; install one copy."
   ],
-  "updated_at": "2026-10-20"
+  "updated_at": "2026-10-26"
 }

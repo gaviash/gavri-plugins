@@ -15,6 +15,8 @@ Les composants intégrés à Codex et Base44 sont exclus volontairement. Ne pas 
 
 Fusionner les clés de [config.toml](config.toml) dans la configuration utilisateur, sans supprimer les autres tables. Sous Windows uniquement, examiner puis fusionner [windows.toml](windows.toml) si la politique de la destination le permet. Ne pas modifier une politique administrée. Si le modèle ou une option n'est pas disponible, signaler la différence et conserver une valeur compatible existante plutôt que d'en inventer une.
 
+Dans `[tui]`, conserver `mouse_scroll_speed = 4.0` pour la vitesse de défilement de la souris.
+
 Le mode par défaut demandé par Gavri est **YOLO / Full access** : `sandbox_mode = "danger-full-access"` et `approval_policy = "never"`. Il donne accès aux fichiers et au réseau sans bac à sable ni demande d'approbation. Redémarrer Codex ou ouvrir une nouvelle session pour charger ces valeurs ; un profil, une configuration de projet ou une option de lancement peut les remplacer.
 
 Fusionner [USER_AGENTS.md](USER_AGENTS.md) dans le `AGENTS.md` utilisateur existant. Le fichier personnel de la source est vide ; ces préférences portables reprennent le français, Ponytail full et l'absence d'attribution automatique observée dans la configuration Claude.
@@ -49,7 +51,9 @@ Les commandes de `skill_bundle` utilisent trois marqueurs à remplacer :
 
 Le helper accepte `--repo`, `--ref`, `--path`, `--dest` et `--name`. Un chemin source est un **dossier entier**. Conserver scripts, ressources, références et licences. Si le helper n'est pas disponible, récupérer le dépôt au commit indiqué et copier les mêmes dossiers ; contrôler la révision avant copie.
 
-HyperFrames s'installe avec ses **21** entrées `covers_skills`. Les autres commandes concernent Humanizer, Find Skills, Security Audit de Cloudflare, PDF et Playwright. Ne pas installer une deuxième copie si un package équivalent fournit déjà le même skill. Le helper refuse un dossier existant : comparer, sauvegarder et résoudre ce cas au lieu de supprimer aveuglément.
+HyperFrames s'installe avec ses **21** entrées `covers_skills`. Les autres commandes concernent Humanizer, Find Skills, Excalidraw Diagram Generator, Security Audit de Cloudflare, PDF et Playwright. Ne pas installer une deuxième copie si un package équivalent fournit déjà le même skill. Le helper refuse un dossier existant : comparer, sauvegarder et résoudre ce cas au lieu de supprimer aveuglément.
+
+Pour Excalidraw, installer le dossier complet dans `<AGENT_SKILLS>` : scripts Python, références et modèles inclus. Les scripts utilisent uniquement la bibliothèque standard Python ; les bibliothèques d'icônes restent facultatives.
 
 Pour Security Audit, utiliser `<CODEX_SKILLS>` et conserver le dossier entier ainsi que la licence MIT du même commit. Node.js exécute ses validateurs sans dépendance npm. Le skill est autonome : aucun plugin, hook, MCP ou compte Cloudflare à configurer. Les audits complets nécessitent des sous-agents et le bac à sable défini dans le skill ; cette installation ne lance aucun audit.
 
