@@ -21,10 +21,10 @@ Réponds UNIQUEMENT par le document Markdown, 650 mots maximum, en puces courtes
 # Contexte : <titre>
 ## Règles et conventions (seulement celles fixées pendant la conversation, absentes des fichiers du repo)
 ## L'utilisateur (langue, façon de travailler, ce qu'il a corrigé ou refusé ; 3 à 5 puces)
-## La conversation (l'objectif, les changements importants en une ligne chacun, où on en est)
+## La conversation (l'objectif, les changements importants en une ligne chacun, et en dernier la dernière étape faite)
 ## Ce qu'on a essayé et décidé (seulement les choix qui engagent la suite, avec leur raison en quelques mots)
 ## Points d'attention (pièges, limites connues, et ce qui reste incertain à vérifier dans le code)
-Ne parle pas de git : ni commits, ni modifications non committées, ni fichiers non suivis.
+Ne décris pas l'état git (branche, commits, modifications non committées) : la session le lit elle-même. Garde en revanche les conventions de commit et ce que l'utilisateur a interdit.
 Sois factuel, n'invente rien, ne te contredis pas, écris dans la langue de la conversation.`
 
 const cut = (s: string, n: number) => (s.length > n ? `${s.slice(0, n)}…` : s)
@@ -81,7 +81,7 @@ async function run($: EngineInterface, note: string) {
     })
     if (!r.isAnswered) throw new Error(`modèle sans réponse (${r.reason})`)
 
-    const resume = `${r.text.trim()}\n\nReprends le travail là où il s'est arrêté.`
+    const resume = r.text.trim()
     const output = r.usage.output_tokens
     const tokens = r.usage.input_tokens + output
     // L'API ne donne pas de raison d'arrêt : atteindre la limite veut dire un texte coupé, qu'on montre quand même.
