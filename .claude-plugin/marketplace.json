@@ -3,6 +3,6 @@
   "owner": { "name": "Gavriel Myara" },
   "metadata": { "description": "Mods Claude Code faits maison par Gavri." },
   "plugins": [
-    { "name": "handoff", "source": "./plugins/handoff", "description": "Mod : /handoff rédige le contexte de la conversation à copier dans une nouvelle session.", "version": "0.2.0", "category": "mod" }
+    { "name": "handoff", "source": "./plugins/handoff", "description": "Mod : /handoff rédige le contexte de la conversation à copier dans une nouvelle session.", "version": "0.3.0", "category": "mod" }
   ]
 }

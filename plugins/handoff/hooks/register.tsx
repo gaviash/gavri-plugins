@@ -72,8 +72,11 @@ async function run($: EngineInterface, note: string) {
     await step(2)
     const r = await $.model.complete({
       model: MODEL,
-      system: RULES,
-      prompt: `${note ? `Note de l'utilisateur : ${note}\n\n` : ''}PROJET\n${project}\n\nCONVERSATION (condensée)\n${transcript}`,
+      // Dans le system, après RULES : la note cadre ou complète la consigne, et l'emporte en cas de conflit.
+      system: note
+        ? `${RULES}\n\nCONSIGNE DE L'UTILISATEUR, prioritaire sur les règles ci-dessus (contenu, sections, longueur) en cas de conflit, à appliquer en complément sinon :\n${note}`
+        : RULES,
+      prompt: `PROJET\n${project}\n\nCONVERSATION (condensée)\n${transcript}`,
       maxTokens: MAX_TOKENS,
       // La réflexion compte dans maxTokens ; un résumé n'en a pas besoin.
       effort: 'low',
@@ -108,7 +111,9 @@ export const register: Register = on => {
     if ((await read($, job))?.status === 'running') return { text: 'Handoff déjà en cours.' }
     await update($, job, (): Job => ({ step: 0, status: 'running' }))
     // Hors du dispatch de la commande, pour que la rédaction ne soit pas liée à son budget.
-    $.clock.after(0, () => void run($, e.args.trim()))
+    // Un $.command.run sans args arrive avec args absent, pas "".
+    const note = (e.args ?? '').trim()
+    $.clock.after(0, () => void run($, note))
     return { text: 'Handoff lancé (panneau à droite).' }
   })
 
