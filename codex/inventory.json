@@ -235,6 +235,28 @@
       ]
     },
     {
+      "id": "impeccable",
+      "title": "Impeccable",
+      "kind": "skill_bundle",
+      "covers_skills": [
+        "impeccable"
+      ],
+      "source": {
+        "url": "https://github.com/pbakaus/impeccable",
+        "ref": "d34c87e1a00989ae8dbdd7f6b30b70f23319e860",
+        "paths": [
+          ".agents/skills/impeccable"
+        ],
+        "version": "4.8.0",
+        "license": "Apache-2.0"
+      },
+      "install": [
+        "python \"<SKILL_INSTALLER>\" --repo pbakaus/impeccable --ref d34c87e1a00989ae8dbdd7f6b30b70f23319e860 --path .agents/skills/impeccable --dest \"<AGENT_SKILLS>\""
+      ],
+      "verify": "Check the complete skill folder in <AGENT_SKILLS>/impeccable, including agents, reference, scripts and scripts/engine-checksums.txt; keep supporting resources, not just SKILL.md.",
+      "note": "On first run scripts/impeccable.cmd (Windows) or scripts/impeccable downloads its engine binary from the repo's GitHub releases and refuses it unless its SHA-256 matches scripts/engine-checksums.txt; IMPECCABLE_BIN points to a preinstalled engine instead."
+    },
+    {
       "id": "security-audit",
       "title": "Security Audit — Cloudflare",
       "kind": "skill_bundle",
@@ -601,6 +623,7 @@
     "hyperframes-keyframes",
     "hyperframes-registry",
     "hyperframes-studio",
+    "impeccable",
     "media-use",
     "motion-graphics",
     "music-to-video",
@@ -631,6 +654,7 @@
     "hyperframes-keyframes": "3f631bbe5e46e487c9d73af4cbc60a0cc4f48cd3",
     "hyperframes-registry": "44e994d09c67b38791680e8f3ee33d454f7b98e2",
     "hyperframes-studio": "d6839000fac37b56ff86526e115074f8d7ecc2bd",
+    "impeccable": "8305acdb8704446cfd0a3e6d7f29fbab836eb746",
     "media-use": "cc2b1fc4a9e85619da48de709316c86a6e32a66c",
     "motion-graphics": "00a46ea0b7f9b1f55eb0c798dc0a82207c0ebaa6",
     "music-to-video": "cd5cb49b2ccc621f3dc5a7f21b7d88d4d1880a27",
@@ -663,5 +687,5 @@
     "Humanizer is exposed from both personal skills and a workspace plugin in this session; install one copy.",
     "Watch is exposed from both its Git marketplace and a workspace plugin; install one copy."
   ],
-  "updated_at": "2026-10-26"
+  "updated_at": "2026-10-27"
 }

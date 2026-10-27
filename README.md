@@ -14,7 +14,7 @@ L'accès au dépôt privé doit être autorisé dans Git ou GitHub CLI. Cette br
 
 ## Ensembles inclus
 
-Inventaire du **18 octobre 2026**, complété le **20 octobre** avec Security Audit et le **26 octobre** avec Excalidraw : **17 composants**, couvrant les **29 skills personnels** retenus, les plugins supplémentaires et les connexions de compte disponibles.
+Inventaire du **18 octobre 2026**, complété le **20 octobre** avec Security Audit, le **26 octobre** avec Excalidraw et le **27 octobre** avec Impeccable : **18 composants**, couvrant les **30 skills personnels** retenus, les plugins supplémentaires et les connexions de compte disponibles.
 
 | Ensemble | Source et méthode |
 | --- | --- |
@@ -27,6 +27,7 @@ Inventaire du **18 octobre 2026**, complété le **20 octobre** avec Security Au
 | Security Audit — Cloudflare | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) : skill autonome, source fixée par commit, références et validateurs inclus |
 | Find Skills | [vercel-labs/skills](https://github.com/vercel-labs/skills) : skill `find-skills` |
 | Excalidraw Diagram Generator | [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/b1a00457c0b8794243883f387e7de71e88800e3e/skills/excalidraw-diagram-generator) : skill complet avec scripts Python, références et modèles |
+| Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable/tree/d34c87e1a00989ae8dbdd7f6b30b70f23319e860/.agents/skills/impeccable) : skill de design d'interfaces 4.8.0, moteur téléchargé au premier lancement et vérifié par SHA-256 |
 | Frontend personnel | [Contenu local](codex/local-skills/frontend/SKILL.md), sans source amont connue |
 | PDF | [openai/skills](https://github.com/openai/skills/tree/main/skills/.curated/pdf) : skill personnel, à ignorer si une copie équivalente est déjà disponible |
 | Playwright | [openai/skills](https://github.com/openai/skills/tree/main/skills/.curated/playwright) : skill et ressources CLI |
