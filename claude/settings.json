@@ -15,6 +15,7 @@
     "hyperframes@hyperframes": true,
     "session-band@claude-kit": true,
     "handoff@gavri-plugins": true,
+    "cache-warm@gavri-plugins": true,
     "cc-plugin-you-should-know@builtin": true
   },
   "extraKnownMarketplaces": {

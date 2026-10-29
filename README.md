@@ -8,6 +8,8 @@ Ajout Claude Code du **20 octobre 2026** : [Security Audit de Cloudflare](https:
 
 Ajout Claude Code du **23 octobre 2026** : le mod fait maison [handoff](plugins/handoff/README.md) (`/handoff` rédige le contexte de la conversation à coller dans une nouvelle session), le mod [session-band](https://github.com/johnnyvizz/claude-kit), le mod intégré d'Anthropic **You Should Know** (activé avec `claude plugin enable cc-plugin-you-should-know@builtin`) et le skill [Excalidraw Diagram Generator](https://github.com/github/awesome-copilot/tree/main/skills/excalidraw-diagram-generator). Sources et commandes d'installation dans [l’inventaire Claude](claude/inventory.json).
 
+Ajout Claude Code du **29 octobre 2026** : le mod fait maison [cache-warm](plugins/cache-warm/README.md) (`/warm 3h` garde le prompt cache chaud pendant une pause, `/warm off` l'arrête).
+
 **[Voir les ensembles inclus](INVENTAIRE.md)** : HyperFrames, Humanizer, REA, Watch et les autres outils ajoutés, regroupés sans doublons. Les fichiers et versions sont détaillés dans l'[inventaire technique](config/inventory.json). La liste est actualisée à chaque export.
 
 ## Catalogue
