@@ -16,15 +16,72 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 - Never say the channel's name in a voice-over or description.
 
 User rules that apply:
-- No captions or labels in the video.
+- No labels in the 3D world. Subtitles: Gavri wants them (2026-11-03): word-by-word, white + black outline, burned at the end with `templates/scripts/make_subs.py words.json subs.ass 16` then `ffmpeg -vf ass=subs.ass` (no 3D re-render). Keep `video.mp4` without subs as the splice master.
+- Explanations must be flashy and moving: animated arrows (`goArrow` in whale `cast.ts`: pop-in overshoot, chevrons streaming, pulse; `blocked` arrows judder for "this way is blocked"), bold camera moves (crane, tilt, pull back) on every beat, not micro push-ins. Time them to the existing SFX cues.
+- Audio standard (Gavri): music at voice -14 LU, master -14 LUFS (voice up, music down vs the old -10 / -15). SFX at voice -6 LU.
+- Pauses between sentences (Gavri 2026-11-03: "ça va des fois trop vite pour comprendre"): Piper leaves 0.06-0.2 s between sentences. Add 6-15 frames at every sentence end (longer after a punchline or before the snap / the explanation), see "Pauses" below. Plan them BEFORE the first full render.
 - English only.
 - Voice: one steady tone.
 - Jokes are researched real facts.
-- Standard mix: music +3 dB, SFX -6 dB, voice unchanged.
-- Final export 2K vertical: 1440x2560, `--scale 1.3333`.
+- Final export 1080p vertical: 1080x1920, `--scale 1` (user rule, 2026-11-03: 1080p is enough, 2K costs ~2x the render time). Only if 2K is asked: `--scale 1.3333333333333333` (1.3333 gives 2559.94 px and the stitch fails after every frame).
+- Re-render only the shots that changed: render their frame ranges (`--frames=a-b`, a/b from `SHOTS` in story.ts, widened by the crossfade) and splice them into the last full render (see step 10). Never re-render the whole film for a local fix.
 - Opus max verifies every check.
 - Save after every step.
 - "Just do it" once the script is approved.
+
+## This PC (Linux, Intel HD 620, no NVIDIA) — read first
+Details and install commands: `DEPENDENCIES.md`.
+- Remotion project: `~/remotion-shorts` (compositions `BridgeShort`, `WhaleShort` in `src/Root.tsx`). Kenney GLBs: `public/bridge/kenney/` (nature + town kit, + `Textures/colormap.png`), `public/whale/kenney/` (car kit, own `Textures/`). Source zips: `assets-src/`.
+- Python: `~/.local/share/cartoon-short-venv` (3.13: numpy, scipy, piper-tts, pillow). System python is 3.15 (no wheels): never pip into it.
+- Voice: `templates/scripts/make_voice.sh` (Piper `en_US-ryan-high` + Whisper). `LENGTH_SCALE=0.95` gives ~3.7 words/s.
+- Example project: whale short. Script/voice/audio in `~/whale-short/` (`audio/whale_audio.py` = one-file score + SFX + mix built on dsp/instruments/sfx_gen). Code in `src/videos/whale/`.
+- Disk: ~33 GB free. `REMOTION_TMP=~/remotion-tmp` (stills), `TEMP=TMP=~/remotion-tmp` (renders).
+- Long jobs: launch renders with `setsid nohup script.sh > log 2>&1 < /dev/null &` and write a DONE/FAILED marker file; a session teardown kills plain background jobs. Never `pkill -f <pattern>` (it matched its own shell).
+- Google Drive upload: `~/.local/bin/rclone copyto file.mp4 "drive:Shorts/<name>.mp4"` (remote `drive:` is configured). NEVER `rclone link`: it makes the file public, and `--unlink` does not work on Drive (remove the `anyoneWithLink` permission through the Drive API). The shared rclone client_id is rate-limited and retired during 2026: retry with backoff, or make an own client_id. Check with `rclone md5sum`.
+- Speed: still ~21 s at 0.5 (only ~3-7 s when the bundle is warm). Full 1080p render ~2.5 s/frame averaged (~90 min for 70 s: crowds, close-ups and crossfades cost 3x a simple shot; a 60-frame test on one shot under-estimates). Chrome takes all 4 cores. Don't pass `--log=error` (it hides the progress). A 3 s shot re-render takes ~5 min.
+
+## Errors met and how to avoid them
+- **Blank frames (only the `#cfe3f2` background), no error**: React 19 / fiber 9 / postprocessing 3 break the EffectComposer. Use `react@18 react-dom@18 @react-three/fiber@8 @react-three/postprocessing@2`.
+- **`Could not create a WebGL context`**: the default `gl: angle` fails here. Use `GL=angle-egl` (stills) or `--gl=angle-egl` (render). `swangle` works but is slower.
+- **`bridge-stills.mjs` pointed at a Windows Chrome**: now reads `BROWSER`, `GL`, `COMP` (composition id) and `INPUT` (inputProps JSON, e.g. `{"post":{"ink":false}}` to bisect the post chain).
+- **Final render dies AFTER all frames at the stitch**: `height ... must be an integer` with `--scale 1.3333`. Use `--scale 1.3333333333333333`. Test with `--frames=0-30` first.
+- **Kenney download returns no URL**: `kenney.nl/download-link/<hex("assets/<kit>")>` needs the cookie from the asset page first (`curl -c/-b`).
+- **Kenney fantasy-town / car GLBs render untextured**: copy `Textures/colormap.png` next to the GLBs. The two kits have different atlases, so keep them in separate folders.
+- **Whisper word errors** (e.g. "air above" -> "Arab of", "forty-five" -> "four to five"): fix the `w` text in `words.json` by hand. Keep the timings.
+- **`python -I` breaks local imports** of dsp/instruments: run your own audio scripts without `-I`.
+- **Sample-peak limiter at -1.2 dB gave -0.34 dBTP**: set the ceiling to -2.0 to reach <= -1 dBTP.
+- **Ink lines show through semi-transparent smoke cards**: the ink is masked by depth only. Make big smoke/dust cards opaque alpha-test puffs that shrink out (not `soft`), so they write depth.
+- **A camera looking +z flips screen x** (+x is screen LEFT): project key points before framing (three `Vector3.project` in node) instead of guessing.
+- **Golden light on sand turns neon orange** with the bridge's `lit` [1.5, .68, .24]: whale copy uses [1.42, .88, .52] (`lights.ts`).
+- **Billboards face the lens even from behind**: shoot crowds from the front or side, never from behind them.
+- **Full render crashes with `fx.ink.dispose is not a function`** (stills never hit it: it fires when a crossfade layer unmounts): R3F 8 `<primitive dispose={null}>` sets `object.dispose = null`. Fixed in `templates/bridge/Bridge.tsx` (calls `InkPass.prototype.dispose`). Before a full render, test one crossfade range with `--frames`.
+- **Flat face on a box flickers** (park sign): a plane exactly on the box's front face z-fights. Put it 5 cm in front.
+- **Burst/flash cards are sized in metres**: move the lens closer and a 30 m star fills the screen. Re-size them per shot.
+- **Blast smoke fills the frame when the lens is close and low** (whale replay, ~10 m): the puff cards (9-25 m wide) pass in front of the lens. Scale them per shot (`blast(..., size=0.4)` in whale `cast.ts`). QA flags it as a POP; always look at every POP frame.
+- **Bulldozer drove into the burial mound; the whale "turned into" sand**: the whale sank while the mound grew, and the dozer stop ignored the blade length and the flukes. Keep the whale in place, grow the mound only when a push arrives, stop the blade 0.2 m before the mound foot (`MOUND_X`, `BLADE` in whale `world.ts`, measured from the GLB bounds), cover the flukes too.
+- **Same-colour sand mound is invisible under golden light**: give dug sand its own darker colour (`#9a7048`).
+- **Wide framing on a 14 m prop in a vertical frame**: shoot along its long axis (from the tail, body receding), not broadside from far away.
+- **QA POPs after burning subtitles** are the subtitle changes: run `short_qa.py` on the no-subs `video.mp4` (muxed with the mix) to see real pops.
+- **Audio cues written in seconds** (`t = 31.8`) don't follow a timing change: write every time as `fr(story_frame)`, and durations as `fr(b) - fr(a)`, never `fr(b - a)`.
+- **System python has no numpy**: run audio/voice scripts with `~/.local/share/cartoon-short-venv/bin/python`.
+- **SendUserFile limit 30 MB**: a 70 s crf 16 master is ~47 MB; send a `-crf 24 -preset slow` copy (~20 MB) and put the master on Drive.
+- `npx tsc` shows `Element | null` errors in Bridge.tsx: types only, the bundle is fine. Real errors are in your own files.
+- `bridge_shots.py` is bridge-specific (fixed `out/bridge`, SNAP/DROP constants). Write `shots.json` per project for `short_qa.py`.
+
+## Explanations: make them flashy and readable
+- One idea per beat, each with its own motion: an arrow that pops in (overshoot), streams (chevrons running to the tip) and pulses; blocked directions = grey arrows that judder then shrink; the winning direction = one big yellow arrow. Code: `goArrow` + `pop` in `templates/whale/cast.ts`, drawing `fxArrowGo` in `templates/whale/toon.ts`.
+- Every arrow appears on its word (and on an existing SFX cue such as "arrows pop"). Colours: yellow #ffd23f = the result, orange #f08a2c = force from the ground, light blue #8fd0ff = weak air, red #e0352b = ketchup, grey #a7b0ba = blocked.
+- The camera moves with each idea: low on the ground, tilt up to the sky, pull back for "all of it", follow up. A held push-in on a static diagram reads as dead.
+- Subtitles carry the words; the picture carries the motion. Keep subtitles under the action (y 1470 of 1920).
+
+## Pauses between sentences
+- `PAUSES: [story frame, added frames][]` in `story.ts` (one line: python parses it). At a shot's first frame the outgoing shot runs on for n frames (camera and life continue, never a freeze). Inside a shot, story time runs at 0.4x over n/0.6 frames centred on the gap (no freeze, no jump).
+- `outOf(storyFrame)` -> output frame, `localOf(shot, outputFrame)` -> the shot's own clock, `layersAt(F)` returns `lf` per layer; `Bridge.tsx` renders each layer at its `lf` and keeps the shot's focus past its end. Composition length = `OUT_TOTAL`. All other code (CAMS, cast, KICKS) stays in story frames.
+- Voice: `templates/scripts/make_pauses.py` inserts silence at the quietest point of each gap (voice untouched otherwise) -> `voice_paused.wav`, `words_paused.json`. Subtitles from `words_paused.json`.
+- Audio: `fr = lambda f: PZ.out_of(f) / FPS` in the sound script: every cue, section and duck follows. `pauses.py` mirrors the TS map (self-check: `python3 pauses.py`).
+- Re-render only new frames: `plan_frames.py` compares every output frame's (shot, local frame, alpha) with the old timeline and lists what can be reused; `assemble.py ranges` gives the ranges, `render-ranges.mjs` renders them with one bundle + one browser (~1-3 s/frame, no per-range startup), `assemble.py build old.mp4 parts/ new.mp4` splices frame-exact through a raw pipe. 23 pauses on the whale: 400 frames rendered, 1901 reused.
+- Remap `shots.json` for QA with `out_of` (shot starts, xfade centres, flash).
+- Example numbers (whale): 6-8 frames after plain sentences, 10-12 before the snap and the explanation, 15 after a punchline; 69.7 s -> 76.7 s.
 
 ## Pipeline
 1. **Topic and facts.** Pick one surprising true story with a physical cause and effect (it should be visual), plus a simple everyday analogy that explains it.
@@ -76,15 +133,17 @@ User rules that apply:
    - Make side-by-sides against reference frames with `python scripts/sbs_sheet.py out.jpg --ours ... --ref ...`.
    - Send them to an Opus max verifier: 1-3 images, a ≤200-word verdict.
 10. **Final render.**
-    - `npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1.3333`
-    - On Linux with the Intel GPU, add `--gl=angle-egl`. The CLI already reuses Chrome within one render; H.264 encoding remains a separate FFmpeg workload.
+    - `npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1` (Linux Intel GPU: add `--gl=angle-egl`).
+    - The CLI already reuses Chrome within one render; H.264 encoding remains a separate FFmpeg workload. With GPU access set up (DEPENDENCIES.md) the whale ranges rendered at ~1-3 s/frame.
+    - Fix one shot: `npx remotion render ... out/<name>/part.mp4 --frames=<a>-<b-1> ...`, then splice: `trim=end_frame=a` / `trim=start_frame=b` + `concat` in one ffmpeg filter graph (re-encode libx264 crf 16), re-mux the audio. Check the frame count is unchanged. Many ranges: `render-ranges.mjs` + `assemble.py` (see Pauses).
+    - Subtitles last: `make_subs.py words.json subs.ass 16`, then `ffmpeg -i video.mp4 -i mix.wav -vf ass=subs.ass -map 0:v:0 -map 1:a:0 -c:v libx264 -crf 16 -c:a aac -b:a 256k final.mp4`.
     - Mux with `-map 0:v:0 -map 1:a:0` (Remotion writes a silent audio track).
     - QA: `python scripts/short_qa.py final.mp4 out/<name>/qa shots.json` checks every frame for black, white, frozen and pop frames, plus loudness and sheets.
     - Fix anything it finds, then run a deep Opus audit.
-11. **Deliver.** SendUserFile the final mp4, update memory, write notes.
+11. **Deliver.** SendUserFile the final mp4 (limit 30 MB: send a `-crf 24 -preset slow` copy, keep the master), update memory, write notes.
 
 ## Final look values (bridge after 4 verifier rounds; all in `templates/bridge/`)
-Start every new short from `templates/bridge/` (copy to `src/videos/<name>/`): the look lives in these values, the
+Start every new short from `templates/bridge/` (or `templates/whale/`: same look + pauses, animated arrows, beach/sea world, blast, bulldozer) (copy to `src/videos/<name>/`): the look lives in these values, the
 story lives in story.ts / build.ts layout / cast.ts roles. Opus max scores at the end: colour day 7, golden 5-6,
 lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (from 5/3/4/5/4/7/4/6 at the start).
 - **Light presets** (`lights.ts`, sun camera-relative and frozen per shot):
