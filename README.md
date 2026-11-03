@@ -12,6 +12,8 @@ Ajout Claude Code du **29 octobre 2026** : le mod fait maison [cache-warm](plugi
 
 Mise à jour Claude Code du **3 novembre 2026** : le skill [cartoon-3d-short](plugins/personal-skills/skills/cartoon-3d-short/SKILL.md) utilise ANGLE EGL par défaut sous Linux et réutilise Chrome entre les captures. Son [guide des dépendances](plugins/personal-skills/skills/cartoon-3d-short/DEPENDENCIES.md) décrit l'accès au GPU Intel. Sur deux captures de test à 25 %, le déblocage du GPU et le script optimisé ont ramené le temps total de 58,6 s à 16,9 s ; ce résultat ne prédit pas la durée d'un film complet.
 
+La version **1.5.1** ajoute un [guide de mise en scène](plugins/personal-skills/skills/cartoon-3d-short/references/STAGING.md) : progression du récit, jeu comique, cadrage vertical, motion design explicatif et vérification temporelle. Elle corrige les prescriptions de mouvement permanent de caméra et distingue les mesures de référence des règles applicables à un nouveau film.
+
 **[Voir les ensembles inclus](INVENTAIRE.md)** : HyperFrames, Humanizer, REA, Watch et les autres outils ajoutés, regroupés sans doublons. Les fichiers et versions sont détaillés dans l'[inventaire technique](config/inventory.json). La liste est actualisée à chaque export.
 
 ## Catalogue

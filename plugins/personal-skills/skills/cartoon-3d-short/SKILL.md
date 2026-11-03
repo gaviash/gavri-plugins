@@ -1,6 +1,6 @@
 ---
 name: cartoon-3d-short
-description: Make a ~55-70 s vertical cartoon story short in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill".
+description: Make a short vertical cartoon story in the "2D characters in a colourful 3D world" style (flat bean-head cartoon cards with ink outlines, painted 3D town/world with black ink lines, saturated sky, depth-of-field backgrounds, gliding cameras, voice narration, synthesized SFX + march-style music), rendered with three.js inside Remotion. Proven on "The Bridge That Fell for a Song" (2026-10-31). Use when the user asks for another video "like the bridge video", "like the soldiers/bridge short", "in that cartoon 3D style", a history/science story short with cartoon characters in 3D, or says "use the cartoon short skill".
 ---
 
 # Cartoon 3D story short (three.js + Remotion)
@@ -17,7 +17,7 @@ The style reference is a channel studied privately (`references/`: STYLE_BIBLE.m
 
 User rules that apply:
 - No labels in the 3D world. Subtitles: Gavri wants them (2026-11-03): word-by-word, white + black outline, burned at the end with `templates/scripts/make_subs.py words.json subs.ass 16` then `ffmpeg -vf ass=subs.ass` (no 3D re-render). Keep `video.mp4` without subs as the splice master.
-- Explanations must be flashy and moving: animated arrows (`goArrow` in whale `cast.ts`: pop-in overshoot, chevrons streaming, pulse; `blocked` arrows judder for "this way is blocked"), bold camera moves (crane, tilt, pull back) on every beat, not micro push-ins. Time them to the existing SFX cues.
+- Explanations should be lively and readable: animate the physical cause and result, then use graphic reveals and purposeful camera moves to clarify them. `goArrow` in whale `cast.ts` supplies animated arrows; choose moves and SFX for the beat rather than moving the camera on every word.
 - Audio standard (Gavri): music at voice -14 LU, master -14 LUFS (voice up, music down vs the old -10 / -15). SFX at voice -6 LU.
 - Pauses between sentences (Gavri 2026-11-03: "ça va des fois trop vite pour comprendre"): Piper leaves 0.06-0.2 s between sentences. Add 6-15 frames at every sentence end (longer after a punchline or before the snap / the explanation), see "Pauses" below. Plan them BEFORE the first full render.
 - English only.
@@ -60,7 +60,7 @@ Details and install commands: `DEPENDENCIES.md`.
 - **Blast smoke fills the frame when the lens is close and low** (whale replay, ~10 m): the puff cards (9-25 m wide) pass in front of the lens. Scale them per shot (`blast(..., size=0.4)` in whale `cast.ts`). QA flags it as a POP; always look at every POP frame.
 - **Bulldozer drove into the burial mound; the whale "turned into" sand**: the whale sank while the mound grew, and the dozer stop ignored the blade length and the flukes. Keep the whale in place, grow the mound only when a push arrives, stop the blade 0.2 m before the mound foot (`MOUND_X`, `BLADE` in whale `world.ts`, measured from the GLB bounds), cover the flukes too.
 - **Same-colour sand mound is invisible under golden light**: give dug sand its own darker colour (`#9a7048`).
-- **Wide framing on a 14 m prop in a vertical frame**: shoot along its long axis (from the tail, body receding), not broadside from far away.
+- **Long props in a vertical frame**: try a three-quarter or lengthwise view when a distant broadside makes the action too small; choose the angle that preserves the needed silhouette, comparison and contact point.
 - **QA POPs after burning subtitles** are the subtitle changes: run `short_qa.py` on the no-subs `video.mp4` (muxed with the mix) to see real pops.
 - **Audio cues written in seconds** (`t = 31.8`) don't follow a timing change: write every time as `fr(story_frame)`, and durations as `fr(b) - fr(a)`, never `fr(b - a)`.
 - **System python has no numpy**: run audio/voice scripts with `~/.local/share/cartoon-short-venv/bin/python`.
@@ -70,12 +70,12 @@ Details and install commands: `DEPENDENCIES.md`.
 
 ## Explanations: make them flashy and readable
 - One idea per beat, each with its own motion: an arrow that pops in (overshoot), streams (chevrons running to the tip) and pulses; blocked directions = grey arrows that judder then shrink; the winning direction = one big yellow arrow. Code: `goArrow` + `pop` in `templates/whale/cast.ts`, drawing `fxArrowGo` in `templates/whale/toon.ts`.
-- Every arrow appears on its word (and on an existing SFX cue such as "arrows pop"). Colours: yellow #ffd23f = the result, orange #f08a2c = force from the ground, light blue #8fd0ff = weak air, red #e0352b = ketchup, grey #a7b0ba = blocked.
-- The camera moves with each idea: low on the ground, tilt up to the sky, pull back for "all of it", follow up. A held push-in on a static diagram reads as dead.
-- Subtitles carry the words; the picture carries the motion. Keep subtitles under the action (y 1470 of 1920).
+- Reveal arrows on the relevant causal/narration beat and align their SFX; keep origin, direction and outcome clear. The whale example uses these colours: yellow #ffd23f = the result, orange #f08a2c = force from the ground, light blue #8fd0ff = weak air, red #e0352b = ketchup, grey #a7b0ba = blocked.
+- Reframe when it reveals the next cause or result: ground-level detail, sky, wider relationship or followed trajectory. Settle the camera while the viewer reads the diagram; animate the explanatory event itself.
+- Keep subtitles clear of the decisive action and diagram. Start near y 1470 of 1920, then check the actual framed gesture and final export; adapt placement when needed.
 
 ## Pauses between sentences
-- `PAUSES: [story frame, added frames][]` in `story.ts` (one line: python parses it). At a shot's first frame the outgoing shot runs on for n frames (camera and life continue, never a freeze). Inside a shot, story time runs at 0.4x over n/0.6 frames centred on the gap (no freeze, no jump).
+- `PAUSES: [story frame, added frames][]` in `story.ts` (one line: python parses it). At a shot's first frame the outgoing shot runs on for n frames (the shot continues naturally; do not insert a duplicated-frame freeze). Inside a shot, story time runs at 0.4x over n/0.6 frames centred on the gap (no freeze, no jump).
 - `outOf(storyFrame)` -> output frame, `localOf(shot, outputFrame)` -> the shot's own clock, `layersAt(F)` returns `lf` per layer; `Bridge.tsx` renders each layer at its `lf` and keeps the shot's focus past its end. Composition length = `OUT_TOTAL`. All other code (CAMS, cast, KICKS) stays in story frames.
 - Voice: `templates/scripts/make_pauses.py` inserts silence at the quietest point of each gap (voice untouched otherwise) -> `voice_paused.wav`, `words_paused.json`. Subtitles from `words_paused.json`.
 - Audio: `fr = lambda f: PZ.out_of(f) / FPS` in the sound script: every cue, section and duck follows. `pauses.py` mirrors the TS map (self-check: `python3 pauses.py`).
@@ -83,24 +83,27 @@ Details and install commands: `DEPENDENCIES.md`.
 - Remap `shots.json` for QA with `out_of` (shot starts, xfade centres, flash).
 - Example numbers (whale): 6-8 frames after plain sentences, 10-12 before the snap and the explanation, 15 after a punchline; 69.7 s -> 76.7 s.
 
+## Story, comedy and staging
+Read [references/STAGING.md](references/STAGING.md) before writing the script, blocking cameras or reviewing animation. Plan the expectation, visible action, consequence and reaction of each important beat. Current user choices and these staging criteria take precedence over template-specific recipes and old reference measurements.
+
 ## Pipeline
-1. **Topic and facts.** Pick one surprising true story with a physical cause and effect (it should be visual), plus a simple everyday analogy that explains it.
+1. **Topic and facts.** Pick a surprising true story with visible causes and consequences. Use an everyday analogy when the mechanism needs clarification.
    - Write the facts with their source at the top of `SCRIPT.md`.
-2. **Script** (~3.7 words/s, 55-70 s). Beat formula from the bridge short:
+2. **Script.** Choose the length and speaking pace from the brief and intelligibility, including the requested pauses. The bridge used about 3.7 words/s; its structure below is an example, not a mandatory sequence:
    - **Hook:** the absurd fact in one line ("Seventy-four soldiers knocked down an iron bridge just by walking across it.").
-   - **Setting:** year, place, pride.
+   - **Setting:** the place, people and goal needed to understand the stakes.
    - **Action:** escalation over three or four beats, each a little bigger.
-   - **Snap:** the moment it breaks.
-   - **Deadpan double line:** "Luckily ... / Unluckily ...".
-   - **Explanation:** one physics idea through an everyday analogy (the kid on a swing).
-   - **Consequence:** the rule it created.
+   - **Snap:** the decisive event and its immediate consequence.
+   - **Deadpan double line (optional):** "Luckily ... / Unluckily ...", when the facts support it.
+   - **Explanation (when needed):** one causal idea, with an analogy that adds clarity rather than repeats the same explanation.
+   - **Consequence:** what changed; include a resulting rule only when supported by the facts.
    - **Callback twist:** the ending.
-   - Never describe on screen what the viewer already sees.
+   - Use narration for context, causality and irony; concise verbal cues may identify or time a visible event. Cut repeated exposition.
 3. **Voice.** Record or generate `voice.wav`, then make its word timings `words.json` (any speech-to-text with word times).
    - Local generator: `templates/scripts/make_voice.sh script.txt ~/<name>-short/voice` (Piper TTS + Whisper, venv `~/.local/share/cartoon-short-venv`, also has numpy/scipy for the audio scripts).
    - Put them in the project folder, e.g. `~/bridge-short/voice/`.
    - Hand-fix the word timings. Everything is timed to words.json.
-4. **Shot plan** in `story.ts`: copy `templates/bridge/` (the final bridge source, same as `src/videos/bridge/` of your Remotion project) to `src/videos/<name>/`, register a new composition next to `BridgeShort` in `src/Root.tsx`, and rename it.
+4. **Shot plan.** For each beat, identify the new information, physical cause/result, character reaction and framing needed to read them at phone size. Preview a rough animatic with narration before committing to detailed rendering. In `story.ts`: copy `templates/bridge/` (the final bridge source, same as `src/videos/bridge/` of your Remotion project) to `src/videos/<name>/`, register a new composition next to `BridgeShort` in `src/Root.tsx`, and rename it.
    - `SHOTS`: id, a/b frames, light day/golden, crowd mode, `tau` story time.
    - `XFADE`: crossfades at place/time changes.
    - `FLASH_AT`: a white flash after the hook.
@@ -108,7 +111,7 @@ Details and install commands: `DEPENDENCIES.md`.
    - `KICKS`: impact flip-shakes.
    - `DOF`/`dofAt`: lens blur per beat.
    - `FOREGROUND`: near framing props.
-   - Every visual reaction lands 0-3 frames before its word.
+   - Time preparation, contact, result and reaction in causal order. Align their important accents with narration/SFX; anticipation may lead a cue, while a reaction follows the perceived event. A universal 0-3-frame lead is not a rule.
 5. **World.**
    - `lights.ts`: LIGHTS plus the LOOK sky/river/cloud palette per light.
    - `shade.ts`: two-tone shading and `untone()`.
@@ -117,7 +120,7 @@ Details and install commands: `DEPENDENCIES.md`.
    - `world.ts`: sky shader, fog = horizon colour, river, per-frame posing, sun frozen per shot and camera-relative.
 6. **Characters.**
    - `toon.ts`: the Canvas2D `Pen` drawing API, 600x1000 design canvas, soles at y = 975, bean heads, stick limbs, plum variable-width outline, face library.
-   - `cast.ts`: camera-facing billboards, crowds, effect cards, blinks, walk cycles. All billboards go on the `NOINK` layer.
+   - `cast.ts`: camera-facing billboards, crowds, effect cards, blinks, walk cycles. Stage gaze, posture and gestures so characters act through the beat; expressions support the performance. All billboards go on the `NOINK` layer.
    - `cardshade.ts`: cards lit by the scene light, no emissive.
 7. **Post** (`Bridge.tsx` + `ink.ts` + `lensblur.ts` + `grade.ts`).
    - Composer order: ink → lens pre → lens main → bloom → NEUTRAL tone map → grade (MSAA 4).
@@ -131,7 +134,7 @@ Details and install commands: `DEPENDENCIES.md`.
    - On Linux, check GPU device access first; follow `DEPENDENCIES.md` if Chrome reports `llvmpipe` instead of the hardware GPU.
    - Set `BRIDGE_ENTRY=src/sandboxes/<n>/index.tsx` to render a sandbox copy.
    - Make side-by-sides against reference frames with `python scripts/sbs_sheet.py out.jpg --ours ... --ref ...`.
-   - Send them to an Opus max verifier: 1-3 images, a ≤200-word verdict.
+   - Use stills for the look verdict. For animation, review moving shots with narration and consecutive frames around key events; include acting, causality, camera placement and graphic legibility in the requested Opus max review. Report missing playback, audio or independent-review evidence.
 10. **Final render.**
     - `npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1` (Linux Intel GPU: add `--gl=angle-egl`).
     - The CLI already reuses Chrome within one render; H.264 encoding remains a separate FFmpeg workload. With GPU access set up (DEPENDENCIES.md) the whale ranges rendered at ~1-3 s/frame.
@@ -163,8 +166,8 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 - **Characters** (`toon.ts`/`cast.ts`/`cardshade.ts`): bean heads h/w .94, plum ink #241726, eyes .26 W apart, no blush,
   14 expressions; adults 3.5 head-heights; walk bob 5 %, lean 1-7°, planted 0.8 m stride; blinks 0.5-2.3 s; tight
   contact shadow ~.5 under the feet + sun-direction tail by day; golden rim inner only (never an offset outer copy).
-- **Camera** (`story.ts`): cuts on big jumps, smootherstep glides 18-40 f, every hold creeps (no static hold ≥4 f),
-  flip kicks decaying over 7 f on impacts, 4-4.6° rolls, foreground props (`FOREGROUND`) in ~1/3 of shots.
+- **Camera** (`story.ts`): the bridge used cuts on big jumps, smootherstep glides of 18-40 f and brief impact kicks.
+  Reframe to reveal information; allow held framing for readable action or a comic pause. Roll and foreground props are choices for the shot, not quotas.
 
 ## Look targets (measured from the reference; see references/reports/)
 - **Ink:**
@@ -178,10 +181,9 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
   - Fog = horizon colour, 25→420 m day, 20→360 m golden.
   - Bloom only on HDR emissives: threshold 1.0.
 - **Camera:**
-  - Hard cuts on big jumps. Everything else is a smootherstep glide of 18-40 f, peak ≤ 25 px/f at 720p.
-  - Every hold pushes in 0.15-0.35 %/f, with 0.6 %/f on punch words.
-  - Rolls of 4-5°.
-  - No hand-held float. Impact shakes flip sign every frame and decay over 7 f.
+  - For close reference matching, use [the motion report](references/reports/motion.md) to calibrate moves; its speeds and durations describe that sample.
+  - Choose a hold, cut or move for the information being revealed; continuous push-ins and a minimum movement frequency are not required.
+  - Use roll or brief impact shake only when it helps the event remain readable. Recheck the full camera path at phone size.
 - **Characters:**
   - About 3.5 head-heights tall, legs 1.4 HH.
   - Stick limbs about 0.055 of head width, ink-dot hands.
@@ -191,7 +193,7 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
   - Blinks every 0.5-2.3 s, lasting 4 f.
 
 ## Look-match loop (how the bridge look was reached; reuse for any "make it look like X" pass)
-1. **Measure the reference first.** One analysis agent per topic (motion, depth, textures, characters, lighting, outlines, grade), each writing numbers, not adjectives, to `references/reports/<topic>.md`. Shared brief: `compare/CONTEXT.md`. Reports are the source of truth for every agent after.
+1. **Measure the reference first.** In a delegated look-match pass, each authorized worker measures its topic (motion, depth, textures, characters, lighting, outlines, grade) and writes to `references/reports/<topic>.md`. Share the current brief; `references/reports/CONTEXT.md` records the original bridge study, not current execution instructions. Reports ground reference measurements; the current brief and `references/STAGING.md` govern staging decisions.
 2. **Sandboxes, one owner per file.** Copy the project folder to `src/videos/<name>_{cam,world,mat,char,post}` with entries `src/sandboxes/<n>/index.tsx` (same `index.tsx` as main, only the import path changed). Ownership used for the bridge:
    - cam: story.ts (camera keys, cuts, kicks, DOF table, foreground props)
    - world: world.ts, lights.ts, shade.ts, grade.ts (sun, sky, fog, river, colour, grade)
@@ -200,7 +202,7 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
    - post: ink.ts, Bridge.tsx, lensblur.ts (outline pass, composer, lens blur, bloom)
    Agents only edit their own files in their own sandbox and render stills with `BRIDGE_ENTRY=src/sandboxes/<n>/index.tsx node scripts/bridge-stills.mjs out/<name>/<n>/x_ <frames> 0.5`.
 3. **Merge** with `python scripts/bridge_merge.py [cam,world,mat,char,post]` (backs main up to `backup/bridge_<time>/`, copies owned files only). Then `npx tsc --noEmit` (filter to the project folder), then **re-sync every sandbox from main** (`cp -f src/videos/<name>/* src/videos/<name>_<n>/`) before the next round.
-4. **Verify** with a fresh Opus max agent: side-by-side sheets (`python scripts/sbs_sheet.py out.jpg --ours a b --ref r1 r2`), score each area out of 10 (colour day / golden, lighting, ink, textures, characters, depth, composition) plus a numbered fix list with frame numbers. Map each fix to the file owner and resume that owner's agent with SendMessage (keeps its context). Bridge scores: round 1 5/3/4/5/4/7/4/6 → round 2 5/4/5/6/4/7/6/6 → round 3 see notes.
+4. **Verify the look** with a fresh Opus max agent; use `references/STAGING.md` for the separate temporal checks. For the look, use side-by-side sheets (`python scripts/sbs_sheet.py out.jpg --ours a b --ref r1 r2`), score each area out of 10 (colour day / golden, lighting, ink, textures, characters, depth, composition) plus a numbered fix list with frame numbers. Map each fix to the file owner and resume that owner's agent with SendMessage (keeps its context). Bridge scores: round 1 5/3/4/5/4/7/4/6 → round 2 5/4/5/6/4/7/6/6 → round 3 see notes.
 5. Contracts between owners live in exported constants (e.g. `NOINK` layer from ink.ts, `dofAt`/`FOREGROUND` from story.ts, `LIGHTS`/`LOOK` from lights.ts). Changing a contract means telling every owner that reads it.
 
 ## Gotchas
@@ -226,4 +228,4 @@ lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (fro
 - Painted signs lit by a side sun go grey-blue and unreadable: give the sign face an unlit material.
 - Golden rim light done as an offset outer copy turns every hat into a picture frame: inner rim only, head/torso only.
 - Balcony/railing rails at chest height through characters: put the lens ~2.5 m up so rails cross legs, not torsos.
-- Flat holds read as freezes in QA (frozen span ≥12 f): every hold needs a creeping push-in.
+- Freeze alerts require visual review: preserve intentional comic holds; fix an unintended frozen render at its cause. Do not add camera drift just to clear the detector.

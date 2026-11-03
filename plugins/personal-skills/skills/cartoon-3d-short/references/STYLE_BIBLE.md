@@ -2,12 +2,14 @@
 Private study only. Videos: vids/ (720p, original EN audio), transcripts: tx/, per-video measurements: measure/summary.json,
 30 fps contact sheets: measure/<video>_sheets/ (each sheet = 2 s, 60 frames).
 
+These are observations of a private reference sample, not universal production rules. Current user preferences and [STAGING.md](STAGING.md) govern new stories; the later [motion report](reports/motion.md) corrects the early camera measurements below.
+
 ## Format
 - Vertical 1080x1920, 30 fps, 31-78 s (median ~60 s), voice starts at frame 1-4 (no intro, no logo, no outro, no CTA).
 - Voice: one male narrator, fast and steady: 3.5-4.1 words/s (median 3.7), almost no pauses (word gaps >0.25 s total <1 s per video).
 - Loudness -14 LUFS integrated, LRA ~2.4 LU (heavily compressed). Music/SFX bed under voice only ~5-10 dB below speech.
 - Captions: one word (sometimes 2-3) at a time, white bold sans, thin black outline, lower-middle, hard swaps on each word.
-  (OUR RULE: no captions unless the user asks.)
+  Production captions follow the current user brief; the reference format does not override it.
 
 ## Script formula (20/20 follow it)
 1. **Hook = paradox stated as fact, sentence 1, no setup.** A person did something that sounds dumb/impossible with stakes,
@@ -33,8 +35,7 @@ Private study only. Videos: vids/ (720p, original EN audio), transcripts: tx/, p
 
 ## Camera / editing (measured)
 - **Hard cuts almost never**: 0-1 per video in 12/20 videos; most "cuts" detected are 4-frame flash effects.
-- Camera holds ~80% of frames (moves < 0.5 px/frame); moves are **ease-out bursts**: peak speed at the first frame of the move,
-  decaying over ~8-10 frames (720p px/frame e.g. 6, 26, 12, 14, 6, 5, 2, 1).
+- **Corrected by reports/motion.md:** the early integer correlation missed small movements; its "80% holds / ease-out bursts" conclusion was invalid. The later sub-pixel study reports movement in about 65% of frames and broadly symmetric ease-in/out moves of about 23 frames. These describe the sample and do not require constant camera motion in a new film.
 - Transitions = continuous camera moves: follow an object (bullet, oil stream, ball) from one subject to the next,
   whip pans with motion blur, fly-through (window/porthole), or a 6-8 frame crossfade dissolve when changing place.
 - Slow push-ins during holds; low camera heights; frequent dutch tilts for drama/falls.

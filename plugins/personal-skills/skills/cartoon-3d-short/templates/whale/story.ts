@@ -1,6 +1,6 @@
 // Timeline of the whale short: shots timed to the voice words (~/whale-short/voice/words.json), the story physics
 // (the blast, the blubber chunks, the bulldozer) and the camera grammar of the bridge short (references/reports/
-// motion.md): smootherstep glides 18-40 f, big reframes are cuts, every hold creeps in, 7-frame flip kicks on impacts.
+// motion.md). These camera paths belong to this example; adapt reveals, holds and impacts using references/STAGING.md.
 export const FPS = 30;
 export const TOTAL = 2090;
 export const D0 = 0; // the beach is the ground plane (build.ts house() and cast.ts stand on D0)
