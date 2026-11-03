@@ -37,3 +37,37 @@ uv pip install -p ~/.local/share/cartoon-short-venv/bin/python numpy scipy piper
 
 ## Disque
 Chaque bundle Remotion copie `public/` dans le dossier temporaire. Définir `REMOTION_TMP` / `TEMP` / `TMP` vers un disque avec beaucoup de place.
+
+## GPU Intel sous Linux
+
+Vérifié sur Ubuntu avec Intel HD Graphics 620 le 2026-11-03. Le compte qui lance Claude Code doit pouvoir lire et écrire le périphérique de rendu (`/dev/dri/renderD128` sur cette machine). Sans cet accès, Chrome peut utiliser `llvmpipe` : les graphismes sont alors calculés sur le CPU.
+
+Sur cette configuration Ubuntu, avec le groupe `render` et la commande `setfacl` disponibles :
+
+```bash
+sudo usermod -aG render "$USER"
+sudo setfacl -m "u:$USER:rw" /dev/dri/renderD128
+```
+
+L'appartenance au groupe prend effet à la prochaine connexion ou au redémarrage. L'ACL donne l'accès immédiatement aux nouveaux processus Chrome de la session actuelle ; elle disparaît quand le périphérique est recréé. Adapter le chemin si le GPU utilise un autre périphérique.
+
+Le template `templates/scripts/bridge-stills.mjs` ouvre Chrome une seule fois, le partage entre les captures et le ferme même si un rendu échoue. Sous Linux, son moteur par défaut est `angle-egl` ; `GL` permet de le remplacer. `BROWSER` choisit un autre exécutable Chrome, `COMP` la composition et `INPUT` ses propriétés JSON.
+
+Pour le rendu vidéo, ajouter `--gl=angle-egl` à `npx remotion render`. Remotion réutilise déjà Chrome entre les images d'une même commande de rendu. L'encodage H.264 avec FFmpeg reste indépendant de cette accélération graphique.
+
+Depuis un projet Remotion, vérifier le moteur réellement utilisé :
+
+```bash
+node --input-type=module - <<'JS'
+import { openBrowser } from '@remotion/renderer';
+const browser = await openBrowser('chrome', { chromiumOptions: { gl: 'angle-egl' } });
+try {
+  const { value } = await browser.connection.send('SystemInfo.getInfo');
+  console.log(value.gpu.auxAttributes.glRenderer);
+} finally {
+  await browser.close({ silent: true });
+}
+JS
+```
+
+Sur cette machine, le résultat attendu contient `Intel(R) HD Graphics 620`, au lieu de `llvmpipe`.

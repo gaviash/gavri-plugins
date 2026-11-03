@@ -70,11 +70,14 @@ User rules that apply:
    - Output: mix.wav (48 kHz, exact length), stems and cues.md.
    - Lock the picture's time constants before the sound is made. Any later timing change means re-running the sound.
 9. **Look checks.** Run `node scripts/bridge-stills.mjs out/<name>/x_ 100,400 0.5`.
+   - Copy the current `templates/scripts/bridge-stills.mjs`: it reuses one Chrome instance across stills, closes it on failure, and defaults to `angle-egl` on Linux. Use `COMP` for another composition, `INPUT` for JSON input props, `BROWSER` for another executable, and `GL` to override the renderer.
+   - On Linux, check GPU device access first; follow `DEPENDENCIES.md` if Chrome reports `llvmpipe` instead of the hardware GPU.
    - Set `BRIDGE_ENTRY=src/sandboxes/<n>/index.tsx` to render a sandbox copy.
    - Make side-by-sides against reference frames with `python scripts/sbs_sheet.py out.jpg --ours ... --ref ...`.
    - Send them to an Opus max verifier: 1-3 images, a ≤200-word verdict.
 10. **Final render.**
     - `npx remotion render src/index.ts <Comp> out/<name>/video.mp4 --codec h264 --crf 16 --scale 1.3333`
+    - On Linux with the Intel GPU, add `--gl=angle-egl`. The CLI already reuses Chrome within one render; H.264 encoding remains a separate FFmpeg workload.
     - Mux with `-map 0:v:0 -map 1:a:0` (Remotion writes a silent audio track).
     - QA: `python scripts/short_qa.py final.mp4 out/<name>/qa shots.json` checks every frame for black, white, frozen and pop frames, plus loudness and sheets.
     - Fix anything it finds, then run a deep Opus audit.
