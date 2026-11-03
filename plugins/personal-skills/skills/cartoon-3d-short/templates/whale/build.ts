@@ -471,7 +471,7 @@ export const kitClone = (kit: Kit, name: string, h: number): THREE.Object3D | nu
 };
 
 // ---------------- houses ----------------
-type Style = { wall: string; shutter: string; roof: string; timber?: boolean; brick?: boolean };
+type Style = { wall: string; shutter: string; roof: string; timber?: boolean; brick?: boolean; siding?: boolean };
 // MAT pass: warm ochre / cream / sandstone / salmon walls + one blue-grey (the old pinks, whites and grey-blues read
 // lavender: the two-tone shade multiplies by a blue-violet, so a near-neutral albedo turns lilac on every shaded face)
 // round 3: saturation -35 % on every wall (neutral warm grey / beige; the salmon became a warm greige)
@@ -492,12 +492,12 @@ const roofMat = (col: string) => lam("roof" + col, () => ({ map: roofHD(col, col
 export const house = (b: Batch, x: number, z: number, yaw: number, w: number, d: number, h: number, si: number, y = D0) => {
   const across = Math.abs(Math.sin(yaw)) > 0.5, hx = (across ? d : w) / 2 + 0.6, hz = (across ? w : d) / 2 + 0.6;
   if (inTheWay(x - hx, x + hx, y, y + h + d * 0.42 + 1.2, z - hz, z + hz)) return;
-  const st = STYLES[si % STYLES.length];
+  const st = STY[si % STY.length];
   const m = new THREE.Matrix4().makeRotationY(yaw).setPosition(x, y, z);
   const front = lam(`hf${si}_${w}_${h}`, () => ({ map: facadeHD(`hf${si}_${w}_${h}`, w, h, { ...st, door: true }) }));
   const side = lam(`hs${si}_${h}`, () => ({ map: facadeHD(`hs${si}_${h}`, 8, h, st) }));
   const wall = lam("wall" + st.wall, () => ({ color: st.brick ? "#c8643f" : st.wall }));
-  const hw = w / 2, hd = d / 2, rh = d * 0.42, o = 0.35;
+  const hw = w / 2, hd = d / 2, rh = d * (LOWROOF ? 0.2 : 0.42), o = LOWROOF ? 0.6 : 0.35;
   b.add(quad(V(-hw, 0, hd), V(hw, 0, hd), V(hw, h, hd), V(-hw, h, hd)), front, m);
   b.add(quad(V(hw, 0, -hd), V(-hw, 0, -hd), V(-hw, h, -hd), V(hw, h, -hd)), side, m);
   b.add(quad(V(-hw, 0, -hd), V(-hw, 0, hd), V(-hw, h, hd), V(-hw, h, -hd)), side, m);
@@ -702,6 +702,15 @@ export const buildTown = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []) => {
   sight = [];
 };
 
+// 1970 Oregon coast town (V4): pastel lap-siding bungalows, low roofs, white trim
+const STYLES70: Style[] = [
+  { wall: "#e8d9a8", shutter: "#f4f1ea", roof: "#6d6a66", siding: true },
+  { wall: "#a9c7c0", shutter: "#f4f1ea", roof: "#5a5a5e", siding: true },
+  { wall: "#e7b48a", shutter: "#f4f1ea", roof: "#7a5a46", siding: true },
+  { wall: "#c9d4a0", shutter: "#f4f1ea", roof: "#6d6a66", siding: true },
+  { wall: "#d8a3a0", shutter: "#f4f1ea", roof: "#5a5a5e", siding: true },
+];
+let STY = STYLES, LOWROOF = false;
 // ---------------- the coast (whale short) ----------------
 const lightTex = () => ctex("lighthouse", 256, 1024, (g) => {
   for (let k = 0; k < 8; k++) { g.fillStyle = k % 2 ? "#c8463c" : "#f2ede2"; g.fillRect(0, k * 128, 256, 128); }
@@ -713,15 +722,17 @@ export const buildCoast = (root: THREE.Object3D, kit: Kit, rays: Ray[] = []) => 
   sight = rays;
   const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length) % a.length];
   const inPark = (x: number, z: number) => Math.hypot(x - PARK[0], z - (PARK[2] + 4)) < 13;
-  // town: three rows facing the sea (+z), a gap for the road to the lot
+  // town: three rows facing the sea (+z), a gap for the road to the lot; 1970 bungalows (one or two storeys)
+  STY = STYLES70; LOWROOF = true;
   for (const [zf, x0] of [[-100, -70], [-114, -64], [-128, -76]] as const) {
     let x = x0;
     while (x < 70) {
-      const w = pick([7, 9]), h = pick([6.2, 7, 8.4]), cx = x + w / 2;
-      if (Math.abs(cx - 20) > 7 && !inPark(cx, zf)) house(b, cx, zf - r() * 2, 0, w, 8, h, Math.floor(r() * 8), 0);
-      x += w + 1.5 + r() * 4;
+      const w = pick([9, 11]), h = pick([3.4, 3.4, 6.0]), cx = x + w / 2;
+      if (Math.abs(cx - 20) > 7 && !inPark(cx, zf)) house(b, cx, zf - r() * 2, 0, w, 8, h, Math.floor(r() * 5), 0);
+      x += w + 2.5 + r() * 4;
     }
   }
+  STY = STYLES; LOWROOF = false;
   // pines around the boss's hunting spot and behind town; round trees in the gardens
   for (let i = 0; i < 70; i++) {
     const x = -95 + r() * 55, z = -72 - r() * 60;

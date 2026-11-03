@@ -522,7 +522,7 @@ export const grassHD = () => ctex("grassHD", 1024, 1024, (g, r) => {
 /** Plaster / timber / brick facade at 96 px/m (2x the old 48, capped at 2048 px a side). Windows as in the ref:
  *  white trim with a thin dark line (no heavy ink), mid-tone blue-violet glass (never near-black), two diagonal
  *  glints, curtains in about a third, louvred shutters. Same options object as facade(). */
-export const facadeHD = (key: string, wm: number, hm: number, o: { wall: string; shutter: string; door?: boolean; timber?: boolean; brick?: boolean }) => {
+export const facadeHD = (key: string, wm: number, hm: number, o: { wall: string; shutter: string; door?: boolean; timber?: boolean; brick?: boolean; siding?: boolean }) => {
   const PX = Math.min(72, 2048 / Math.max(wm, hm)); // 72 px/m: half the GPU memory of 96 (textures.md 4)
   const W = Math.round(wm * PX), H = Math.round(hm * PX), m = (v: number) => v * PX;
   return ctex("facHD" + key, W, H, (g, r) => {
@@ -542,6 +542,7 @@ export const facadeHD = (key: string, wm: number, hm: number, o: { wall: string;
         const light = r() > 0.5;
         blotch(g, U(r, 0, W), U(r, 0, H), m(U(r, 0.4, 1.5)), 1.5, light ? "255,255,255" : "120,90,60", light ? 0.07 : 0.05);
       }
+      if (o.siding) for (let y = m(0.22); y < H; y += m(0.22)) { g.fillStyle = "rgba(60,45,35,0.22)"; g.fillRect(0, y, W, 2); g.fillStyle = "rgba(255,255,255,0.12)"; g.fillRect(0, y + 2, W, 2); } // 1970 lap siding
       for (let i = 0; i < 4; i++) { // hairline cracks
         let x = U(r, 0, W), y = U(r, 0, H * 0.8);
         g.strokeStyle = "rgba(120,100,80,0.35)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y);

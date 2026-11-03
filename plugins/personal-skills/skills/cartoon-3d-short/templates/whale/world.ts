@@ -14,7 +14,7 @@ import { NOINK } from "./ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import {
   FPS, SHOTS, camAt, FOREGROUND, ShotDef, V3, WHALE, WHALE_L, WHALE_H, CRATES, SHORE, CAR, CAMERAMAN, PARK, DOZER0, duneY,
-  whaleState, CHUNKS, CAR_CHUNK, chunkAt, T_CRUSH, smooth, clamp01,
+  whaleState, CHUNKS, CAR_CHUNK, chunkAt, T_CRUSH, smooth, clamp01, liftAt, segT, BURY, UNVEIL, AD, CRATE_SHOTS, CHUNK_SHOTS, CAR_SHOTS,
 } from "./story";
 const MOUND_X = 9.8, BLADE = 1.9; // mound half-length (m); dozer blade tip ahead of its origin (tractor-shovel at h 3)
 
@@ -47,7 +47,7 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
   g.putImageData(im, 0, 0);
 });
 /** per-shot sun override (camera-relative degrees, lights.ts): front-light the wides, side-light the faces */
-const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 2: { az: 130 }, 11: { az: 120 }, 15: { az: 125 }, 16: { az: 150, el: 40 }, 21: { az: 140, el: 16 }, 20: { az: 120, el: 10 } };
+const SUN_SHOT: Record<number, { az?: number; el?: number }> = { 11: { az: 120 }, 17: { az: 125 }, 18: { az: 150, el: 40 }, 22: { az: 140, el: 16 }, 21: { az: 120, el: 10 }, 14: { az: 40, el: 35 } };
 
 // ---------------- painted textures ----------------
 /** dry sand: warm ochre-beige with fine speckle, ripple strokes and a few shell flecks (low contrast: the two-tone light models) */
@@ -159,7 +159,7 @@ export class World {
   private whale = new THREE.Group(); private wound: THREE.Mesh; private mound: THREE.Mesh;
   private crates = new THREE.Group();
   private chunks: THREE.InstancedMesh;
-  private car: THREE.Object3D | null = null; private carChunk: THREE.Mesh;
+  private car: THREE.Object3D | null = null; private carChunk: THREE.Mesh; private adCar: THREE.Object3D | null = null; private cloth!: THREE.Mesh;
   private dozer: THREE.Object3D | null = null; private pile!: THREE.Mesh;
   private foam: THREE.Mesh[] = [];
   private frustum = new THREE.Frustum();
@@ -279,7 +279,7 @@ export class World {
       const c = new THREE.Mesh(cg, crateM), col = i % 5, row = Math.floor(i / 5) % 2, lev = Math.floor(i / 10), r = rng(i + 3);
       c.position.set(CRATES[0] + (col - 2) * 0.82 + (r() - 0.5) * 0.06, 0.25 + lev * 0.5, CRATES[2] + row * 0.54 + (r() - 0.5) * 0.05);
       c.rotation.y = (r() - 0.5) * 0.12; c.castShadow = true; c.receiveShadow = true;
-      this.crates.add(c);
+      c.userData.base = c.position.clone(); this.crates.add(c);
     }
     R.add(this.crates);
 
@@ -292,8 +292,33 @@ export class World {
     this.carChunk = new THREE.Mesh(cgeo, blubber); this.carChunk.castShadow = true; R.add(this.carChunk);
 
     // ---- the lot: Walter's car + a few others; the bulldozer; the news camera ----
-    this.car = kitClone(kit, "sedan", 1.45);
-    if (this.car) { this.car.position.set(...CAR); this.car.rotation.y = Math.PI / 2; this.car.traverse((o) => { o.castShadow = true; }); R.add(this.car); }
+    // a long 1970 American sedan: the kit sedan stretched 1.45x, lowered, with chrome bumpers
+    const longSedan = () => {
+      const c = kitClone(kit, "sedan", 1.45);
+      if (!c) return null;
+      const g = new THREE.Group(); c.scale.multiply(new THREE.Vector3(1.08, 0.78, 1.6)); g.add(c); // long, low land yacht
+      const chrome = lam("chrome", () => ({ color: "#d8dde3" }));
+      for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.16, 0.14), chrome); b.position.set(0, 0.36, s * 2.3); g.add(b); }
+      g.traverse((o) => { o.castShadow = true; });
+      return g;
+    };
+    this.car = longSedan();
+    if (this.car) { this.car.position.set(...CAR); this.car.rotation.y = Math.PI / 2; R.add(this.car); }
+    // ---- the "whale of a deal" ad stage: sunburst backdrop, turntable, the same car brand-new ----
+    {
+      const burst = ctex("adBurst", 1024, 768, (g) => {
+        const cx = 512, cy = 430;
+        g.fillStyle = "#ffd75e"; g.fillRect(0, 0, 1024, 768);
+        for (let i = 0; i < 24; i++) { const a0 = (i / 24) * Math.PI * 2, a1 = a0 + Math.PI / 24; g.fillStyle = i % 2 ? "#ff9a3c" : "#ffb347"; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a0) * 1400, cy + Math.sin(a0) * 1400); g.lineTo(cx + Math.cos(a1) * 1400, cy + Math.sin(a1) * 1400); g.fill(); }
+        g.fillStyle = "#3a6fd0"; g.fillRect(0, 640, 1024, 128); g.fillStyle = "#ffffff"; for (let i = 0; i < 12; i++) g.fillRect(40 + i * 84, 690, 46, 10);
+      });
+      const bd = new THREE.Mesh(new THREE.PlaneGeometry(14, 10.5), new THREE.MeshBasicMaterial({ map: burst, color: 0xe8e8e8 }));
+      bd.position.set(AD[0], 4.2, AD[2] - 4.5); bd.layers.set(NOINK); R.add(bd);
+      const floor = new THREE.Mesh(new THREE.CircleGeometry(16, 48).rotateX(-Math.PI / 2), lam("adFloor", () => ({ color: "#e86a4a" }))); floor.position.set(AD[0], 0.01, AD[2]); floor.receiveShadow = true; R.add(floor);
+      const table = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.3, 0.22, 48), lam("adTable", () => ({ color: "#f4f1ea" }))); table.position.set(AD[0], 0.11, AD[2]); table.receiveShadow = true; table.castShadow = true; R.add(table);
+      this.adCar = longSedan();
+      if (this.adCar) { this.adCar.position.set(AD[0], 0.22, AD[2]); R.add(this.adCar); }
+    }
     for (const [n, x, z, yaw] of [["van", 28.5, -26, Math.PI / 2], ["suv", 43.5, -26.4, Math.PI / 2], ["hatchback-sports", 47.5, -18, -Math.PI / 2], ["truck-flat", 26, -17.5, -Math.PI / 2]] as const) {
       const o = kitClone(kit, n, n === "truck-flat" ? 2.0 : 1.55);
       if (o) { o.position.set(x, 0, z); o.rotation.y = yaw; o.traverse((c) => { c.castShadow = true; }); R.add(o); }
@@ -317,6 +342,9 @@ export class World {
     const back = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.7, 0.08), lam("signWood", () => ({ color: "#7a5236" }))); back.position.set(0, 1.75, 0);
     sign.add(board, back);
     for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.6, 0.14), lam("signWood", () => ({ color: "#7a5236" }))); p.position.set(s * 1.0, 1.3, -0.06); sign.add(p); }
+    // the unveiling cloth (shot 22): drapes the board, slides down on "They picked"
+    this.cloth = new THREE.Mesh(new THREE.BoxGeometry(2.7, 1.9, 0.06), lam("cloth", () => ({ color: "#b8323a" })));
+    this.cloth.position.set(0, 1.75, 0.14); sign.add(this.cloth);
     sign.position.set(...PARK);
     sign.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
     R.add(sign);
@@ -404,46 +432,69 @@ export class World {
     });
     for (const g of this.fgs) g.o.visible = f >= g.a && f < g.b && g.a < s.b && g.b > s.a;
     // ---- whale: intact, torn (lower, raw top), lifted by the blast for a moment, buried ----
-    const lift = ws.tb >= 0 && ws.tb < 1.6 ? Math.sin(Math.PI * clamp01(ws.tb / 1.6)) * 3.6 : 0; // the whale visibly goes up
+    const lift = liftAt(ws.tb); // peaks on "up"
     const flat = ws.torn ? 0.66 : 1;
     this.whale.position.set(WHALE[0], WHALE[1] + lift - ws.sink * WHALE_H * 0.9, WHALE[2]);
     this.whale.scale.set(1, flat, 1);
     this.whale.visible = ws.sink < 0.999;
     this.wound.visible = ws.torn > 0;
-    // burial (shot 20): the whale stays; each dozer push drops a load of sand on it (mound 0 -> 0.5 -> 1)
-    const seg = (f0: number, f1: number) => smooth((t - f0 / FPS) / ((f1 - f0) / FPS));
-    const mk = id === 20 ? 0.5 * seg(1828, 1843) + 0.5 * seg(1895, 1910) : 0;
+    // burial (shot 21): the whale stays; each dozer push drops a load of sand on it (mound 0 -> 0.5 -> 1)
+    const seg = (r: readonly [number, number]) => segT(t, r[0], r[1]);
+    const mk = id === 21 ? 0.5 * seg(BURY.m1) + 0.5 * seg(BURY.m2) : 0;
     this.mound.visible = mk > 0.001;
     this.mound.scale.set(MOUND_X * (0.85 + 0.15 * mk), 0.2 + 2.6 * mk, 3.6 * (0.75 + 0.25 * mk));
-    this.crates.visible = ws.intact && (id === 1 || id === 9 || id === 10 || id === 11 || id === 17 || id === 19);
-    // ---- chunks ----
+    // the cases: shot 8 builds the stack one case at a time (pop with overshoot), bottom row first
+    this.crates.visible = ws.intact && CRATE_SHOTS.has(id);
+    this.crates.children.forEach((c, i) => {
+      const k = id === 8 ? clamp01((t - (612 + 1.3 * i) / FPS) / 0.16) : 1, o = k < 1 ? 1 + 0.25 * Math.sin(Math.PI * k) : 1;
+      c.scale.setScalar(Math.max(0.001, k * o));
+      const b = c.userData.base as THREE.Vector3; c.position.set(b.x, b.y + (1 - k) * 0.6, b.z);
+    });
+    // ---- chunks: soft lumps that wobble in flight and squash on landing (6 f), then rest flat ----
     const q = new THREE.Quaternion(), e3 = new THREE.Euler(), pos = V(0, 0, 0), scl = V(1, 1, 1);
-    const ct = id === 19 ? tau : t; // the replay plays the chunks on story time
+    const ct = id === 20 ? tau : t; // the replay plays the chunks on story time
+    const sq = (since: number) => { const n = since * FPS; return n < 0 ? 0 : n < 6 ? Math.sin((Math.PI * n) / 6) * (1 - n / 6) : 0; };
     CHUNKS.forEach((ch, i) => {
-      const a = id >= 11 && id <= 19 && !(id === 17 || id === 18) ? chunkAt(ch, ct) : null;
+      const a = CHUNK_SHOTS.has(id) ? chunkAt(ch, ct) : null;
       if (!a) { this.chunks.setMatrixAt(i, this.m4.makeScale(0, 0, 0)); return; }
-      const r = ch.s, sp = Math.min(ct - ch.t0, ch.T);
+      const r = ch.s, sp = Math.min(ct - ch.t0, ch.T), since = ct - ch.t0 - ch.T;
       q.setFromEuler(e3.set(ch.spin[0] * sp, ch.spin[1] * sp, ch.spin[2] * sp));
-      pos.set(a.p[0], a.p[1] + (a.landed ? r * 0.35 : 0), a.p[2]);
-      // lumpy, never a ball: per-chunk axis ratios (hashed from the spin), flattened once it lands
       const ax = 0.7 + 0.25 * Math.abs(ch.spin[0]) / 4.5, az = 0.6 + 0.3 * Math.abs(ch.spin[2]) / 4.5;
-      scl.set(r * ax * (a.landed ? 1.3 : 1), r * (a.landed ? 0.4 : 0.62), r * az * (a.landed ? 1.2 : 1));
+      const wob = a.landed ? 0 : 0.12 * Math.sin(ct * 14 + i), s0 = a.landed ? 0.4 * (1 - 0.6 * sq(since)) : 0.62 * (1 + wob);
+      const spread = a.landed ? 1.3 * (1 + 0.35 * sq(since)) : 1 - wob * 0.5;
+      pos.set(a.p[0], a.p[1] + (a.landed ? r * s0 * 0.8 : 0), a.p[2]);
+      scl.set(r * ax * spread, r * s0, r * az * (a.landed ? 1.2 * (1 + 0.3 * sq(since)) : 1));
       this.chunks.setMatrixAt(i, this.m4.compose(pos, a.landed ? q.identity() : q, scl));
     });
     this.chunks.instanceMatrix.needsUpdate = true;
-    const cc = id === 13 || id === 18 || id === 12 ? chunkAt(CAR_CHUNK, t) : null;
+    const cc = id === 12 || CAR_SHOTS.has(id) ? chunkAt(CAR_CHUNK, t) : null;
     this.carChunk.visible = !!cc;
-    if (cc) { const r = CAR_CHUNK.s; this.carChunk.position.set(cc.p[0], cc.p[1] + (cc.landed ? 0.35 * r : 0), cc.p[2]); this.carChunk.scale.set(r * 1.3, r * (cc.landed ? 0.6 : 0.9), r * 1.1); this.carChunk.rotation.set(0.3, t * (cc.landed ? 0 : 2), 0.1); }
-    if (this.car) { const crushed = t >= T_CRUSH && (id === 13 || id === 18); this.car.scale.set(1, crushed ? 0.8 : 1, crushed ? 1.04 : 1); }
+    if (cc) {
+      const r = CAR_CHUNK.s, since = t - T_CRUSH, k = cc.landed ? 1 - 0.5 * sq(since) : 1 + 0.12 * Math.sin(t * 12);
+      this.carChunk.position.set(cc.p[0], cc.p[1] + (cc.landed ? 0.3 * r * k : 0), cc.p[2]);
+      this.carChunk.scale.set(r * 1.3 * (cc.landed ? 1.25 / k ** 0.5 : 1), r * (cc.landed ? 0.6 * k : 0.9 * k), r * 1.1 * (cc.landed ? 1.2 / k ** 0.5 : 1));
+      this.carChunk.rotation.set(0.3, cc.landed ? 0.5 : t * 2, 0.1);
+    }
+    // the crush in 3 beats: roof caves (3 f), body bounces on its springs (to 9 f), settles low and splayed
+    if (this.car) {
+      const n = (t - T_CRUSH) * FPS, on = CAR_SHOTS.has(id) && n >= 0;
+      const ys = !on ? 1 : n < 3 ? 1 - 0.32 * (n / 3) : n < 9 ? 0.68 + 0.1 * Math.sin((Math.PI * (n - 3)) / 6) : 0.72;
+      const xs = !on ? 1 : 1 + 0.06 * (1 - ys) / 0.32;
+      this.car.scale.set(xs, ys, xs);
+      this.car.position.set(CAR[0], on && n < 9 ? -0.05 * Math.sin((Math.PI * Math.min(n, 9)) / 9) : 0, CAR[2]);
+    }
+    if (this.adCar) this.adCar.rotation.y = 0.9 + 0.35 * t; // the ad: the brand-new car turns on its stand
+    this.cloth.visible = id === 22 && t < UNVEIL[1] / FPS + 0.2;
+    { const u = segT(t, UNVEIL[0], UNVEIL[1]); this.cloth.position.set(0.15 * u, 1.75 - 1.6 * u * u, 0.14 + 0.25 * u); this.cloth.scale.set(1 - 0.15 * u, Math.max(0.05, 1 - 0.85 * u), 1); this.cloth.rotation.z = -0.25 * u; }
     // ---- bulldozer: idles beside the whale, pushes sand over it on "Bury them" ----
     if (this.dozer) {
-      this.dozer.visible = id === 20;
+      this.dozer.visible = id === 21;
       // two pushes; the blade (BLADE m ahead of the origin) stops at the mound's foot, never inside it
       const stop = -MOUND_X - 0.2 - BLADE, x0 = -17, back = -14;
-      const x = x0 + (stop - x0) * seg(1792, 1835) - (stop - back) * seg(1840, 1856) + (stop - back) * seg(1860, 1902);
+      const x = x0 + (stop - x0) * seg(BURY.p1) - (stop - back) * seg(BURY.back) + (stop - back) * seg(BURY.p2);
       this.dozer.position.set(x, 0, DOZER0[2]);
-      const g = Math.max(seg(1798, 1832) * (1 - seg(1835, 1845)), seg(1866, 1899) * (1 - seg(1902, 1912)));
-      this.pile.visible = id === 20 && g > 0.01;
+      const g = Math.max(seg([BURY.p1[0] + 6, BURY.p1[1] - 3]) * (1 - seg([BURY.p1[1], BURY.p1[1] + 10])), seg([BURY.p2[0] + 6, BURY.p2[1] - 3]) * (1 - seg([BURY.p2[1], BURY.p2[1] + 10])));
+      this.pile.visible = id === 21 && g > 0.01;
       this.pile.position.set(x + BLADE + 0.6 * g, -0.02, DOZER0[2]);
       this.pile.scale.set(0.9 * g, 0.75 * g, 1.5 * g);
     } else this.pile.visible = false;
@@ -528,7 +579,7 @@ function duneGeo() {
 
 /** a blubber lump: an icosphere pushed in and out by a few hashed bumps (smooth normals, clean ink) */
 function lumpGeo() {
-  const g = new THREE.IcosahedronGeometry(1, 3), p = g.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3();
+  const g = new THREE.IcosahedronGeometry(1, 5), p = g.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3(); // detail 5: no facets (V2 chunks read as stones)
   const D: V3[] = [[0.8, 0.3, 0.5], [-0.4, 0.9, -0.2], [0.1, -0.6, 0.8], [-0.7, -0.2, -0.7]];
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i).normalize();

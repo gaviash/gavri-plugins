@@ -1,14 +1,18 @@
-// Timeline of the whale short: shots timed to the voice words (~/whale-short/voice/words.json), the story physics
-// (the blast, the blubber chunks, the bulldozer) and the camera grammar of the bridge short (references/reports/
-// motion.md). These camera paths belong to this example; adapt reveals, holds and impacts using references/STAGING.md.
+// V4 timeline of the whale short: shots timed to ~/whale-short/v4/voice/words.json (story frames, before pauses),
+// the story physics (the blast, the blubber chunks, the one chunk that flies from the beach onto Walter's car, the
+// bulldozer) and the camera grammar of the bridge short: smootherstep glides 18-40 f, big reframes are cuts, every
+// hold creeps in, 7-frame flip kicks on impacts. PLAN: ~/whale-short/PLAN_V4.md.
+// These camera paths belong to this example; adapt reveals, holds and impacts using references/STAGING.md.
 export const FPS = 30;
-export const TOTAL = 2090;
+export const TOTAL = 1935;
 export const D0 = 0; // the beach is the ground plane (build.ts house() and cast.ts stand on D0)
 export type V3 = [number, number, number];
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
 export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
+/** 0 -> 1 between story frames f0 and f1 (smoothstep), t in seconds */
+export const segT = (t: number, f0: number, f1: number) => smooth((t - f0 / FPS) / ((f1 - f0) / FPS));
 
 // ---------------- places ----------------
 export const WHALE: V3 = [0, 0, 20];          // belly centre on the sand, body along x (head +x), sea toward +z
@@ -17,6 +21,7 @@ export const CRATES: V3 = [-4.2, 0, 15.2];     // twenty cases, stacked against 
 export const SHORE = 40;                       // waterline (z); wet sand from 33
 export const ENGINEER: V3 = [-2.6, 0, 12.4];
 export const WALTER: V3 = [1.0, 0, 12.2];
+export const PASSER: V3 = [-7.0, 0, 12.8];     // a passer-by beside the tail (scale + the smell)
 export const CAR: V3 = [36, 0, -26];          // Walter's Oldsmobile in the dirt lot behind the dunes
 export const WALTER_CAR: V3 = [33.4, 0, -24.6];
 export const DUNE_Z = -38;                     // crowd on the dune crest
@@ -24,39 +29,56 @@ export const CAMERAMAN: V3 = [4.2, 0, -37.2];
 export const KID_AT: V3 = [44, 0, -37];        // ketchup kid in the lot
 export const BOSS0: V3 = [-48, 0, -84];        // the boss, off hunting in the pines
 export const PARK: V3 = [-34, 0, -78];         // Exploding Whale Memorial Park (sign centre)
-export const DOZER0: V3 = [-13, 0, 20];        // bulldozer start (pushes +x into the whale)
+export const DOZER0: V3 = [-13, 0, 20];        // bulldozer lane (pushes +x into the whale)
+export const AD: V3 = [140, 0, -140];          // "Get a whale of a deal": a 1970 car-ad stage far from everything
 /** dune height: one long crest at z = -38 west of the lot, fading out over x 14..24 so the lot stays flat */
 export const duneY = (x: number, z: number) => 4.2 * Math.exp(-(((z - DUNE_Z) / 9.5) ** 2)) * (1 - smooth((x - 14) / 10)) * (1 - smooth((-x - 70) / 20));
 
-// ---------------- story physics (t = film time in seconds) ----------------
-export const T_BOOM = 912 / FPS;     // "boom" (913) lands 1 f after the blast
-export const T_REPLAY = 1700 / FPS;  // "So all that power went up": the blast again, slow
-export const T_CRUSH = 1091 / FPS;   // the big chunk lands on the Oldsmobile ("Oldsmobile" 1093)
+// ---------------- story physics (t = story time in seconds) ----------------
+export const T_BOOM = 725 / FPS;     // "boom" (725)
+export const T_UP = 760 / FPS;       // "up." (760): the whale's lift peaks on the word
+export const T_CRUSH = 913 / FPS;    // "landed" (913): the chunk lands on the Oldsmobile
+export const T_REPLAY = 1553 / FPS;  // "went up" (1550-1558): the blast again, slower
+export const REPLAY_RATE = 0.75;
+/** whale lift (m) at tb seconds after the blast: rises to its peak on "up", drops back in 0.6 s */
+export const liftAt = (tb: number) => {
+  const up = T_UP - T_BOOM, H = 3.6;
+  if (tb < 0) return 0;
+  if (tb < up) return Math.sin((Math.PI / 2) * (tb / up)) * H;
+  if (tb < up + 0.6) return Math.cos((Math.PI / 2) * ((tb - up) / 0.6)) * H;
+  return 0;
+};
 const G = 9.8;
 export type Chunk = { p0: V3; land: V3; t0: number; T: number; s: number; spin: V3 };
 const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
 /** blubber chunks: launched from the whale's back at the blast, each lands on a chosen spot at a chosen time
- *  (ballistic in y with real gravity: apex = g T^2 / 8 over the chord). Groups: beach, crowd, lot, the car. */
+ *  (ballistic in y with real gravity: apex = g T^2 / 8 over the chord). Groups: beach, crowd, lot. */
 export const CHUNKS: Chunk[] = (() => {
   const out: Chunk[] = [];
   const add = (land: V3, T: number, s: number, i: number) => out.push({
     p0: [WHALE[0] + (hh(i, 1) - 0.5) * 6, WHALE_H * 0.8, WHALE[2] + (hh(i, 2) - 0.5) * 1.5], land, t0: T_BOOM + 0.03 * hh(i, 3), T, s,
     spin: [(hh(i, 4) - 0.5) * 9, (hh(i, 5) - 0.5) * 9, (hh(i, 6) - 0.5) * 9] });
   for (let i = 0; i < 26; i++) { const a = hh(i, 7) * Math.PI * 2, d = 6 + 26 * hh(i, 8); add([WHALE[0] + Math.cos(a) * d, 0, WHALE[2] + Math.sin(a) * d * 0.7], 1.6 + 2.2 * hh(i, 9), 0.18 + 0.4 * hh(i, 10), i); }
-  for (let i = 0; i < 14; i++) { const x = -12 + 22 * hh(i + 40, 7), z = DUNE_Z + 6 - 12 * hh(i + 40, 8); add([x, duneY(x, z), z], 2.0 + 1.6 * hh(i + 40, 9), 0.3 + 0.35 * hh(i + 40, 10), i + 40); }
+  // the crowd: lands while the crowd ducks ("rain on the crowd", 772-815)
+  for (let i = 0; i < 14; i++) { const x = -12 + 22 * hh(i + 40, 7), z = DUNE_Z + 6 - 12 * hh(i + 40, 8); add([x, duneY(x, z), z], 2.0 + 1.4 * hh(i + 40, 9), 0.3 + 0.35 * hh(i + 40, 10), i + 40); }
   for (let i = 0; i < 12; i++) add([26 + 22 * hh(i + 80, 7), 0, -14 - 22 * hh(i + 80, 8)], 3.4 + 0.9 * hh(i + 80, 9), 0.35 + 0.4 * hh(i + 80, 10), i + 80);
   return out;
 })();
-/** the 300-lb piece that finds the car: straight down out of the sky, last 1.1 s */
-export const CAR_CHUNK: Chunk = { p0: [CAR[0] + 2, 40, CAR[2] + 4], land: [CAR[0] - 0.1, 1.2, CAR[2]], t0: T_CRUSH - 1.1, T: 1.1, s: 0.62, spin: [1.2, 2.0, 0.6] };
+/** the ~300 lb piece: leaves the whale at the blast, flies over the dune crowd (shot 12 follows it) and lands on the
+ *  Oldsmobile's roof on "landed" */
+export const CAR_CHUNK: Chunk = { p0: [WHALE[0] + 1, WHALE_H, WHALE[2] - 0.5], land: [CAR[0] - 0.1, 1.2, CAR[2]], t0: T_BOOM, T: T_CRUSH - T_BOOM, s: 0.62, spin: [1.2, 2.0, 0.6] };
 /** where a chunk is at time t (null before launch); after landing it rests, squashed */
-export const chunkAt = (c: Chunk, t: number): { p: V3; landed: boolean } | null => {
+export const chunkAt = (c: Chunk, t: number): { p: V3; landed: boolean; u: number } | null => {
   const tc = t - c.t0;
   if (tc < 0) return null;
   const u = Math.min(1, tc / c.T);
   const p: V3 = [c.p0[0] + (c.land[0] - c.p0[0]) * u, c.p0[1] + (c.land[1] - c.p0[1]) * u + 0.5 * G * c.T * c.T * u * (1 - u), c.p0[2] + (c.land[2] - c.p0[2]) * u];
-  return { p, landed: u >= 1 };
+  return { p, landed: u >= 1, u };
 };
+/** the burial (shot 21): two dozer pushes; the mound grows when each load arrives ("Bury them" 1696) */
+export const BURY = { p1: [1608, 1648], back: [1653, 1668], p2: [1674, 1714], m1: [1643, 1658], m2: [1708, 1723] } as const;
+/** the park sign's cloth slides off on "They picked" (1843) */
+export const UNVEIL: [number, number] = [1843, 1858];
 
 // ---------------- shots ----------------
 export type Light = "day" | "golden";
@@ -64,39 +86,43 @@ export type Crowd = "none" | "town" | "dune" | "lot" | "park";
 export type ShotDef = { id: number; a: number; b: number; light: Light; crowd: Crowd; tau: (t: number) => number; sunAz?: number; sunEl?: number };
 const live = (t: number) => t;
 export const SHOTS: ShotDef[] = [
-  { id: 1, a: 0, b: 118, light: "day", crowd: "none", tau: (t) => T_BOOM - 3 + t * 0.2 },   // hook: whale + the cases, before the blast
-  { id: 2, a: 118, b: 285, light: "day", crowd: "none", tau: () => 0 },                      // aerial: beach, dunes, town
-  { id: 3, a: 285, b: 365, light: "day", crowd: "town", tau: () => 0 },                      // eight tons, smells worse
-  { id: 4, a: 365, b: 445, light: "day", crowd: "none", tau: () => 0 },                      // the highway engineer
-  { id: 5, a: 445, b: 489, light: "day", crowd: "none", tau: live },                          // his boss went hunting
-  { id: 6, a: 489, b: 572, light: "day", crowd: "none", tau: () => 0 },                      // the plan
-  { id: 7, a: 572, b: 624, light: "day", crowd: "none", tau: () => 0 },                      // the seagulls
-  { id: 8, a: 624, b: 764, light: "day", crowd: "none", tau: () => 0 },                      // Walter: twenty sticks
-  { id: 9, a: 764, b: 806, light: "day", crowd: "none", tau: () => 0 },                      // twenty cases
-  { id: 10, a: 806, b: 889, light: "day", crowd: "dune", tau: () => 0 },                     // crowds, news camera
-  { id: 11, a: 889, b: 963, light: "day", crowd: "dune", tau: live },                        // boom, the whale goes up
-  { id: 12, a: 963, b: 1053, light: "day", crowd: "dune", tau: live },                       // blubber rain: crowd, lot
-  { id: 13, a: 1053, b: 1194, light: "day", crowd: "lot", tau: live },                       // the Oldsmobile
-  { id: 14, a: 1194, b: 1241, light: "day", crowd: "dune", tau: live },                      // luckily
-  { id: 15, a: 1241, b: 1319, light: "day", crowd: "none", tau: live },                      // most of the whale still there
-  { id: 16, a: 1319, b: 1399, light: "day", crowd: "none", tau: live },                      // the seagulls leave
-  { id: 17, a: 1399, b: 1482, light: "day", crowd: "none", tau: () => 0 },                   // "You see": the cases under the flank
-  { id: 18, a: 1482, b: 1607, light: "day", crowd: "lot", tau: live },                       // ketchup
-  { id: 19, a: 1607, b: 1777, light: "day", crowd: "none", tau: (t) => T_BOOM + (t - T_REPLAY) * 0.45 }, // the replay
-  { id: 20, a: 1777, b: 1918, light: "golden", crowd: "none", tau: live },                   // bury them where they land
-  { id: 21, a: 1918, b: TOTAL, light: "golden", crowd: "park", tau: live },                  // the park
+  { id: 1, a: 0, b: 122, light: "day", crowd: "none", tau: () => 0 },          // hook: the whale's head, then the pile of cases
+  { id: 2, a: 122, b: 277, light: "day", crowd: "none", tau: () => 0 },        // 1970, its size (a passer-by), the smell
+  { id: 3, a: 277, b: 332, light: "day", crowd: "none", tau: () => 0 },        // the job lands on the engineer (a memo flies in)
+  { id: 4, a: 332, b: 383, light: "day", crowd: "none", tau: live },           // his boss went hunting, whistling
+  { id: 5, a: 383, b: 463, light: "day", crowd: "none", tau: () => 0 },        // the plan: thought bubble
+  { id: 6, a: 463, b: 513, light: "day", crowd: "none", tau: () => 0 },        // the seagulls, very interested
+  { id: 7, a: 513, b: 612, light: "day", crowd: "none", tau: () => 0 },        // Walter: twenty sticks
+  { id: 8, a: 612, b: 645, light: "day", crowd: "none", tau: () => 0 },        // twenty cases pile up
+  { id: 9, a: 645, b: 648, light: "day", crowd: "none", tau: () => 0 },        // Walter's face (runs on through the pause)
+  { id: 10, a: 648, b: 707, light: "day", crowd: "dune", tau: () => 0 },       // crowds gather, the news camera
+  { id: 11, a: 707, b: 772, light: "day", crowd: "dune", tau: live },          // boom, the whale goes up
+  { id: 12, a: 772, b: 847, light: "day", crowd: "dune", tau: live },          // rain on the crowd; one chunk flies on
+  { id: 13, a: 847, b: 970, light: "day", crowd: "lot", tau: live },           // the man who warned them + his car
+  { id: 14, a: 970, b: 1046, light: "day", crowd: "none", tau: live },         // the "whale of a deal" ad
+  { id: 15, a: 1046, b: 1052, light: "day", crowd: "lot", tau: live },         // back to the crushed car (runs on)
+  { id: 16, a: 1052, b: 1099, light: "day", crowd: "dune", tau: live },        // luckily
+  { id: 17, a: 1099, b: 1180, light: "day", crowd: "none", tau: live },        // most of the whale still there
+  { id: 18, a: 1180, b: 1261, light: "day", crowd: "none", tau: live },        // the seagulls leave
+  { id: 19, a: 1261, b: 1438, light: "day", crowd: "lot", tau: () => 0 },      // ketchup
+  { id: 20, a: 1438, b: 1595, light: "day", crowd: "none", tau: (t) => (t < T_REPLAY ? T_BOOM - 1 : T_BOOM + (t - T_REPLAY) * REPLAY_RATE) }, // the diagram, then the replay
+  { id: 21, a: 1595, b: 1726, light: "golden", crowd: "none", tau: live },     // bury them where they land
+  { id: 22, a: 1726, b: TOTAL, light: "golden", crowd: "park", tau: live },    // the park
 ];
+/** shot groups used by world.ts */
+export const CRATE_SHOTS = new Set([1, 7, 8, 10, 11, 20]);
+export const CHUNK_SHOTS = new Set([11, 12, 13, 15, 16, 17, 18, 20]);
+export const CAR_SHOTS = new Set([13, 15, 19]);
 /** crossfades (frames) at place/time changes; a white 4-frame flash after the hook */
-export const XFADE: Record<number, number> = { 5: 8, 6: 8, 18: 8, 19: 8, 20: 8, 21: 8 };
-export const FLASH_AT = 118;
-
+export const XFADE: Record<number, number> = { 4: 8, 5: 8, 19: 8, 20: 8, 21: 8, 22: 8 };
+export const FLASH_AT = 122;
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
 
 // ---------------- pauses (Gavri 2026-11-03: breathing room between sentences) ----------------
 // [story frame, added frames]. On a shot's first frame: the outgoing shot runs on for n frames (no freeze). Inside a
-// shot: story time runs at 0.4x over n/0.6 frames centred on the gap (no freeze, no jump). whale_audio.py and
-// make_pauses.py parse this line: keep it on one line.
-export const PAUSES: [number, number][] = [[118, 10], [285, 6], [365, 8], [489, 8], [624, 8], [764, 10], [806, 6], [889, 12], [963, 8], [1053, 6], [1112, 10], [1194, 15], [1241, 8], [1319, 8], [1399, 12], [1482, 10], [1521, 8], [1576, 6], [1607, 10], [1658, 10], [1691, 10], [1777, 12], [1918, 10]];
+// shot: story time runs at 0.4x over n/0.6 frames centred on the gap (no freeze, no jump). pauses.py and
+// make_pauses.py parse this line: keep it on one line. Few pauses before the boom (it must land by ~25 s).
+export const PAUSES: [number, number][] = [[122, 6], [383, 4], [612, 4], [648, 12], [707, 8], [772, 6], [887, 10], [970, 8], [1052, 15], [1099, 6], [1180, 6], [1261, 12], [1320, 6], [1362, 6], [1438, 10], [1499, 6], [1527, 8], [1595, 12], [1726, 10]];
 const CUT = new Set(SHOTS.map((s) => s.a));
 /** output frame of story frame o */
 export const outOf = (o: number) => {
@@ -121,7 +147,7 @@ export const localOf = (id: number, F: number) => {
   }
   return x - c;
 };
-export const FLASH_OUT = outOf(118);
+export const FLASH_OUT = outOf(FLASH_AT);
 export const layersAt = (F: number): { id: number; alpha: number; lf: number }[] => {
   for (const s of SHOTS) {
     const x = XFADE[s.id], A = outOf(s.a);
@@ -132,13 +158,13 @@ export const layersAt = (F: number): { id: number; alpha: number; lf: number }[]
   return [{ id, alpha: 1, lf: localOf(id, F) }];
 };
 
-/** the whale per shot: intact / blown (lift = how far the blast has thrown it, torn = what is left) / buried */
+/** the whale per shot: intact / blown (tb = story seconds since the blast) / buried */
 export type WhaleState = { intact: boolean; blast: number; torn: number; sink: number; tb: number };
 export const whaleState = (id: number, t: number): WhaleState => {
   const s = SHOTS[id - 1], tau = s.tau(t);
-  if (id === 20) return { intact: false, blast: 0, torn: 1, sink: 0, tb: 99 }; // stays put: the dozer's sand covers it (world.ts)
-  if (id === 21) return { intact: false, blast: 0, torn: 0, sink: 1, tb: 99 };
-  if (id === 11 || id === 12 || id === 13 || id === 14 || id === 15 || id === 16 || id === 19) {
+  if (id === 21) return { intact: false, blast: 0, torn: 1, sink: 0, tb: 99 }; // stays put: the dozer's sand covers it (world.ts)
+  if (id === 22) return { intact: false, blast: 0, torn: 0, sink: 1, tb: 99 };
+  if (CHUNK_SHOTS.has(id)) {
     const tb = tau - T_BOOM;
     return tb < 0 ? { intact: true, blast: 0, torn: 0, sink: 0, tb } : { intact: false, blast: clamp01(tb / 1.4), torn: 1, sink: 0, tb };
   }
@@ -165,7 +191,7 @@ const run = (keys: Key[], f: number) => {
   return cur;
 };
 const T = (f: number) => f / FPS;
-/** push-in factor since f0 (bridge story.ts): ~rate per frame, `punch` raises it for the first n frames */
+/** push-in factor since f0: ~rate per frame, `punch` raises it for the first n frames */
 const pushK = (f: number, f0: number, rate: number, punch = 0, n = 35) => {
   const x = Math.max(0, f - f0);
   let s = rate * x;
@@ -176,80 +202,86 @@ const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
 const zoom = (pos: V3, look: V3, fov: number, k: number, rest: Partial<Cam> = {}): Shot =>
   ({ pos, look, fov: (360 / Math.PI) * Math.atan(Math.tan((fov * Math.PI) / 360) * k), ...rest });
-const rolled = (s: (f: number) => Shot, roll: number) => (f: number): Shot => ({ ...s(f), roll });
 const at = (p: V3, dx: number, dy: number, dz: number): V3 => [p[0] + dx, p[1] + dy, p[2] + dz];
 const dy = (x: number, z: number) => duneY(x, z);
-
+/** camera that tracks the car chunk across the sky from the dune crest (shot 12, "the parking lot") */
+const chase = (f: number): Shot => {
+  const c = chunkAt(CAR_CHUNK, T(f)) ?? { p: CAR_CHUNK.p0 };
+  // from the lot, looking back over the dunes: the lot + dune crest in the lower frame, the chunk coming at us
+  return { pos: [62 - 0.05 * (f - 815), 3.0, -48], look: [c.p[0], c.p[1] * 0.55, c.p[2]], fov: 60 };
+};
+// (lens looking +z: world +x is screen LEFT)
 const CAMS: Record<number, Key[]> = {
   1: [
-    { f: 0, s: (f) => dolly([7.5, 1.7, 7.5], [1.5, 1.7, 19], pushK(f, 0, 0.0025), { fov: 44 }) },                       // the whale, eye level
-    { f: 66, dur: 30, s: (f) => dolly([0.2, 1.0, 9.8], at(CRATES, 0, 0.8, 0), pushK(f, 66, 0.003, 0.006, 30), { fov: 40, roll: 0.04 }) }, // "half a ton of dynamite"
+    { f: 0, s: (f) => dolly([9.0, 1.3, 12.0], [0.5, 2.0, 20], pushK(f, 0, 0.0025), { fov: 52 }) },                        // the head, the body receding: a whale at once
+    { f: 74, dur: 34, s: (f) => dolly([-1.2, 1.5, 9.8], at(CRATES, 0, 1.0, 0), pushK(f, 74, 0.002, 0.006, 30), { fov: 46, roll: 0.04 }) }, // "half a ton of dynamite": the pile
   ],
   2: [
-    { f: 114, s: (f) => zoom([34, 26, 92], [0, 1, 5], 44, pushK(f, 114, 0.0018)) },                                    // from over the surf
-    { f: 240, dur: 26, s: (f) => zoom([34, 26, 92], [-6, 4, -70], 40, pushK(f, 240, 0.0015, 0.005, 30)) },              // "small Oregon town"
+    { f: 118, s: (f) => dolly([-5.2, 1.9, 2.5], [-5.6, 2.0, 20], pushK(f, 118, 0.0018), { fov: 50 }) },                  // broadside: the passer-by is tiny beside it
+    { f: 220, dur: 30, s: (f) => dolly(at(PASSER, 0.6, 1.5, -3.6), at(PASSER, -0.6, 1.4, 0), 1, { fov: 44, roll: -0.03 }) }, // "rotting": his nose
   ],
   3: [
-    { f: 285, s: (f) => dolly([4.2, 1.0, 12.6], [0.5, 1.6, 20], pushK(f, 285, 0.0025), { fov: 42 }) },
-    { f: 325, dur: 24, s: (f) => dolly([3.2, 1.2, 14.0], [0.6, 2.2, 20], pushK(f, 325, 0.002, 0.006, 30), { fov: 40, roll: -0.04 }) }, // "smells worse"
+    { f: 277, s: (f) => dolly(at(ENGINEER, 1.1, 1.55, -4.2), at(ENGINEER, 0, 1.45, 0), pushK(f, 277, 0.0025, 0.006, 26), { fov: 40 }) },
   ],
-  4: [{ f: 365, s: (f) => dolly(at(ENGINEER, 1.1, 1.55, -4.6), at(ENGINEER, 0, 1.45, 0), pushK(f, 365, 0.0025), { fov: 40 }) }],
-  5: [{ f: 441, s: (f) => dolly(at(BOSS0, 7.5, 1.6, -2), at(BOSS0, -1.5, 1.2, -1), pushK(f, 441, 0.0025), { fov: 40 }) }],
-  6: [
-    { f: 485, s: (f) => dolly(at(ENGINEER, 0.5, 1.6, -3.0), at(ENGINEER, 0, 1.55, 0), pushK(f, 485, 0.0025), { fov: 38 }) },
-    { f: 538, dur: 20, s: rolled((f) => dolly(at(ENGINEER, 0.4, 1.6, -2.4), at(ENGINEER, 0, 1.6, 0), pushK(f, 538, 0.002, 0.006, 30), { fov: 36 }), 0.04) }, // "pieces"
+  4: [{ f: 328, s: (f) => dolly(at(BOSS0, 7.0, 1.6, -2), at(BOSS0, -1.2, 1.2, -1), pushK(f, 328, 0.0025), { fov: 40 }) }],
+  5: [
+    { f: 379, s: (f) => dolly(at(ENGINEER, 0.2, 1.6, -4.4), at(ENGINEER, 0.3, 1.5, 0), pushK(f, 379, 0.002), { fov: 44 }) },  // room above him for the bubble
+    { f: 420, dur: 30, s: (f) => dolly(at(ENGINEER, 0.1, 2.0, -5.2), at(ENGINEER, 0.4, 2.1, 0), 1, { fov: 46 }) },          // "pieces so small": up into the bubble
   ],
-  7: [{ f: 572, s: (f) => dolly([3.4, 1.0, 11.5], [0.8, 3.4, 20], pushK(f, 572, 0.0028), { fov: 42, roll: -0.03 }) }],
+  6: [{ f: 463, s: (f) => dolly([0.6, 3.9, 15.4], [-0.6, 3.6, 19.7], pushK(f, 463, 0.0035), { fov: 44, roll: -0.03 }) }],    // gulls on the back, close
+  7: [
+    { f: 513, s: (f) => dolly(at(WALTER, -0.6, 1.55, -4.0), at(WALTER, 0, 1.5, 0), pushK(f, 513, 0.0022), { fov: 40 }) },
+    { f: 575, cut: true, s: (f) => dolly(at(WALTER, -0.1, 1.85, -2.6), at(WALTER, 0.1, 1.85, 0), pushK(f, 575, 0.002, 0.006, 26), { fov: 40 }) }, // "twenty sticks": the little bundle
+  ],
   8: [
-    { f: 624, s: (f) => dolly(at(WALTER, -0.6, 1.55, -4.2), at(WALTER, 0, 1.5, 0), pushK(f, 624, 0.0022), { fov: 40 }) },
-    { f: 716, dur: 24, s: (f) => dolly(at(WALTER, -0.4, 1.6, -3.0), at(WALTER, 0.15, 1.65, 0), pushK(f, 716, 0.002, 0.006, 32), { fov: 38, roll: 0.035 }) }, // "twenty sticks"
+    { f: 612, s: (f) => dolly([-3.4, 1.0, 12.4], at(CRATES, 0, 0.6, 0), 1, { fov: 40 }) },
+    { f: 614, dur: 30, s: (f) => dolly([-1.0, 2.6, 7.6], at(CRATES, 0, 1.0, 0), 1, { fov: 46 }) },                         // pull back as the stack keeps growing
   ],
-  9: [{ f: 764, s: (f) => dolly([-1.2, 1.4, 10.4], at(CRATES, 0, 0.75, 0), pushK(f, 764, 0.002, 0.007, 32), { fov: 40, roll: -0.04 }) }], // "twenty cases"
+  9: [{ f: 645, s: (f) => dolly(at(WALTER, -0.2, 1.75, -2.1), at(WALTER, 0, 1.75, 0), pushK(f, 645, 0.0015), { fov: 36 }) }], // his face
   10: [
-    { f: 806, s: (f) => dolly([7, dy(0, -27) + 5.2, -26], [-1, dy(-1, DUNE_Z) + 1.6, DUNE_Z], pushK(f, 806, 0.0022), { fov: 44 }) },
-    { f: 850, cut: true, s: (f) => dolly(at(CAMERAMAN, 2.6, dy(4, -34) + 1.5, 3.6), at(CAMERAMAN, 0, dy(4.2, -37.2) + 1.25, 0), pushK(f, 850, 0.0028), { fov: 40 }) }, // "news camera"
+    { f: 648, s: (f) => dolly([7, dy(0, -27) + 5.2, -26], [-1, dy(-1, DUNE_Z) + 1.6, DUNE_Z], pushK(f, 648, 0.0022), { fov: 46 }) },
+    { f: 671, cut: true, s: (f) => dolly(at(CAMERAMAN, 2.6, dy(4, -34) + 1.5, 3.6), at(CAMERAMAN, 0, dy(4.2, -37.2) + 1.25, 0), pushK(f, 671, 0.0028), { fov: 40 }) }, // "a news camera"
   ],
   11: [
-    { f: 889, s: (f) => dolly([-8.0, 2.0, -2.0], [-1.0, 2.2, 20], pushK(f, 889, 0.003), { fov: 42 }) },                // the whale broadside, the cases in front
-    { f: 916, dur: 34, s: (f) => dolly([-13.0, 5.5, -10.0], [-1.0, 8.0, 20], pushK(f, 916, 0.001), { fov: 48 }) },       // "the whale goes up": crane back and up after it
+    { f: 707, s: (f) => dolly([-8.0, 2.0, -2.0], [-1.0, 2.2, 20], pushK(f, 707, 0.003), { fov: 44 }) },                    // the whale broadside, the cases in front
+    { f: 728, dur: 32, s: (f) => dolly([-13.0, 5.5, -10.0], [-1.0, 7.0, 20], 1, { fov: 50 }) },                            // "the whale goes up": crane back and up with it
   ],
   12: [
-    { f: 963, s: (f) => dolly([7.0 - 0.06 * (f - 963), dy(2, -25) + 4.2, -25.0], [-0.5, dy(-0.5, DUNE_Z) + 1.3, DUNE_Z], 1, { fov: 48 }) }, // the crowd, chunks raining in: truck left
-    { f: 1020, cut: true, s: (f) => dolly([23.0, 6.0, -8.5], [35.5, 0.4, -27], pushK(f, 1020, 0.0025), { fov: 46 }) },     // "the parking lot": from above the cars
+    { f: 772, s: (f) => dolly([5.0 - 0.05 * (f - 772), dy(2, -30) + 2.6, -30.0], [-2.5, dy(-0.5, DUNE_Z) + 1.6, DUNE_Z], 1, { fov: 48 }) }, // chunks rain, the crowd ducks
+    { f: 815, cut: true, s: chase },                                                                                      // one chunk flies on, over the dunes
   ],
   13: [
-    { f: 1053, s: (f) => dolly([30.4, 1.55, -18.6], [34.6, 1.0, -25.6], pushK(f, 1053, 0.0022), { fov: 42 }) },
-    { f: 1112, cut: true, s: (f) => dolly(at(WALTER_CAR, -2.6, 1.7, 4.8), [34.8, 1.25, -25.4], pushK(f, 1112, 0.0025, 0.005, 30), { fov: 40 }) }, // "He'd bought it": Walter + the crushed roof
+    { f: 847, s: (f) => dolly(at(WALTER_CAR, -3.2, 1.5, 5.6), [35.0, 1.6, -25.4], pushK(f, 847, 0.002), { fov: 46 }) },   // Walter and his long new sedan
+    { f: 900, dur: 14, s: (f) => dolly(at(WALTER_CAR, -3.6, 1.3, 6.4), [35.0, 2.6, -25.4], 1, { fov: 50 }) },            // tilt up: it's coming
+    { f: 916, dur: 20, s: (f) => dolly(at(WALTER_CAR, -2.6, 1.6, 4.6), [34.6, 1.3, -25.2], pushK(f, 916, 0.0025), { fov: 42 }) }, // after: Walter, the roof
   ],
-  14: [{ f: 1194, s: (f) => dolly([3.0 - 0.04 * (f - 1194), dy(2.4, -27) + 2.6, -27.0], [-0.5, dy(-0.5, DUNE_Z) + 1.4, DUNE_Z], 1, { fov: 46 }) }],
-  15: [{ f: 1241, s: (f) => zoom([-12, 9.5, -18], [0, 1.0, 20], 40, pushK(f, 1241, 0.0018, 0.005, 30)) }],
-  16: [{ f: 1319, s: (f) => dolly([-2, 1.3, 2], [8, 9, 60], pushK(f, 1319, 0.0012), { fov: 46, roll: 0.03 }) }],
-  17: [
-    { f: 1399, s: (f) => dolly([-10.0, 1.4, 5.0], [-3.6, 1.6, 16], pushK(f, 1399, 0.003), { fov: 46 }) },               // the cases under the flank
-    { f: 1446, dur: 34, s: (f) => dolly([-8.0, 3.2, 3.0], [-3.6, 3.6, 16], 1, { fov: 52 }) },                          // "easiest way out": crane up with the arrow
-  ],
-  18: [
-    { f: 1478, s: (f) => dolly(at(KID_AT, 0.7, 1.0, 3.6), at(KID_AT, 0, 0.75, 0), pushK(f, 1478, 0.0025), { fov: 40 }) },
-    { f: 1577, cut: true, s: (f) => dolly(at(KID_AT, 0.45, 0.55, 1.7), at(KID_AT, 0, 0.6, 0), pushK(f, 1577, 0.002, 0.006, 26), { fov: 38, roll: 0.04 }) }, // "up your leg"
-  ],
+  14: [{ f: 970, s: (f) => dolly(at(AD, 1.2 - 0.01 * (f - 970), 2.2, 9.5), at(AD, -0.8, 1.3, 0), pushK(f, 970, 0.0022), { fov: 46 }) }], // the ad
+  15: [{ f: 1046, s: (f) => dolly(at(WALTER_CAR, -2.2, 1.7, 4.0), [34.4, 1.4, -25.0], pushK(f, 1046, 0.0015), { fov: 40 }) }],
+  16: [{ f: 1052, s: (f) => dolly([3.0 - 0.04 * (f - 1052), dy(2.4, -28.5) + 2.2, -28.5], [-0.5, dy(-0.5, DUNE_Z) + 1.2, DUNE_Z], 1, { fov: 46 }) }],
+  17: [{ f: 1099, s: (f) => zoom([-12, 7.5, -10], [-2, 1.0, 18], 42, pushK(f, 1099, 0.0018, 0.005, 30)) }],
+  18: [{ f: 1180, s: (f) => dolly([-2, 1.3, 2], [8, 9, 60], pushK(f, 1180, 0.0012), { fov: 48, roll: 0.03 }) }],
   19: [
-    { f: 1603, s: (f) => dolly([-3.0, 1.1, -3.0], [0, 1.5, 20], pushK(f, 1603, 0.0035), { fov: 50 }) },                  // low: the sand pushes back
-    { f: 1652, dur: 26, s: (f) => dolly([-3.0, 1.8, -1.0], [0, 6.0, 20], 1, { fov: 50 }) },                              // tilt up: "the air above didn't"
-    { f: 1690, dur: 30, s: (f) => dolly([-5.0, 3.0, -7.0], [0, 6.5, 20], 1, { fov: 52 }) },                             // pull back: all the power goes up
-    { f: 1722, dur: 50, s: (f) => dolly([-5.0, 3.0, -7.0], [0, 11.0, 20], 1, { fov: 54 }) },                            // follow the whale up
+    { f: 1257, s: (f) => dolly(at(KID_AT, 1.6, 0.45, 1.4), at(KID_AT, 0.05, 0.35, 0.1), pushK(f, 1257, 0.0015), { fov: 40 }) },   // low, from the side: the foot and the packet
+    { f: 1405, dur: 22, s: (f) => dolly(at(KID_AT, 1.9, 0.9, 2.2), at(KID_AT, 0.05, 0.75, 0), 1, { fov: 44 }) },                 // "up your leg": tilt up the leg to his face
   ],
   20: [
-    { f: 1773, s: (f) => dolly([-21.0, 8.5, 10.0], [-5.0, 0.5, 21], pushK(f, 1773, 0.0018), { fov: 48 }) },           // the whale's tail + the dozer beside it (lens looks out to sea: +x is screen left)
-    { f: 1883, cut: true, s: (f) => dolly([-16.5, 2.6, 13.0], [-10.6, 1.0, 20], pushK(f, 1883, 0.0025, 0.005, 26), { fov: 44 }) }, // "Bury them": the blade drops its sand on the mound
+    { f: 1434, s: (f) => dolly([-3.0, 0.8, 4.0], [-2.0, 0.9, 20], pushK(f, 1434, 0.003), { fov: 50 }) },                   // ground level: the charge under the belly
+    { f: 1500, dur: 26, s: (f) => dolly([-3.0, 1.4, 2.0], [-1.0, 6.5, 20], 1, { fov: 52 }) },                             // "the air didn't": the empty sky above
+    { f: 1528, dur: 26, s: (f) => dolly([-5.0, 3.0, -7.0], [0, 6.0, 20], 1, { fov: 54 }) },                               // "so the power went up"
+    { f: 1560, dur: 40, s: (f) => dolly([-5.0, 3.0, -7.0], [0, 9.0, 20], 1, { fov: 56 }) },                               // follow the whale up
   ],
   21: [
-    { f: 1914, s: (f) => dolly(at(PARK, 2.5, 2.2, 13), at(PARK, 0, 1.6, 0), pushK(f, 1914, 0.0016), { fov: 44 }) },
-    { f: 2030, dur: 34, s: (f) => dolly(at(PARK, 0.8, 1.9, 6.0), at(PARK, 0, 1.75, 0), pushK(f, 2030, 0.0022), { fov: 40 }) }, // "Exploding Whale Memorial Park"
+    { f: 1591, s: (f) => dolly([-21.0, 8.5, 10.0], [-5.0, 0.5, 21], pushK(f, 1591, 0.0018), { fov: 48 }) },               // along the whale from the tail, the dozer in front
+    { f: 1694, cut: true, s: (f) => dolly([-16.5, 2.6, 13.0], [-10.6, 1.0, 20], pushK(f, 1694, 0.0025, 0.005, 26), { fov: 44 }) }, // "Bury them"
+  ],
+  22: [
+    { f: 1722, s: (f) => dolly(at(PARK, 1.5, 2.3, 12.5), at(PARK, 0, 1.5, 0), pushK(f, 1722, 0.0018), { fov: 50 }) },      // shorter arrival
+    { f: 1850, dur: 40, s: (f) => dolly(at(PARK, 0.5, 1.85, 4.6), at(PARK, 0, 1.75, 0), pushK(f, 1850, 0.0022), { fov: 40 }) }, // the reveal, push in
   ],
 };
 
 // impact kicks (flip sign every frame, decay in 7 f): the blast, the car, the replay blast
-const KICKS: [number, number][] = [[T_BOOM, 2.2], [T_BOOM + 0.25, 1.0], [T_CRUSH, 1.6], [1700 / FPS, 1.2]];
+const KICKS: [number, number][] = [[T_BOOM, 2.2], [T_BOOM + 0.25, 1.0], [T_CRUSH, 1.8], [T_REPLAY, 1.2]];
 export const kickAt = (t: number) => {
   let a = 0;
   for (const [t0, g] of KICKS) {
@@ -275,30 +307,32 @@ export const keyEnd = (id: number, f: number) => {
 // ---------------- lens: depth of field + foreground framing ----------------
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
-  { f: 0, cInf: 12 },                                              // hook: the whale's flank sharp, sea soft
-  { f: 66, dur: 30, cInf: 14, focus: () => at(CRATES, 0, 0.8, 0) }, // the cases
-  { f: 118, cInf: 0 },                                             // aerial (establishing)
-  { f: 285, cInf: 13 },                                            // whale CU
-  { f: 365, cInf: 12, focus: () => at(ENGINEER, 0, 1.6, 0) },      // engineer MS
-  { f: 445, cInf: 10, focus: () => at(BOSS0, -1.5, 1.4, -1) },     // boss in the pines
-  { f: 489, cInf: 13, focus: () => at(ENGINEER, 0, 1.6, 0) },
-  { f: 572, cInf: 10 },                                            // gulls on the back
-  { f: 624, cInf: 12, focus: () => at(WALTER, 0, 1.6, 0) },
-  { f: 764, cInf: 14, focus: () => at(CRATES, 0, 0.75, 0) },
-  { f: 806, cInf: 0 },                                             // crowd wide, the blast, the rain: kept readable
-  { f: 850, cInf: 11, focus: () => [CAMERAMAN[0], duneY(4.2, -37.2) + 1.5, CAMERAMAN[2]] },
-  { f: 889, cInf: 0 },
-  { f: 1112, cInf: 12, focus: () => at(WALTER_CAR, 0, 1.65, 0) },  // Walter at the car, deadpan
-  { f: 1194, cInf: 10, focus: () => [-0.5, duneY(-0.5, DUNE_Z) + 1.6, DUNE_Z] },
-  { f: 1241, cInf: 0 },                                            // the beach after, gulls leaving
-  { f: 1399, cInf: 10 },                                           // cases under the flank
-  { f: 1482, cInf: 12, focus: () => at(KID_AT, 0, 0.9, 0) },       // ketchup kid
-  { f: 1577, cInf: 14, focus: () => at(KID_AT, 0, 0.5, 0) },
-  { f: 1607, cInf: 8 },                                            // the replay (low, wide)
-  { f: 1777, cInf: 0 },                                            // golden bulldozer
-  { f: 1883, cInf: 7 },
-  { f: 1918, cInf: 0 },                                            // the park
-  { f: 2030, dur: 34, cInf: 9, focus: () => at(PARK, 0, 1.6, 0) },
+  { f: 0, cInf: 12 },                                              // hook: the head sharp, sea soft
+  { f: 74, dur: 30, cInf: 14, focus: () => at(CRATES, 0, 1.0, 0) }, // the cases
+  { f: 122, cInf: 6 },                                             // broadside + passer-by
+  { f: 220, dur: 30, cInf: 12, focus: () => at(PASSER, 0, 1.6, 0) },
+  { f: 277, cInf: 12, focus: () => at(ENGINEER, 0, 1.6, 0) },      // engineer MS
+  { f: 332, cInf: 10, focus: () => at(BOSS0, -1.5, 1.4, -1) },     // boss in the pines
+  { f: 383, cInf: 11, focus: () => at(ENGINEER, 0, 1.6, 0) },
+  { f: 463, cInf: 10 },                                            // gulls on the back
+  { f: 513, cInf: 12, focus: () => at(WALTER, 0, 1.6, 0) },
+  { f: 612, cInf: 12, focus: () => at(CRATES, 0, 1.0, 0) },
+  { f: 645, cInf: 14, focus: () => at(WALTER, 0, 1.75, 0) },
+  { f: 648, cInf: 0 },                                             // crowd wide, the blast, the rain: kept readable
+  { f: 671, cInf: 11, focus: () => [CAMERAMAN[0], duneY(4.2, -37.2) + 1.5, CAMERAMAN[2]] },
+  { f: 707, cInf: 0 },
+  { f: 847, cInf: 8, focus: () => at(WALTER_CAR, 0, 1.6, 0) },     // Walter at the car
+  { f: 970, cInf: 9, focus: () => at(AD, 0, 1.0, 0) },             // the ad
+  { f: 1046, cInf: 12, focus: () => at(WALTER_CAR, 0, 1.65, 0) },
+  { f: 1052, cInf: 8, focus: () => [-0.5, duneY(-0.5, DUNE_Z) + 1.4, DUNE_Z] },
+  { f: 1099, cInf: 0 },                                            // the beach after, gulls leaving
+  { f: 1261, cInf: 12, focus: () => at(KID_AT, 0.05, 0.3, 0.1) },  // ketchup: the foot
+  { f: 1405, dur: 22, cInf: 12, focus: () => at(KID_AT, 0, 0.8, 0) },
+  { f: 1438, cInf: 6 },                                            // the diagram (low, wide)
+  { f: 1595, cInf: 0 },                                            // golden bulldozer
+  { f: 1694, cInf: 7 },
+  { f: 1726, cInf: 0 },                                            // the park
+  { f: 1850, dur: 40, cInf: 9, focus: () => at(PARK, 0, 1.6, 0) },
 ];
 export const dofAt = (f: number) => {
   let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
@@ -314,7 +348,6 @@ export const focusAt = (id: number, f: number): V3 => {
 /** near framing objects (bridge story.ts contract): visible while a <= f < b, inside their own shot */
 export type Fg = { a: number; b: number; kit: string; pos: V3; s?: number; yaw?: number };
 export const FOREGROUND: Fg[] = [
-  { a: 806, b: 850, kit: "grass_large", pos: [5.2, duneY(5.2, -28.6), -28.6], s: 0.9, yaw: 0.3 },   // dune grass, crowd wide
-  { a: 1053, b: 1112, kit: "plant_bushDetailed", pos: [31.2, 0, -20.4], s: 0.8, yaw: 0.6 },         // lot edge, car wide
-  { a: 1918, b: 2030, kit: "plant_bushDetailed", pos: [PARK[0] + 3.4, 0, PARK[2] + 8.6], s: 1.1, yaw: 0.4 }, // park
+  { a: 648, b: 671, kit: "grass_large", pos: [5.2, duneY(5.2, -28.6), -28.6], s: 0.9, yaw: 0.3 },   // dune grass, crowd wide
+  { a: 1726, b: 1850, kit: "plant_bushDetailed", pos: [PARK[0] + 3.0, 0, PARK[2] + 7.0], s: 1.0, yaw: 0.4 }, // park
 ];

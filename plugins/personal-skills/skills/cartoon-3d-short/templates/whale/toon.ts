@@ -69,9 +69,12 @@ export const soldier = (v = 0, extra: Partial<Outfit> = {}): Outfit => {
 };
 
 export const townsfolk = (v = 0): Outfit => {
-  const coats = ["#3f6fb5", "#8c3b4a", "#5d7a3a", "#b5653f", "#2f5f6a", "#7b5ac9"];
-  const o: Outfit = { jacket: coats[v % 6], pants: "#3b3f52", boots: "#4a3426", skin: SKINS[v % 4] };
-  return v % 2 ? { ...o, hat: "bonnet", dress: ["#d9a441", "#c25a7a", "#5a8fc2"][v % 3] } : { ...o, hat: "tophat" };
+  // 1970: mustard / brown / orange / teal knits, denim, long hair or a cap (V2 top hats + bonnets read as a fairy tale)
+  const coats = ["#c9962e", "#8a5a3a", "#d9713a", "#2f7a78", "#b8453c", "#6d8a3a"];
+  const hair = ["#5a3b2a", "#2a201a", "#c8903a", "#7a4a2a"];
+  const o: Outfit = { jacket: coats[v % 6], pants: v % 3 === 2 ? "#5a4636" : "#3d5a8a", boots: "#4a3426", skin: SKINS[v % 4], hat: "hair", hair: hair[v % 4] };
+  if (v % 2) return { ...o, dress: ["#e0a43a", "#c25a7a", "#3f8fa8"][v % 3] };
+  return v % 4 === 0 ? { ...o, hat: "cap", cap: ["#2f5f8a", "#b8453c"][(v >> 2) % 2], moustache: "#4a3426" } : o;
 };
 
 export class Pen {
@@ -257,8 +260,9 @@ const eyeKind = (k: EyeK, lid: number): EyeK =>
   lid >= 1 && k !== "happy" && k !== "squeeze" && k !== "spiral" ? "dash" : lid > 0 ? halfLid(k) : k;
 const lidOf = (b: boolean | number | undefined) => (b === true ? 1 : Number(b) || 0);
 
-const eye = (p: Pen, kind: EyeK, x: number, ey: number, u: number, side: number, look: number, skin: string) => {
-  const lx = x + look * 3 * u, lw = 3.8 * u;
+let GAZE = 0; // vertical gaze for the next face (-1 down .. 1 up), set by bodyFront
+const eye = (p: Pen, kind: EyeK, x: number, ey0: number, u: number, side: number, look: number, skin: string) => {
+  const lx = x + look * 3 * u, lw = 3.8 * u, ey = ey0 - GAZE * 4 * u;
   switch (kind) {
     case "dot": p.ell(lx, ey, 3.8 * u, 5.5 * u, INK, 0); break;
     case "small": p.ell(lx, ey, 3 * u, 4.4 * u, INK, 0); break;
@@ -445,9 +449,12 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
   kid: { a: 112, torso: 0.85, legs: 1.0, tw: 0.72 },
 };
 
+export type Pose = "armsUp" | "shrug" | "crossed" | "point" | "hips" | "nose" | "cheer";
 export type FrontOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall"; look?: number; blink?: boolean | number; lift?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
+  /** body acting (V4): pose blended in by poseK 0..1 from the hanging arms; gaze = vertical eye direction */
+  pose?: Pose; poseK?: number; gaze?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
 };
@@ -459,7 +466,8 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, pose, poseK = 1, gaze = 0 } = opts;
+  GAZE = gaze;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
@@ -525,7 +533,24 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const arms: Arm[] = [];
   if (mode === "sit") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
   else if (mode === "fall") for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 12 * u), sh(side)[1] - 0.25 * HH], [tcx + side * (1.3 * T.a + 24 * u), sh(side)[1] - 0.68 * HH]], front: false });
-  else {
+  else if (pose) {
+    // both arms posed; k blends from hanging (anticipation / recovery)
+    const k = clamp(poseK, 0, 1);
+    for (const side of [-1, 1]) {
+      const S = sh(side), Hn = hang(side, 0), sd = side;
+      let E: P2, Hd: P2, front = false;
+      switch (pose) {
+        case "armsUp": E = [tcx + sd * (1.1 * T.a + 14 * u), S[1] - 0.38 * HH]; Hd = [tcx + sd * 0.3 * T.a, crown - 0.02 * HH]; break; // protecting the head
+        case "cheer": E = [tcx + sd * (1.2 * T.a + 16 * u), S[1] - 0.4 * HH]; Hd = [tcx + sd * (1.3 * T.a + 26 * u), crown - 0.3 * HH]; break;
+        case "shrug": E = [tcx + sd * (1.2 * T.a + 8 * u), S[1] + 0.32 * HH]; Hd = [tcx + sd * (1.35 * T.a + 28 * u), S[1] + 0.12 * HH]; break;
+        case "crossed": E = [tcx + sd * (1.05 * T.a + 2 * u), S[1] + 0.42 * HH]; Hd = [tcx - sd * 0.45 * T.a, S[1] + 0.3 * HH]; front = true; break;
+        case "hips": E = [tcx + sd * (1.4 * T.a + 16 * u), S[1] + 0.3 * HH]; Hd = [tcx + sd * 0.95 * T.a, torsoBot - 0.28 * HH]; break;
+        case "point": if (side > 0) { E = [tcx + 1.3 * T.a + 20 * u, S[1] - 0.08 * HH]; Hd = [tcx + 1.5 * T.a + 44 * u, S[1] - 0.26 * HH]; } else { E = Hn[1]; Hd = Hn[2]; } break;
+        case "nose": if (side > 0) { E = [tcx + 1.05 * T.a + 6 * u, S[1] - 0.05 * HH]; Hd = [tcx + 0.1 * T.a, chin - 0.32 * HH]; front = true; } else { E = Hn[1]; Hd = Hn[2]; } break; // pinching his nose
+      }
+      arms.push({ pts: [S, lerp2(Hn[1], E!, k), lerp2(Hn[2], Hd!, k)], front: front && k > 0.5 });
+    }
+  } else {
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
     if (rifle) {
       const G = lerp2(R0, R1, 0.1);
@@ -1014,4 +1039,79 @@ export const fxWhaleSign = (p: Pen) => {
   p.dot(590, 360, 10);
   p.arc(600, 395, 26, 12, 20, 160, 7);
   for (const [x, y] of [[250, 140], [640, 150], [700, 230], [180, 230], [560, 90]] as P2[]) p.ell(x, y, 16, 12, "#d6958d", 5);
+};
+
+// ---------------- V4 effects ----------------
+/** thought bubble on a 600 x 520 canvas: the engineer's plan, tiny chunks and a happy gull eating one (t 0..1 grows) */
+export const fxThought = (p: Pen, t: number) => {
+  if (t <= 0.02) return;
+  const k = Math.min(1, t);
+  for (const [x, y, r] of [[120, 470, 16], [170, 420, 26]] as const) p.ell(x, y, r * k, r * k, "#ffffff", 7);
+  const pts: P2[] = [];
+  for (let i = 0; i < 40; i++) { const a = (i / 40) * Math.PI * 2, r = (1 + 0.09 * Math.cos(9 * a)) * k; pts.push([330 + Math.cos(a) * 230 * r, 210 + Math.sin(a) * 170 * r]); }
+  p.poly(pts, "#ffffff", 9);
+  if (k < 0.7) return;
+  for (let i = 0; i < 9; i++) p.ell(220 + (i % 3) * 38 + 10 * (i % 2), 250 + Math.floor(i / 3) * 26, 13, 10, "#d6958d", 4); // tiny pieces
+  // the gull: body, beak on a piece
+  p.ell(420, 230, 52, 34, "#f4f4f4", 6); p.ell(460, 196, 26, 24, "#f4f4f4", 6);
+  p.poly([[482, 200], [520, 214], [482, 214]], "#f2a93b", 4); p.dot(466, 190, 5);
+  p.poly([[380, 214], [330, 180], [400, 232]], "#c9d1d8", 5);
+};
+/** a memo sheet fluttering on a 200 x 260 canvas (ph 0..1 flutter) */
+export const fxPaper = (p: Pen, ph: number) => {
+  const b = 14 * Math.sin(ph * Math.PI * 2);
+  p.poly([[30, 30 + b * 0.3], [170, 20 - b * 0.3], [176, 230 + b * 0.2], [24, 240 - b * 0.2]], "#f7f4ec", 7);
+  for (let i = 0; i < 5; i++) p.stroke([[50, 70 + i * 32], [150, 66 + i * 32]], 6, "#8a8f98");
+};
+/** metal crash on a 500 x 500 canvas: jagged white-yellow star, bolts flying out (t 0..1) */
+export const fxCrash = (p: Pen, t: number) => {
+  const c = 250, e = 1 - (1 - t) ** 3, pts: P2[] = [];
+  for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2, r = (i % 2 ? 70 : 190 + 30 * Math.sin(i * 2.7)) * (0.5 + 0.5 * e) * (1 - 0.3 * t); pts.push([c + Math.cos(a) * r, c + Math.sin(a) * r]); }
+  if (t < 0.85) p.poly(pts, t < 0.4 ? "#ffffff" : "#ffe28a", 9);
+  for (let i = 0; i < 6; i++) { const a = rad(i * 60 + 20), d = 80 + 170 * e; p.poly(rrect(c + Math.cos(a) * d - 10, c + Math.sin(a) * d - 10, c + Math.cos(a) * d + 10, c + Math.sin(a) * d + 10, 4), "#9aa0a8", 5); }
+};
+/** blast shockwave on a 500 x 500 canvas: a fat ring that races out and thins (t 0..1) */
+export const fxShock = (p: Pen, t: number) => {
+  const r = 40 + 200 * (1 - (1 - t) ** 2), w = 46 * (1 - t);
+  if (w > 2) p.arc(250, 250, r, r, 0, 360, w * 0.5, "#ffffff"); // laid flat on the sand
+};
+/** organic splash on a 400 x 300 canvas: drops thrown up and out (t 0..1) */
+export const fxDrops = (p: Pen, t: number, col = "#d6958d") => {
+  for (let i = 0; i < 9; i++) {
+    const a = rad(-160 + i * 17.5), v = 150 + 40 * (i % 3), x = 200 + Math.cos(a) * v * t, y = 260 + Math.sin(a) * v * t + 260 * t * t;
+    const r = (14 + 6 * (i % 2)) * (1 - 0.6 * t);
+    if (r > 2 && y < 300) p.ell(x, y, r, r * 1.2, col, 5);
+  }
+};
+/** four-point sparkle on a 200 x 200 canvas (t 0..1 pulses) */
+export const fxGlint = (p: Pen, t: number) => {
+  const s = Math.sin(Math.PI * t), r = 90 * s, w = 16 * s;
+  if (r < 3) return;
+  p.poly([[100, 100 - r], [100 + w, 100 - w], [100 + r, 100], [100 + w, 100 + w], [100, 100 + r], [100 - w, 100 + w], [100 - r, 100], [100 - w, 100 - w]], "#ffffff", 6);
+};
+/** the ad's mascot on a 500 x 420 canvas: a grinning cartoon whale giving a fin-up (wave 0..1) */
+export const fxMascot = (p: Pen, wave: number) => {
+  p.ell(250, 250, 200, 120, "#4f86d9", 9);
+  p.poly([[60, 250], [10, 180], [20, 300]], "#4f86d9", 8);
+  p.ell(250, 300, 150, 52, "#cfe2f7", 0);
+  p.ell(350, 210, 16, 20, "#ffffff", 5); p.dot(354, 214, 8);
+  p.arc(360, 270, 60, 30, 20, 160, 9);
+  const a = rad(-50 + 30 * wave); p.poly(rotPts([[230, 210], [250, 90], [290, 200]], a, 250, 210), "#4f86d9", 8);
+  p.poly([[250, 130], [260, 90], [240, 92]], "#ffffff", 0);
+};
+/** a broken arrow piece on a 120 x 120 canvas (shattered blocked arrows) */
+export const fxShard = (p: Pen, v: number, col: string) => {
+  const pts: P2[] = [[20, 30], [100, 14 + 10 * (v % 3)], [88, 100], [30, 92 - 8 * (v % 2)]];
+  p.poly(pts, col, 9);
+};
+/** packed-sand pressure marks on a 400 x 160 canvas: chevrons pointing up (ph 0..1 slides them up) */
+export const fxPress = (p: Pen, ph: number) => {
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) {
+    const x = 50 + i * 100, y = 120 - j * 60 - ph * 30;
+    p.line([[x - 34, y + 18], [x, y - 10], [x + 34, y + 18]], "#7a4e26", 14);
+  }
+};
+/** the charge glow on a 300 x 300 canvas (k 0..1 pulse) */
+export const fxGlow = (p: Pen, k: number) => {
+  for (let i = 4; i >= 1; i--) p.ell(150, 150, 30 * i + 20 * k, 22 * i + 14 * k, ["#fff6c8", "#ffd36b", "#ff9a3c", "#e2572c"][i - 1], 0);
 };

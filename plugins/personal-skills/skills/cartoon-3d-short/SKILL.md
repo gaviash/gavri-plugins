@@ -63,6 +63,8 @@ Details and install commands: `DEPENDENCIES.md`.
 - **Long props in a vertical frame**: try a three-quarter or lengthwise view when a distant broadside makes the action too small; choose the angle that preserves the needed silhouette, comparison and contact point.
 - **QA POPs after burning subtitles** are the subtitle changes: run `short_qa.py` on the no-subs `video.mp4` (muxed with the mix) to see real pops.
 - **Audio cues written in seconds** (`t = 31.8`) don't follow a timing change: write every time as `fr(story_frame)`, and durations as `fr(b) - fr(a)`, never `fr(b - a)`.
+- **`make_voice.sh` writes voice.wav but no words.json, silently**: `whisper` is in Homebrew (`/home/linuxbrew/.linuxbrew/bin`), not on the agent shell's PATH: `export PATH=/home/linuxbrew/.linuxbrew/bin:$PATH` first.
+- **Render speed with GPU access** (DEPENDENCIES.md GPU section): the whole 70 s whale V4 (2090 frames) rendered in ~7 min; `render-ranges.mjs` ~0.3-0.5 s/frame. Re-render whole films freely when most shots changed; splice when few did.
 - **System python has no numpy**: run audio/voice scripts with `~/.local/share/cartoon-short-venv/bin/python`.
 - **SendUserFile limit 30 MB**: a 70 s crf 16 master is ~47 MB; send a `-crf 24 -preset slow` copy (~20 MB) and put the master on Drive.
 - `npx tsc` shows `Element | null` errors in Bridge.tsx: types only, the bundle is fine. Real errors are in your own files.
@@ -73,6 +75,19 @@ Details and install commands: `DEPENDENCIES.md`.
 - Reveal arrows on the relevant causal/narration beat and align their SFX; keep origin, direction and outcome clear. The whale example uses these colours: yellow #ffd23f = the result, orange #f08a2c = force from the ground, light blue #8fd0ff = weak air, red #e0352b = ketchup, grey #a7b0ba = blocked.
 - Reframe when it reveals the next cause or result: ground-level detail, sky, wider relationship or followed trajectory. Settle the camera while the viewer reads the diagram; animate the explanatory event itself.
 - Keep subtitles clear of the decisive action and diagram. Start near y 1470 of 1920, then check the actual framed gesture and final export; adapt placement when needed.
+
+## Acting, gags and impacts (whale V4, after an outside review of V2)
+- Script first: a text change moves every timing, so rewrite the script, then do all the visual work, then ONE full render. Get the snap (the boom) to ~22-25 s: one sentence for size/weight/smell, short setup beats, few pauses before the snap.
+- Make the personal thread explicit ("The man who warned them? A piece of whale landed on his brand-new Oldsmobile.").
+- Play every joke in the picture, not just the narration: a gesture (boss strolling off whistling, notes floating), a reveal (cases popping in one by one with a knock each, then back to the deadpan face), a callback (thought bubble with gulls eating the pieces -> the gulls fly off in a V), an insert (a stylised 1970 ad for "Get a whale of a deal", flash-cut back to the wreck, then a 15 f breath).
+- Body acting on the 2D cards (`FrontOpts.pose` + `poseK` blend + `gaze` in `templates/whale/toon.ts`): armsUp (protect the head), shrug, crossed (sceptical), hips (confident), point, nose (bad smell), cheer. Always an anticipation (4-6 f: lean back with `tilt`, pose ramp), the action, a hold, a reaction (look at the damage with `look`, then turn to the lens). Eyes follow what matters (`gaze` up at the incoming chunk).
+- Analogies step by step, each beat visible without narration: foot up (11 f) -> stomp (4 f) -> packet flattens -> the jet -> he looks at his leg; then the arrows.
+- One diagram, every arrow with one job: blocked directions are grey, judder, then SHATTER (`shatter()`); the open direction is a pale ghost path; the result is one big yellow arrow. Never arrows coming from the sky (read as "the air pushes").
+- One impact treatment per kind: blast = star + flat shock ring on the sand + smoke; metal = jagged star + bolts (`fxCrash`) + a 3-beat crush (cave 3 f, bounce to 9 f, settle); flesh = soft lumps (icosphere detail 5, never facets) that wobble in flight and squash 6 f on landing, plus drops (`fxDrops`).
+- Link places by following one object: the car chunk leaves the whale at the blast and lands on the roof on "landed"; the chase camera sits far beyond the target (60 m) so ground + dunes stay in the lower frame and the chunk crosses the sky with a puff trail.
+- Peak the big motion ON its word (`liftAt`: the whale's lift peaks on "up").
+- Period: dress the cast and the town for the year (1970: knits, denim, long hair or caps, lap-siding bungalows with low roofs, a long low sedan = kit sedan x1.6 long, x0.78 high + chrome bumpers). Kenney cars are long along local z.
+- Vertical framing: the subject takes >= 35 % of the height, <= 25 % sky unless the action is in the sky; long props are shot along their axis.
 
 ## Pauses between sentences
 - `PAUSES: [story frame, added frames][]` in `story.ts` (one line: python parses it). At a shot's first frame the outgoing shot runs on for n frames (the shot continues naturally; do not insert a duplicated-frame freeze). Inside a shot, story time runs at 0.4x over n/0.6 frames centred on the gap (no freeze, no jump).
@@ -146,7 +161,7 @@ Read [references/STAGING.md](references/STAGING.md) before writing the script, b
 11. **Deliver.** SendUserFile the final mp4 (limit 30 MB: send a `-crf 24 -preset slow` copy, keep the master), update memory, write notes.
 
 ## Final look values (bridge after 4 verifier rounds; all in `templates/bridge/`)
-Start every new short from `templates/bridge/` (or `templates/whale/`: same look + pauses, animated arrows, beach/sea world, blast, bulldozer) (copy to `src/videos/<name>/`): the look lives in these values, the
+Start every new short from `templates/bridge/` (or `templates/whale/`: the whale V4, same look + pauses, acting poses, gags, impacts, animated arrows, beach/sea world, blast, bulldozer, ad stage, park unveiling) (copy to `src/videos/<name>/`): the look lives in these values, the
 story lives in story.ts / build.ts layout / cast.ts roles. Opus max scores at the end: colour day 7, golden 5-6,
 lighting 5-6, ink 6, textures 5-6, characters 7, depth 6-7, composition 6-7 (from 5/3/4/5/4/7/4/6 at the start).
 - **Light presets** (`lights.ts`, sun camera-relative and frozen per shot):
