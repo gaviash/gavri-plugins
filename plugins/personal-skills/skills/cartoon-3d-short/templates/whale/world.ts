@@ -343,7 +343,7 @@ export class World {
     sign.add(board, back);
     for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.6, 0.14), lam("signWood", () => ({ color: "#7a5236" }))); p.position.set(s * 1.0, 1.3, -0.06); sign.add(p); }
     // the unveiling cloth (shot 22): drapes the board, slides down on "They picked"
-    this.cloth = new THREE.Mesh(new THREE.BoxGeometry(2.7, 1.9, 0.06), lam("cloth", () => ({ color: "#b8323a" })));
+    this.cloth = new THREE.Mesh(new THREE.BoxGeometry(2.7, 1.9, 0.06), lam("cloth", () => ({ map: ctex("clothFolds", 256, 256, (g) => { for (let x = 0; x < 256; x++) { const v = 0.75 + 0.25 * Math.sin(x * 0.11) * Math.sin(x * 0.037 + 1); g.fillStyle = `rgb(${Math.round(150 * v)},${Math.round(38 * v)},${Math.round(48 * v)})`; g.fillRect(x, 0, 1, 256); } g.fillStyle = "#e0b64a"; g.fillRect(0, 236, 256, 20); }) })));
     this.cloth.position.set(0, 1.75, 0.14); sign.add(this.cloth);
     sign.position.set(...PARK);
     sign.traverse((o) => { o.castShadow = true; o.receiveShadow = true; });
@@ -490,7 +490,7 @@ export class World {
     if (this.dozer) {
       this.dozer.visible = id === 21;
       // two pushes; the blade (BLADE m ahead of the origin) stops at the mound's foot, never inside it
-      const stop = -MOUND_X - 0.2 - BLADE, x0 = -17, back = -14;
+      const stop = -MOUND_X - 0.2 - BLADE, x0 = -15.5, back = -14;
       const x = x0 + (stop - x0) * seg(BURY.p1) - (stop - back) * seg(BURY.back) + (stop - back) * seg(BURY.p2);
       this.dozer.position.set(x, 0, DOZER0[2]);
       const g = Math.max(seg([BURY.p1[0] + 6, BURY.p1[1] - 3]) * (1 - seg([BURY.p1[1], BURY.p1[1] + 10])), seg([BURY.p2[0] + 6, BURY.p2[1] - 3]) * (1 - seg([BURY.p2[1], BURY.p2[1] + 10])));

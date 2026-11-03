@@ -235,10 +235,13 @@ const dune = (cam: CamInfo, t: number, id: number, out: Stage) => {
     const kid = i % 6 === 4, o = kid ? KID : FOLK[i % 6];
     const boom = t >= T_BOOM - L2;
     // shot 10: they arrive (walk in from both sides, staggered), curious
-    const arrive = id === 10 ? 1 - segT(t, 648 + i, 664 + i) : 0, x = x0 + arrive * (i < 7 ? -3.5 : 3.5), walking = arrive > 0.01;
+    // shot 10: the crowd is there, chatting and pointing; two latecomers (i 0 and 12) walk in from the sides
+    const late = id === 10 && (i === 0 || i === 12), arrive = late ? 1 - segT(t, 650 + (i ? 8 : 0), 690 + (i ? 8 : 0)) : 0;
+    const dx = arrive * (i ? 4.0 : -4.0), x = x0 + dx, walking = arrive > 0.01;
     const y = duneY(x, z);
     let expr: Expr = (["smile", "neutral", "smile_closed", "grin"] as Expr[])[i % 4], pose: Pose | undefined, poseK = 1, tilt = 0, gaze = 0;
-    if (id === 10) { gaze = 0.2; expr = i % 3 ? "grin" : "smile"; }
+    let look = 0;
+    if (id === 10) { gaze = 0.2; expr = i % 3 ? "grin" : "smile"; look = Math.sin(t * 1.3 + i * 1.7) > 0.6 ? (i % 2 ? 1 : -1) : 0; if (i === 3 || i === 9) { pose = "point"; poseK = segT(t, 660 + i, 670 + i); } }
     if (id === 11 && boom) { expr = i % 3 ? "shock" : "nervous"; const k = clamp01((t - T_BOOM) / 0.15); tilt = -7 * k; pose = "shrug"; poseK = 0.6 * k; gaze = 0.5; }
     if (id === 12) {
       // anticipation 5 f, arms over the heads, eyes on the sky
@@ -251,12 +254,12 @@ const dune = (cam: CamInfo, t: number, id: number, out: Stage) => {
       if (i === 8) { pose = "shrug"; poseK = segT(t, 1070, 1080); }
     }
     const hop = id === 12 && i % 4 === 1 ? Math.max(0, Math.sin(t * 9 + i)) * 0.15 : 0;
-    const ph = q(((t * 1.6 + hh(i, 4)) % 1), 24);
+    const ph = q((Math.abs(dx) / 1.4) % 1, 24); // stride phase from the distance walked: no sliding feet
     if (walking) {
       const view = viewOf(cam, x, z, i < 7 ? 1 : -1, 0);
-      out.places.push(person(cam, { i: i + 200, o, okey: kid ? "kid" : `f${i % 6}` }, x, y, z, view, { mode: "stroll", phase: ph, expr, gaze, blink: lidAt(t, i + 200) }, { mode: "march", phase: ph, expr, stomp: 0.5, stride: 0.7 * view.fs, blink: lidAt(t, i + 200) }, kid ? 0.72 : 1));
+      out.places.push(person(cam, { i: i + 200, o, okey: kid ? "kid" : `f${i % 6}` }, x, y, z, view, { mode: "stroll", phase: ph, expr, gaze, look, blink: lidAt(t, i + 200) }, { mode: "march", phase: ph, expr, stomp: 0.5, stride: 0.7 * view.fs, blink: lidAt(t, i + 200) }, kid ? 0.72 : 1));
       blob(out, x, y, z, kid ? 0.72 : 1);
-    } else stand(cam, out, i + 200, o, kid ? "kid" : `f${i % 6}`, [x, y + hop, z], { expr, tilt, gaze, pose, poseK, wave: id === 16 && i % 5 === 2 ? q(Math.sin(t * 8 + i), 30) : undefined }, t, kid ? 0.72 : 1);
+    } else stand(cam, out, i + 200, o, kid ? "kid" : `f${i % 6}`, [x, y + hop, z], { expr, tilt, gaze, look, pose, poseK, wave: id === 16 && i % 5 === 2 ? q(Math.sin(t * 8 + i), 30) : undefined }, t, kid ? 0.72 : 1);
   }
   if (id === 10 || id === 11) stand(cam, out, 90, CAMMAN_O, "cam", [CAMERAMAN[0], duneY(CAMERAMAN[0], CAMERAMAN[2]), CAMERAMAN[2]], { expr: t > F(707) ? "stern" : "neutral" }, t);
 };
@@ -296,7 +299,7 @@ const gulls = (t: number, out: Stage, mode: "perched" | "hungry" | "circle" | "l
     } else {
       // all together, in a V (leader in the middle), out to sea
       const u = t - 1180 / FPS, v = Math.abs(i - 3), d = 1.5 + 6 * u + 1.4 * v;
-      out.fx.push({ key: `gull${flap}`, cw: 400, ch: 220, draw: (p) => fxGull(p, flap), x: 2 + (i - 3) * 1.6, y: 3.6 + 0.5 * v + 1.8 * u, z: 7 + d * 2.2, w: 1.5, h: 0.82, rot: (i - 3) * 0.05 });
+      out.fx.push({ key: `gull${flap}`, cw: 400, ch: 220, draw: (p) => fxGull(p, flap), x: 2 + (i - 3) * 1.6, y: 3.0 + 0.5 * v + 1.8 * u, z: 6 + d * 2.0, w: 2.1, h: 1.15, rot: (i - 3) * 0.05 });
     }
   }
 };
@@ -334,7 +337,7 @@ export const stage = (id: number, t: number, ws: WhaleState, cam: CamInfo): Stag
     case 2: { // the passer-by gives the scale, then the smell gets him on "rotting"
       stink(t, out);
       const k = ramp(227, 0.25), back = segT(t, 232, 250);
-      const x = PASSER[0] - 1.6 * (1 - segT(t, 122, 200)) - 0.9 * back;
+      const x = PASSER[0] - 2.2 * (1 - segT(t, 122, 200)) - 0.9 * back;
       stand(cam, out, 31, FOLK[2], "f2", [x, 0, PASSER[2]], { expr: k > 0.5 ? "pained" : "neutral", pose: "nose", poseK: k, tilt: -8 * back, gaze: k > 0 ? 0 : 0.3 }, t);
       if (t > F(222)) for (let n = 0; n < 2; n++) { const u = q(((t * 0.6 + n * 0.5) % 1), 30); out.fx.push({ key: `stink${u}`, cw: 300, ch: 420, draw: (p) => fxStink(p, u), x: x + 0.7 + n * 0.4, y: 2.0 + 0.3 * n, z: PASSER[2] + 0.3, w: 0.5, h: 0.7 }); }
       break;

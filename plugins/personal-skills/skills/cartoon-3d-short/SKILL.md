@@ -65,6 +65,7 @@ Details and install commands: `DEPENDENCIES.md`.
 - **Audio cues written in seconds** (`t = 31.8`) don't follow a timing change: write every time as `fr(story_frame)`, and durations as `fr(b) - fr(a)`, never `fr(b - a)`.
 - **`make_voice.sh` writes voice.wav but no words.json, silently**: `whisper` is in Homebrew (`/home/linuxbrew/.linuxbrew/bin`), not on the agent shell's PATH: `export PATH=/home/linuxbrew/.linuxbrew/bin:$PATH` first.
 - **Render speed with GPU access** (DEPENDENCIES.md GPU section): the whole 70 s whale V4 (2090 frames) rendered in ~7 min; `render-ranges.mjs` ~0.3-0.5 s/frame. Re-render whole films freely when most shots changed; splice when few did.
+- **A 1 frame/s review misses motion and framing problems** (whale V4 shipped with an unreadable opening close-up and a crowd sliding in from both sides): review every full render at 1 frame every 6-14 (shot by shot) and judge each shot: what is it about, is the subject readable and in frame, does anything slide or pop. Feet must follow the distance walked (`phase = distance / stride`), never a time clock. Never open on an extreme close-up: establish the subject whole first.
 - **System python has no numpy**: run audio/voice scripts with `~/.local/share/cartoon-short-venv/bin/python`.
 - **SendUserFile limit 30 MB**: a 70 s crf 16 master is ~47 MB; send a `-crf 24 -preset slow` copy (~20 MB) and put the master on Drive.
 - `npx tsc` shows `Element | null` errors in Bridge.tsx: types only, the bundle is fine. Real errors are in your own files.

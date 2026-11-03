@@ -21,7 +21,7 @@ export const CRATES: V3 = [-4.2, 0, 15.2];     // twenty cases, stacked against 
 export const SHORE = 40;                       // waterline (z); wet sand from 33
 export const ENGINEER: V3 = [-2.6, 0, 12.4];
 export const WALTER: V3 = [1.0, 0, 12.2];
-export const PASSER: V3 = [-7.0, 0, 12.8];     // a passer-by beside the tail (scale + the smell)
+export const PASSER: V3 = [-3.0, 0, 9.5];        // in front of the tail, near the lens: big enough to read, the whale towering behind       // a passer-by beside the tail (scale + the smell), inside the broadside frame     // a passer-by beside the tail (scale + the smell)
 export const CAR: V3 = [36, 0, -26];          // Walter's Oldsmobile in the dirt lot behind the dunes
 export const WALTER_CAR: V3 = [33.4, 0, -24.6];
 export const DUNE_Z = -38;                     // crowd on the dune crest
@@ -207,17 +207,17 @@ const dy = (x: number, z: number) => duneY(x, z);
 /** camera that tracks the car chunk across the sky from the dune crest (shot 12, "the parking lot") */
 const chase = (f: number): Shot => {
   const c = chunkAt(CAR_CHUNK, T(f)) ?? { p: CAR_CHUNK.p0 };
-  // from the lot, looking back over the dunes: the lot + dune crest in the lower frame, the chunk coming at us
-  return { pos: [62 - 0.05 * (f - 815), 3.0, -48], look: [c.p[0], c.p[1] * 0.55, c.p[2]], fov: 60 };
+  // ride along just behind the chunk: it stays big in the frame, the dunes and the lot slide by below, ahead
+  return { pos: [c.p[0] - 5.5, c.p[1] + 3.5, c.p[2] + 6.5], look: [c.p[0] + 5, c.p[1] - 9, c.p[2] - 7], fov: 58 };
 };
 // (lens looking +z: world +x is screen LEFT)
 const CAMS: Record<number, Key[]> = {
   1: [
-    { f: 0, s: (f) => dolly([9.0, 1.3, 12.0], [0.5, 2.0, 20], pushK(f, 0, 0.0025), { fov: 52 }) },                        // the head, the body receding: a whale at once
-    { f: 74, dur: 34, s: (f) => dolly([-1.2, 1.5, 9.8], at(CRATES, 0, 1.0, 0), pushK(f, 74, 0.002, 0.006, 30), { fov: 46, roll: 0.04 }) }, // "half a ton of dynamite": the pile
+    { f: 0, s: (f) => dolly([-13.0, 4.5, 3.0], [-0.5, 1.6, 20], pushK(f, 0, 0.0025), { fov: 46 }) },                     // the whole whale on the beach, the cases at its flank
+    { f: 74, dur: 34, s: (f) => dolly([-7.0, 2.0, 9.0], at(CRATES, 0, 0.7, 0), pushK(f, 74, 0.002, 0.005, 30), { fov: 44, roll: 0.03 }) }, // "half a ton of dynamite": push in to the pile
   ],
   2: [
-    { f: 118, s: (f) => dolly([-5.2, 1.9, 2.5], [-5.6, 2.0, 20], pushK(f, 118, 0.0018), { fov: 50 }) },                  // broadside: the passer-by is tiny beside it
+    { f: 118, s: (f) => dolly([-2.2, 1.7, -3.0], [-2.2, 2.6, 20], pushK(f, 118, 0.0022), { fov: 52 }) },                  // broadside: the passer-by is tiny beside it
     { f: 220, dur: 30, s: (f) => dolly(at(PASSER, 0.6, 1.5, -3.6), at(PASSER, -0.6, 1.4, 0), 1, { fov: 44, roll: -0.03 }) }, // "rotting": his nose
   ],
   3: [
@@ -231,15 +231,15 @@ const CAMS: Record<number, Key[]> = {
   6: [{ f: 463, s: (f) => dolly([0.6, 3.9, 15.4], [-0.6, 3.6, 19.7], pushK(f, 463, 0.0035), { fov: 44, roll: -0.03 }) }],    // gulls on the back, close
   7: [
     { f: 513, s: (f) => dolly(at(WALTER, -0.6, 1.55, -4.0), at(WALTER, 0, 1.5, 0), pushK(f, 513, 0.0022), { fov: 40 }) },
-    { f: 575, cut: true, s: (f) => dolly(at(WALTER, -0.1, 1.85, -2.6), at(WALTER, 0.1, 1.85, 0), pushK(f, 575, 0.002, 0.006, 26), { fov: 40 }) }, // "twenty sticks": the little bundle
+    { f: 575, cut: true, s: (f) => dolly(at(WALTER, 0.1, 1.75, -3.1), at(WALTER, 0.25, 1.8, 0), pushK(f, 575, 0.002, 0.006, 26), { fov: 42 }) }, // "twenty sticks": the little bundle
   ],
   8: [
-    { f: 612, s: (f) => dolly([-3.4, 1.0, 12.4], at(CRATES, 0, 0.6, 0), 1, { fov: 40 }) },
-    { f: 614, dur: 30, s: (f) => dolly([-1.0, 2.6, 7.6], at(CRATES, 0, 1.0, 0), 1, { fov: 46 }) },                         // pull back as the stack keeps growing
+    { f: 612, s: (f) => dolly(at(CRATES, 0.3, 1.2, -4.6), at(CRATES, 0, 0.55, 0.3), 1, { fov: 44 }) },
+    { f: 614, dur: 30, s: (f) => dolly(at(CRATES, 0.6, 2.3, -7.6), at(CRATES, 0, 0.8, 0.3), 1, { fov: 46 }) },           // pull back as the stack keeps growing
   ],
-  9: [{ f: 645, s: (f) => dolly(at(WALTER, -0.2, 1.75, -2.1), at(WALTER, 0, 1.75, 0), pushK(f, 645, 0.0015), { fov: 36 }) }], // his face
+  9: [{ f: 645, s: (f) => dolly(at(WALTER, -0.1, 1.55, -2.7), at(WALTER, 0, 1.55, 0), pushK(f, 645, 0.0015), { fov: 38 }) }], // his face
   10: [
-    { f: 648, s: (f) => dolly([7, dy(0, -27) + 5.2, -26], [-1, dy(-1, DUNE_Z) + 1.6, DUNE_Z], pushK(f, 648, 0.0022), { fov: 46 }) },
+    { f: 648, s: (f) => dolly([2.0, dy(2, -28.0) + 2.4, -28.0], [-4.5, dy(-4.5, DUNE_Z) + 1.5, DUNE_Z], pushK(f, 648, 0.0022), { fov: 52 }) },
     { f: 671, cut: true, s: (f) => dolly(at(CAMERAMAN, 2.6, dy(4, -34) + 1.5, 3.6), at(CAMERAMAN, 0, dy(4.2, -37.2) + 1.25, 0), pushK(f, 671, 0.0028), { fov: 40 }) }, // "a news camera"
   ],
   11: [
@@ -258,24 +258,25 @@ const CAMS: Record<number, Key[]> = {
   14: [{ f: 970, s: (f) => dolly(at(AD, 1.2 - 0.01 * (f - 970), 2.2, 9.5), at(AD, -0.8, 1.3, 0), pushK(f, 970, 0.0022), { fov: 46 }) }], // the ad
   15: [{ f: 1046, s: (f) => dolly(at(WALTER_CAR, -2.2, 1.7, 4.0), [34.4, 1.4, -25.0], pushK(f, 1046, 0.0015), { fov: 40 }) }],
   16: [{ f: 1052, s: (f) => dolly([3.0 - 0.04 * (f - 1052), dy(2.4, -28.5) + 2.2, -28.5], [-0.5, dy(-0.5, DUNE_Z) + 1.2, DUNE_Z], 1, { fov: 46 }) }],
-  17: [{ f: 1099, s: (f) => zoom([-12, 7.5, -10], [-2, 1.0, 18], 42, pushK(f, 1099, 0.0018, 0.005, 30)) }],
+  17: [{ f: 1099, s: (f) => dolly([-12.5, 2.4, 3.0], [-4.5, 1.6, 13], pushK(f, 1099, 0.0022), { fov: 48 }) }],
   18: [{ f: 1180, s: (f) => dolly([-2, 1.3, 2], [8, 9, 60], pushK(f, 1180, 0.0012), { fov: 48, roll: 0.03 }) }],
   19: [
     { f: 1257, s: (f) => dolly(at(KID_AT, 1.6, 0.45, 1.4), at(KID_AT, 0.05, 0.35, 0.1), pushK(f, 1257, 0.0015), { fov: 40 }) },   // low, from the side: the foot and the packet
     { f: 1405, dur: 22, s: (f) => dolly(at(KID_AT, 1.9, 0.9, 2.2), at(KID_AT, 0.05, 0.75, 0), 1, { fov: 44 }) },                 // "up your leg": tilt up the leg to his face
   ],
   20: [
-    { f: 1434, s: (f) => dolly([-3.0, 0.8, 4.0], [-2.0, 0.9, 20], pushK(f, 1434, 0.003), { fov: 50 }) },                   // ground level: the charge under the belly
-    { f: 1500, dur: 26, s: (f) => dolly([-3.0, 1.4, 2.0], [-1.0, 6.5, 20], 1, { fov: 52 }) },                             // "the air didn't": the empty sky above
-    { f: 1528, dur: 26, s: (f) => dolly([-5.0, 3.0, -7.0], [0, 6.0, 20], 1, { fov: 54 }) },                               // "so the power went up"
-    { f: 1560, dur: 40, s: (f) => dolly([-5.0, 3.0, -7.0], [0, 9.0, 20], 1, { fov: 56 }) },                               // follow the whale up
+    { f: 1434, s: (f) => dolly([-4.6, 1.0, 5.0], [-4.2, 1.2, 16], pushK(f, 1434, 0.003), { fov: 52 }) },                 // ground level: the charge under the belly, centred
+    { f: 1500, dur: 26, s: (f) => dolly([-4.6, 1.4, 3.0], [-3.6, 6.5, 16], 1, { fov: 54 }) },                             // "the air didn't": the empty sky above
+    { f: 1528, dur: 26, s: (f) => dolly([-6.0, 3.0, -4.0], [-3.0, 6.0, 18], 1, { fov: 54 }) },                            // "so the power went up"
+    { f: 1560, dur: 40, s: (f) => dolly([-6.0, 3.0, -4.0], [-1.5, 9.0, 20], 1, { fov: 56 }) },                            // follow the whale up
   ],
   21: [
-    { f: 1591, s: (f) => dolly([-21.0, 8.5, 10.0], [-5.0, 0.5, 21], pushK(f, 1591, 0.0018), { fov: 48 }) },               // along the whale from the tail, the dozer in front
-    { f: 1694, cut: true, s: (f) => dolly([-16.5, 2.6, 13.0], [-10.6, 1.0, 20], pushK(f, 1694, 0.0025, 0.005, 26), { fov: 44 }) }, // "Bury them"
+    { f: 1591, s: (f) => dolly([-24.0, 7.0, 12.5], [-8.0, 0.6, 21], pushK(f, 1591, 0.0018), { fov: 50 }) },               // along the whale from the tail, the dozer in front
+    { f: 1694, cut: true, s: (f) => dolly([-19.5, 3.4, 11.5], [-10.8, 1.0, 20], pushK(f, 1694, 0.0025, 0.005, 26), { fov: 46 }) }, // "Bury them"
   ],
   22: [
     { f: 1722, s: (f) => dolly(at(PARK, 1.5, 2.3, 12.5), at(PARK, 0, 1.5, 0), pushK(f, 1722, 0.0018), { fov: 50 }) },      // shorter arrival
+    { f: 1790, dur: 50, s: (f) => dolly(at(PARK, 1.0, 2.0, 8.5), at(PARK, 0, 1.6, 0), 1, { fov: 46 }) },                     // creep in while they vote
     { f: 1850, dur: 40, s: (f) => dolly(at(PARK, 0.5, 1.85, 4.6), at(PARK, 0, 1.75, 0), pushK(f, 1850, 0.0022), { fov: 40 }) }, // the reveal, push in
   ],
 };
@@ -309,7 +310,7 @@ export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) =
 export const DOF: Dof[] = [
   { f: 0, cInf: 12 },                                              // hook: the head sharp, sea soft
   { f: 74, dur: 30, cInf: 14, focus: () => at(CRATES, 0, 1.0, 0) }, // the cases
-  { f: 122, cInf: 6 },                                             // broadside + passer-by
+  { f: 122, cInf: 5, focus: () => at(PASSER, 0, 1.4, 0) },        // broadside + passer-by: him sharp, the whale behind
   { f: 220, dur: 30, cInf: 12, focus: () => at(PASSER, 0, 1.6, 0) },
   { f: 277, cInf: 12, focus: () => at(ENGINEER, 0, 1.6, 0) },      // engineer MS
   { f: 332, cInf: 10, focus: () => at(BOSS0, -1.5, 1.4, -1) },     // boss in the pines
