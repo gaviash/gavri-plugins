@@ -477,6 +477,26 @@
       "verify": "codex plugin list --json, then a read-only test explicitly requested by the user",
       "auth": "Interactive account authorization; credentials and mailbox/Drive contents are never copied.",
       "requires": []
+    },
+    {
+      "id": "superpowers",
+      "title": "Superpowers",
+      "kind": "account_plugin",
+      "plugin_id": "superpowers@openai-curated-remote",
+      "observed_version": "7.0.1",
+      "enabled": true,
+      "source": {
+        "url": "https://chatgpt.com/plugins",
+        "remote_id": "plugins~Plugin_60aea7460bd4819199fd97a9553a5e12",
+        "upstream": "https://github.com/obra/superpowers",
+        "license": "MIT"
+      },
+      "install": [
+        "codex plugin add superpowers@openai-curated-remote"
+      ],
+      "fallback": "Open /plugins or the ChatGPT desktop plugin directory, find this title and install it. Respect workspace availability; report unavailable rather than marking installed.",
+      "verify": "codex plugin list --json",
+      "requires": []
     }
   ],
   "system_dependencies": [
@@ -687,5 +707,5 @@
     "Humanizer is exposed from both personal skills and a workspace plugin in this session; install one copy.",
     "Watch is exposed from both its Git marketplace and a workspace plugin; install one copy."
   ],
-  "updated_at": "2026-10-27"
+  "updated_at": "2026-11-04"
 }

@@ -14,7 +14,7 @@ L'accès au dépôt privé doit être autorisé dans Git ou GitHub CLI. Cette br
 
 ## Ensembles inclus
 
-Inventaire du **18 octobre 2026**, complété le **20 octobre** avec Security Audit, le **26 octobre** avec Excalidraw et le **27 octobre** avec Impeccable : **18 composants**, couvrant les **30 skills personnels** retenus, les plugins supplémentaires et les connexions de compte disponibles.
+Inventaire du **18 octobre 2026**, complété le **20 octobre** avec Security Audit, le **26 octobre** avec Excalidraw, le **27 octobre** avec Impeccable et le **4 novembre** avec Superpowers : **19 composants**, couvrant les **30 skills personnels** retenus, les plugins supplémentaires et les connexions de compte disponibles.
 
 | Ensemble | Source et méthode |
 | --- | --- |
@@ -36,6 +36,7 @@ Inventaire du **18 octobre 2026**, complété le **20 octobre** avec Security Au
 | GitHub | Même méthode ; autoriser les dépôts privés souhaités |
 | Mermaid Chart | Même méthode ; identifiant technique conservé pour retrouver le bon plugin |
 | Plugin Creator | Même méthode ; dépend de la disponibilité dans l'espace ChatGPT/Codex cible |
+| Superpowers | Annuaire de plugins, identifiant exact dans l'inventaire ; amont [obra/superpowers](https://github.com/obra/superpowers), licence MIT |
 
 Les versions sont celles observées. Les sources Git sont fixées à des commits vérifiés ; les versions des trois manifests de plugins correspondent à celles installées. Les empreintes des dossiers de skills sont conservées comme provenance, sans prétendre qu'elles sont des commits Git ni garantir une copie historiquement identique de chaque skill amont.
 

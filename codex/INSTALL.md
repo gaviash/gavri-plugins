@@ -71,7 +71,7 @@ La source emploie un lancement `cmd.exe /d /c npx -y rea-agents@6.5.0 mcp` sous 
 
 Pour chaque `account_plugin`, essayer l'identifiant exact `plugin_id` via la commande `install`. Si ce catalogue distant n'est pas accessible en CLI, utiliser `/plugins` ou l'annuaire de l'application ChatGPT de bureau et chercher le titre et l'identifiant distant indiqués.
 
-Gmail, Google Drive, GitHub, Mermaid Chart et Plugin Creator sont recensés séparément. Connecter les comptes appropriés et respecter les restrictions de l'espace. Une installation ne transfère pas l'authentification : terminer en indiquant **autorisation requise** si l'utilisateur doit intervenir. Ne pas tester en lisant des mails ou documents, ou en envoyant un message, sans demande correspondante.
+Gmail, Google Drive, GitHub, Mermaid Chart, Plugin Creator et Superpowers sont recensés séparément. Superpowers ne demande aucune connexion de compte et ne fournit pas de hook. Connecter les comptes appropriés et respecter les restrictions de l'espace. Une installation ne transfère pas l'authentification : terminer en indiquant **autorisation requise** si l'utilisateur doit intervenir. Ne pas tester en lisant des mails ou documents, ou en envoyant un message, sans demande correspondante.
 
 ## 8. Vérifier et rendre compte
 
