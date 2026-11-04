@@ -13,14 +13,14 @@
     { "name": "gavri-plugins", "repo": "gaviash/gavri-plugins", "ref": "claude", "url": "https://github.com/gaviash/gavri-plugins/tree/claude", "add": "claude plugin marketplace add https://github.com/gaviash/gavri-plugins.git#claude", "note": "home-made mods, files in plugins/<name> on this branch; private repo, needs a git credential for github.com" }
   ],
   "plugins": [
-    { "id": "skill-creator@claude-plugins-official", "version": "ea10b213686c" },
-    { "id": "frontend-design@claude-plugins-official", "version": "ea10b213686c" },
+    { "id": "skill-creator@claude-plugins-official", "version": "fa4eb54397ee" },
+    { "id": "frontend-design@claude-plugins-official", "version": "1.1.1" },
     { "id": "superpowers@claude-plugins-official", "version": "7.0.0", "hooks": ["SessionStart"] },
     { "id": "ponytail@ponytail", "version": "5.3.2", "hooks": ["SessionStart", "SubagentStart", "UserPromptSubmit"], "user_config": "defaults (ledger=true, no webhook)" },
     { "id": "humanizer@humanizer", "version": "3.1.0" },
     { "id": "watch@claude-video", "version": "0.3.2", "hooks": ["SessionStart"], "requires": ["python>=3.10", "ffmpeg", "yt-dlp", "deno"] },
     { "id": "apify@apify", "version": "1.0.2", "requires": ["apify-cli"], "auth": "/mcp -> plugin:apify:apify -> Authenticate (OAuth)" },
-    { "id": "hyperframes@hyperframes", "version": "0.8.169", "requires": ["node>=22", "ffmpeg", "chrome"] },
+    { "id": "hyperframes@hyperframes", "version": "0.8.171", "requires": ["node>=22", "ffmpeg", "chrome"] },
     { "id": "session-band@claude-kit", "version": "0.2.0", "kind": "mod", "url": "https://github.com/johnnyvizz/claude-kit/tree/main/plugins/session-band", "install": "claude plugin marketplace add johnnyvizz/claude-kit && claude plugin install session-band@claude-kit --scope user", "note": "band above the prompt: turn, speed, cost, prompt cache countdown, context" },
     { "id": "cc-plugin-you-should-know@builtin", "kind": "mod", "builtin": true, "install": "claude plugin enable cc-plugin-you-should-know@builtin (or /plugin enable cc-plugin-you-should-know@builtin)", "note": "Anthropic mod shipped with Claude Code, off by default: a side agent that shows a note under the prompt when it spots something you may have missed. Experimental; reported to need telemetry and a direct connection to Anthropic. No marketplace to add." },
     { "id": "handoff@gavri-plugins", "version": "0.3.0", "kind": "mod", "home_made": true, "path": "plugins/handoff", "install": "claude plugin marketplace add https://github.com/gaviash/gavri-plugins.git#claude && claude plugin install handoff@gavri-plugins --scope user", "verify": "claude plugin test plugins/handoff, then /handoff in a session", "note": "Claude Code only (function-hooks mod, no Codex equivalent); calls sonnet via the session's own client" },
@@ -32,7 +32,7 @@
     { "name": "excalidraw-diagram-generator", "path": "~/.claude/skills/excalidraw-diagram-generator", "source": {"url": "https://github.com/github/awesome-copilot", "path": "skills/excalidraw-diagram-generator", "folder_hash": "dd3f9353c4106a8929217b399865db3952f8c13f"}, "install": "npx skills add https://github.com/github/awesome-copilot --skill excalidraw-diagram-generator -g -a claude-code --copy -y" },
     { "name": "impeccable", "path": "~/.claude/skills/impeccable", "source": {"url": "https://github.com/pbakaus/impeccable", "ref": "d34c87e1a00989ae8dbdd7f6b30b70f23319e860", "path": ".agents/skills/impeccable", "version": "4.8.0", "license": "Apache-2.0"}, "install": "npx skills@latest add https://github.com/pbakaus/impeccable/tree/d34c87e1a00989ae8dbdd7f6b30b70f23319e860/.agents/skills/impeccable --skill impeccable -g -a claude-code --copy -y", "verify": "restart Claude Code and check /impeccable", "note": "Frontend design skill. On first run scripts/impeccable downloads its engine binary from the repo's GitHub releases and refuses it unless its SHA-256 matches scripts/engine-checksums.txt; set IMPECCABLE_BIN to use a preinstalled engine." },
     { "name": "find-skills", "path": "~/.claude/skills/find-skills", "install": "npx skills add https://github.com/vercel-labs/skills --skill find-skills -g -a claude-code --copy -y" },
-    { "name": "reverse-engineer-anything", "path": "~/.claude/skills/reverse-engineer-anything", "install": "installed by `npx rea-agents setup --client claude_code --yes` (see mcp_servers.rea)" },
+    { "name": "reverse-engineer-anything", "path": "~/.claude/skills/reverse-engineer-anything", "install": "installed by `npx rea-agents@6.7.0 setup --client claude_code --yes` (see mcp_servers.rea)" },
     { "name": "playwright", "path": "~/.claude/skills/playwright", "install": "copy plugins/personal-skills/skills/playwright from this repo (main branch); in SKILL.md and references/cli.md replace CODEX_HOME/.codex with CLAUDE_HOME/.claude; delete agents/openai.yaml" },
     { "name": "frontend", "path": "~/.claude/skills/frontend", "install": "copy plugins/personal-skills/skills/frontend from this repo (main branch); personal skill, no upstream" },
     { "name": "cartoon-3d-short", "path": "~/.claude/skills/cartoon-3d-short", "source": { "url": "https://github.com/mromidev/claude-animated-shorts", "ref": "e3b817b", "license": "MIT" }, "install": "copy plugins/personal-skills/skills/cartoon-3d-short from this repo (claude branch), then install what its DEPENDENCIES.md lists", "requires": ["node>=22", "python 3.13 (uv)", "ffmpeg", "openai-whisper"], "verify": "restart Claude Code and check /cartoon-3d-short; run templates/scripts/make_voice.sh on a one-line text; on Linux Intel, verify GPU device access and the Chrome renderer using DEPENDENCIES.md", "note": "Adds DEPENDENCIES.md and templates/scripts/make_voice.sh (Piper TTS + Whisper word times) to upstream. Venv ~/.local/share/cartoon-short-venv (numpy, scipy, piper-tts), voice en_US-ryan-high. The stills template reuses Chrome, defaults to angle-egl on Linux, and supports BROWSER/GL/COMP/INPUT overrides. DEPENDENCIES.md documents GPU permissions. v1.5.0 adds the whale example (templates/whale, templates/whale_audio): pauses between sentences (PAUSES/outOf/localOf, make_pauses.py, plan_frames.py + assemble.py + render-ranges.mjs to re-render only new frames), word-by-word subtitles (make_subs.py, ffmpeg ass), motion-designed explanation arrows, audio standard music voice -14 LU / master -14 LUFS, rclone Drive upload notes and the errors met. v1.5.1 adds references/STAGING.md for story, comic acting, framing and temporal QA; camera measurements are calibration examples, not mandatory continuous movement. Whale V4 template: body acting poses (pose/poseK/gaze), gags played in the picture, one impact treatment per kind, step-by-step analogy, single diagram, chase camera, 1970 period dress; script-first then one full render. The Remotion project and Kenney models are not included." }
@@ -41,7 +41,8 @@
     {
       "name": "rea",
       "scope": "user",
-      "install": "npx -y rea-agents setup --client claude_code --yes",
+      "version": "6.7.0",
+      "install": "npx -y rea-agents@6.7.0 setup --client claude_code --yes",
       "env": ["GHIDRA_INSTALL_DIR", "JAVA_HOME", "REA_JADX_MCP_JAR"],
       "note": "set the env vars before running setup so it writes them into the registration"
     },
