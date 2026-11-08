@@ -349,6 +349,32 @@
       "requires": []
     },
     {
+      "id": "cartoon-3d-short",
+      "title": "Cartoon 3D Short (personnel)",
+      "kind": "skill_bundle",
+      "covers_skills": [
+        "cartoon-3d-short"
+      ],
+      "source": {
+        "url": "https://github.com/gaviash/gavri-plugins",
+        "ref": "92fbb01b4005508ec3f104d7c36d303d25d588a0",
+        "paths": [
+          "plugins/personal-skills/skills/cartoon-3d-short"
+        ],
+        "version": "1.7.0",
+        "license": "MIT"
+      },
+      "install": [
+        "python \"<SKILL_INSTALLER>\" --repo gaviash/gavri-plugins --ref 92fbb01b4005508ec3f104d7c36d303d25d588a0 --path plugins/personal-skills/skills/cartoon-3d-short --dest \"<CODEX_SKILLS>\""
+      ],
+      "verify": "Check the complete skill folder in <CODEX_SKILLS>/cartoon-3d-short, including references, templates and templates/scripts; then install what its DEPENDENCIES.md lists.",
+      "requires": [
+        "node",
+        "python"
+      ],
+      "note": "Personal fork of mromidev/claude-animated-shorts kept on the claude branch of this private repo (needs repo access). v1.7.0 aligns the style on 26 reference films (reveal camera, moving crossfades, local lights, templates/marathon_style). The Remotion project, Kenney models and Fish Audio key are not included."
+    },
+    {
       "id": "rea",
       "title": "REA — Reverse Engineer Anything",
       "kind": "mcp_and_skill",
@@ -626,6 +652,7 @@
     }
   ],
   "observed_local_skill_names": [
+    "cartoon-3d-short",
     "embedded-captions",
     "excalidraw-diagram-generator",
     "faceless-explainer",
@@ -707,5 +734,5 @@
     "Humanizer is exposed from both personal skills and a workspace plugin in this session; install one copy.",
     "Watch is exposed from both its Git marketplace and a workspace plugin; install one copy."
   ],
-  "updated_at": "2026-11-04"
+  "updated_at": "2026-11-08"
 }

@@ -59,6 +59,8 @@ Pour Impeccable, installer le dossier complet dans `<AGENT_SKILLS>`, `scripts/en
 
 Pour Security Audit, utiliser `<CODEX_SKILLS>` et conserver le dossier entier ainsi que la licence MIT du même commit. Node.js exécute ses validateurs sans dépendance npm. Le skill est autonome : aucun plugin, hook, MCP ou compte Cloudflare à configurer. Les audits complets nécessitent des sous-agents et le bac à sable défini dans le skill ; cette installation ne lance aucun audit.
 
+Pour Cartoon 3D Short, installer le dossier complet depuis la branche `claude` de ce dépôt dans `<CODEX_SKILLS>`, puis installer ce que liste son `DEPENDENCIES.md`. La clé Fish Audio n'est pas fournie.
+
 Pour Frontend, vérifier le SHA-256 de `local-skills/frontend/SKILL.md`, puis copier le dossier dans `<AGENT_SKILLS>/frontend`. C'est la seule copie de skill fournie directement sur cette branche, faute de source amont connue.
 
 ## 6. Configurer REA une seule fois
