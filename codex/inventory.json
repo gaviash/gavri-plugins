@@ -357,15 +357,15 @@
       ],
       "source": {
         "url": "https://github.com/gaviash/gavri-plugins",
-        "ref": "92fbb01b4005508ec3f104d7c36d303d25d588a0",
+        "ref": "7ce86a0ac17c6cc5433d14c6338a1e2a6fa95801",
         "paths": [
           "plugins/personal-skills/skills/cartoon-3d-short"
         ],
-        "version": "1.7.0",
+        "version": "1.8.0",
         "license": "MIT"
       },
       "install": [
-        "python \"<SKILL_INSTALLER>\" --repo gaviash/gavri-plugins --ref 92fbb01b4005508ec3f104d7c36d303d25d588a0 --path plugins/personal-skills/skills/cartoon-3d-short --dest \"<CODEX_SKILLS>\""
+        "python \"<SKILL_INSTALLER>\" --repo gaviash/gavri-plugins --ref 7ce86a0ac17c6cc5433d14c6338a1e2a6fa95801 --path plugins/personal-skills/skills/cartoon-3d-short --dest \"<CODEX_SKILLS>\""
       ],
       "verify": "Check the complete skill folder in <CODEX_SKILLS>/cartoon-3d-short, including references, templates and templates/scripts; then install what its DEPENDENCIES.md lists.",
       "requires": [

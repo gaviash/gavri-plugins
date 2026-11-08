@@ -29,7 +29,7 @@ Inventaire du **18 octobre 2026**, complété le **20 octobre** avec Security Au
 | Excalidraw Diagram Generator | [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/b1a00457c0b8794243883f387e7de71e88800e3e/skills/excalidraw-diagram-generator) : skill complet avec scripts Python, références et modèles |
 | Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable/tree/d34c87e1a00989ae8dbdd7f6b30b70f23319e860/.agents/skills/impeccable) : skill de design d'interfaces 4.8.0, moteur téléchargé au premier lancement et vérifié par SHA-256 |
 | Frontend personnel | [Contenu local](codex/local-skills/frontend/SKILL.md), sans source amont connue |
-| Cartoon 3D Short | [Branche `claude` de ce dépôt](https://github.com/gaviash/gavri-plugins/tree/claude/plugins/personal-skills/skills/cartoon-3d-short) : skill personnel 1.7.0, source fixée par commit, modèles et scripts inclus |
+| Cartoon 3D Short | [Branche `claude` de ce dépôt](https://github.com/gaviash/gavri-plugins/tree/claude/plugins/personal-skills/skills/cartoon-3d-short) : skill personnel 1.8.0, source fixée par commit, modèles et scripts inclus |
 | PDF | [openai/skills](https://github.com/openai/skills/tree/main/skills/.curated/pdf) : skill personnel, à ignorer si une copie équivalente est déjà disponible |
 | Playwright | [openai/skills](https://github.com/openai/skills/tree/main/skills/.curated/playwright) : skill et ressources CLI |
 | Gmail | Annuaire de plugins, identifiant exact et autorisation du compte dans l'inventaire |
