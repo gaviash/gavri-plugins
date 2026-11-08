@@ -291,4 +291,9 @@ story lives in story.ts / build.ts layout / cast.ts roles.
 - Painted signs lit by a side sun go grey-blue and unreadable: give the sign face an unlit material.
 - Golden rim light done as an offset outer copy turns every hat into a picture frame: inner rim only, head/torso only.
 - Balcony/railing rails at chest height through characters: put the lens ~2.5 m up so rails cross legs, not torsos.
+- A comment placed inside a one-line TypeScript expression swallows the rest of the line and breaks the bundle (esbuild "Transform failed"). Put comments at the end of the statement or on their own line, and run `npx tsc --noEmit` before every render.
+- Check contacts at full resolution, not on contact sheets. `templates/scripts/st.sh tag f1,f2,…` renders stills at half resolution and tiles them. `crop.sh tag frames x0,y0,x1,y1` renders full-resolution crops side by side. `full.sh LAST` renders the film in 10 s chunks, skips the chunks already done and stops on a failing chunk (a single failing render used to lose everything and still write DONE).
+- The marathon V7 went from 6.5 to 8.5 in Codex's grading over 8 review rounds in the same Codex conversation. Contacts and acting gave the last points: camera moves, composition and decor did not suffice.
+- `density_check.py` can pass on all six measures while composition and contacts fail. Codex's shot-by-shot review, with consecutive frames on the key gestures, is what finds those.
+- Crossfades are keyed by the shot's first word (`XFADE_W` in `story.ts`), so merging or splitting shots does not shift them.
 - Freeze alerts require visual review: preserve intentional comic holds; fix an unintended frozen render at its cause. Do not add camera drift just to clear the detector.

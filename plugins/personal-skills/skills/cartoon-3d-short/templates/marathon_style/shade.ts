@@ -41,7 +41,8 @@ const TWO_TONE = /* glsl */ `
   vec3 lit = uLitCol * mix( 1.0, ndl, uLambert );                             // keep some cosine modelling
   float facing = max( dot( geometryNormal, geometryViewDir ), 0.0 );        // 1 = faces the lens
   vec3 alb = max( mix( vec3( dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) ) ), diffuseColor.rgb, uSat ), 0.0 );
-  reflectedLight.directDiffuse = alb * ( mix( uShadeCol, lit, sunTerm ) * skyK + uBounce * facing * clamp( 1.0 - dot( geometryNormal, upV ), 0.0, 1.0 ) * ( 1.0 - sunTerm ) )
+  vec3 shadeC = mix( uShadeCol, vec3( dot( uShadeCol, vec3( 0.3333 ) ) ) * NEUTRAL_B, NEUTRAL_K );
+  reflectedLight.directDiffuse = alb * ( mix( shadeC, lit, sunTerm ) * skyK + uBounce * facing * clamp( 1.0 - dot( geometryNormal, upV ), 0.0, 1.0 ) * ( 1.0 - sunTerm ) )
     + uShadeLift * LIFT_K * ( 1.0 - sunTerm );
   reflectedLight.indirectDiffuse = vec3( 0.0 );                               // hemisphere/fill no longer used here
   for ( int li = 0; li < 3; li ++ ) if ( uLocR[ li ] > 0.0 ) {
@@ -54,15 +55,15 @@ const TWO_TONE = /* glsl */ `
 const DECL = "#include <common>\nuniform vec3 uLitCol; uniform vec3 uShadeCol; uniform vec3 uShadeLift; uniform float uLambert; uniform float uSideK; uniform float uTerm; uniform vec3 uBounce; uniform float uSat; uniform vec3 uLocPos[3]; uniform vec3 uLocCol[3]; uniform float uLocR[3];";
 
 /** Lambert (or Phong: its specular term is kept, masked by the shadow) -> two-tone. Call once per material. */
-export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMaterial>(m: T, liftK = 1): T {
+export function twoTone<T extends THREE.MeshLambertMaterial | THREE.MeshPhongMaterial>(m: T, liftK = 1, neutral = 0, neutralB = 1): T {
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, TONE, LOC);
     sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", DECL + `\n#define LIFT_K ${liftK.toFixed(3)}`)
+      .replace("#include <common>", DECL + `\n#define LIFT_K ${liftK.toFixed(3)}\n#define NEUTRAL_K ${neutral.toFixed(3)}\n#define NEUTRAL_B ${neutralB.toFixed(3)}`)
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
       .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n" + TWO_TONE);
   };
-  m.customProgramCacheKey = () => "twoTone6_" + liftK.toFixed(3);
+  m.customProgramCacheKey = () => "twoTone7_" + liftK.toFixed(3) + "_" + neutral.toFixed(2) + "_" + neutralB.toFixed(2);
   return m;
 }
 

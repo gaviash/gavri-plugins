@@ -239,7 +239,7 @@ const DEF_LIGHT = rad(-120);
 
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
-  | "pained" | "smile" | "smile_closed" | "lick";
+  | "pained" | "smile" | "smile_closed" | "lick" | "gulp";
 type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
 type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
@@ -258,6 +258,7 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   smile: { eye: ["dot", "dot"], brow: [0, -1], mouth: "smirk" },
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
+  gulp: { eye: ["squeeze", "squeeze"], brow: [-2, 1], mouth: "o" }, // drinking from a held bottle: mouth open on the neck
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
 const eyeKind = (k: EyeK, lid: number): EyeK =>
@@ -476,7 +477,7 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
   kid: { a: 112, torso: 0.85, legs: 1.0, tw: 0.72 },
 };
 
-export type Pose = "armsUp" | "shrug" | "crossed" | "point" | "hips" | "nose" | "cheer" | "offer" | "grip";
+export type Pose = "armsUp" | "shrug" | "crossed" | "point" | "hips" | "nose" | "cheer" | "offer" | "grip" | "lift";
 export type FrontOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall"; look?: number; blink?: boolean | number; lift?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
@@ -490,6 +491,10 @@ export type FrontOpts = {
   back?: boolean;
   /** held vial or bottle: tilt in degrees (top goes screen right), cork off when tilted; sitting: arm reaching out 0..1 */
   propTilt?: number; reachK?: number;
+  /** drinking: the vial or bottle is drawn on this face, its neck on the mouth, its body going up and away to screen left (keep tilt and headTilt 0) */
+  sip?: "vial" | "bottle"; sipAng?: number; sipK?: number; sipOut?: number;
+  /** prop "hold": the raised hand comes down and in by this much (0..1), carrying back what it held */
+  holdDrop?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
   light?: number; facing?: -1 | 0 | 1; seed?: number;
 };
@@ -580,6 +585,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       let E: P2, Hd: P2, front = false;
       switch (pose) {
         case "armsUp": E = [tcx + sd * (1.1 * T.a + 14 * u), S[1] - 0.38 * HH]; Hd = [tcx + sd * 0.3 * T.a, crown - 0.02 * HH]; break; // protecting the head
+        case "lift": E = [tcx + sd * (1.15 * T.a + 12 * u), S[1] - 0.42 * HH]; Hd = [tcx + sd * 0.36 * T.a, crown - 0.62 * HH]; break; // both hands up together, holding something over the head
         case "cheer": E = [tcx + sd * (1.2 * T.a + 16 * u), S[1] - 0.4 * HH]; Hd = [tcx + sd * (1.3 * T.a + 26 * u), crown - 0.3 * HH]; break;
         case "shrug": E = [tcx + sd * (1.2 * T.a + 8 * u), S[1] + 0.32 * HH]; Hd = [tcx + sd * (1.35 * T.a + 28 * u), S[1] + 0.12 * HH]; break;
         case "crossed": E = [tcx + sd * (1.05 * T.a + 2 * u), S[1] + 0.42 * HH]; Hd = [tcx - sd * 0.45 * T.a, S[1] + 0.3 * HH]; front = true; break;
@@ -614,8 +620,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.45 * HH], [tcx + 0.45 * T.a, S[1] + 0.42 * HH]], front: true });
     } else if (prop === "hold" || prop === "vial" || prop === "egg" || prop === "peach" || prop === "sponge" || prop === "bottle" || prop === "quill") { // held up beside the chin, well in view
-      const S = sh(1);
-      arms.push({ pts: [S, [tcx + 1.15 * T.a + 10 * u, S[1] + 0.3 * HH], [tcx + 1.2 * T.a + 18 * u, S[1] - 0.25 * HH]], front: true });
+      const S = sh(1), dr = prop === "hold" ? opts.holdDrop ?? 0 : 0;
+      arms.push({ pts: [S, [tcx + 1.15 * T.a + 10 * u - 6 * u * dr, S[1] + 0.3 * HH + 0.25 * HH * dr], [tcx + 1.2 * T.a + 18 * u - 14 * u * dr, S[1] - 0.25 * HH + 0.75 * HH * dr]], front: true });
     } else if (prop === "board4") {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.1 * T.a + 8 * u, S[1] - 0.2 * HH], [tcx + 1.1 * T.a + 12 * u, S[1] - 0.62 * HH]], front: true });
@@ -757,6 +763,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   hatBehind(p, o, H, 300, hc, light, thick, ow, false);
   const hp = blobPts(300, hc, H);
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
+  if (o.hat && !back) p.clip(hp, () => { const gr = p.g.createLinearGradient(0, crown, 0, hc + 0.05 * H.b); gr.addColorStop(0, "rgba(70,50,130,.42)"); gr.addColorStop(0.72, "rgba(70,50,130,.32)"); gr.addColorStop(1, "rgba(70,50,130,0)"); p.g.fillStyle = gr; p.g.fillRect(0, crown - 20, 600, hc + 0.05 * H.b - crown + 20); }); // the shadow of the hat or hair falls on the head
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
@@ -767,6 +774,30 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   } else faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
   p.rot = null;
+  if (opts.sip && !back) drawSip(p, opts.sip, 300 + 8 * u * facing, hc + 20 * u, u, opts.sipAng ?? 110, opts.sipK ?? 1, opts.sipOut ?? 0);
+};
+/** a held vial / bottle that pivots about the holder's hand B: upright at k 0, at k 1 tipped by ang degrees with its neck on the mouth (mx, my).
+ *  Drawn on the drinker's card the whole time, so its size and the contact never jump (110: body up and to screen left) */
+const drawSip = (p: Pen, kind: "vial" | "bottle", mx: number, my: number, u: number, ang: number, k: number, out = 0) => {
+  const L = (kind === "vial" ? 56 : 64) * u, a = rad(ang), bx = mx - L * Math.sin(a), by = my + L * Math.cos(a);
+  p.g.save(); p.g.translate(-70 * u * out, 80 * u * out); // taken away: back toward the giver and down, clear of the face before the reaction
+  p.g.translate(bx, by); p.g.rotate(rad(ang * (0.72 + 0.28 * k))); p.g.translate(-bx, -by); // never upright: it stays low in the hand, only tipping up onto the lips
+  if (kind === "vial") {
+    const hx = bx, hy = by;
+    p.poly(rrect(hx - 13 * u, hy - 46 * u, hx + 13 * u, hy + 6 * u, 5 * u), "#b9e2d2", 2.4 * u);
+    p.poly(rrect(hx - 12 * u, hy - 8 * u, hx + 12 * u, hy + 5 * u, 4 * u), "#5fbf8f", 0);
+    p.poly(rrect(hx - 5 * u, hy - 56 * u, hx + 5 * u, hy - 45 * u, u), "#b9e2d2", 2 * u);
+    p.poly(rrect(hx - 12 * u, hy - 38 * u, hx + 12 * u, hy - 10 * u, u), "#fbf8ef", 1.4 * u);
+    p.ell(hx - 1 * u, hy - 24 * u, 7 * u, 4.5 * u, "#4a4048", 0); p.ell(hx + 6 * u, hy - 25 * u, 3.6 * u, 3 * u, "#4a4048", 0); p.ell(hx + 5 * u, hy - 29 * u, 1.8 * u, 1.8 * u, "#4a4048", 0);
+    p.stroke([[hx - 10 * u, hy - 34 * u], [hx + 10 * u, hy - 14 * u]], 1.8 * u, "#d8362f");
+  } else {
+    const hx = bx, hy = by;
+    p.poly(rrect(hx - 15 * u, hy - 44 * u, hx + 15 * u, hy + 10 * u, 4 * u), "#6a3a1c", 2.4 * u);
+    p.poly(rrect(hx - 6 * u, hy - 64 * u, hx + 6 * u, hy - 42 * u, u), "#6a3a1c", 2.2 * u);
+    p.poly(rrect(hx - 14 * u, hy - 32 * u, hx + 14 * u, hy - 8 * u, u), "#f2e6c4", 1.2 * u);
+    p.g.save(); p.g.fillStyle = INK; p.g.font = `bold ${6.6 * u}px "Liberation Serif", serif`; p.g.textAlign = "center"; p.g.textBaseline = "middle"; p.g.fillText("BRANDY", hx, hy - 20 * u); p.g.restore();
+  }
+  p.g.restore();
 };
 
 export type SideOpts = {
@@ -796,7 +827,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H: Blob = { ...headBlob(seed, Bd.a, 1), asym: 0.12, rot: rad(3 + 3 * (rnd(seed, 7) - 0.5)) };
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, sole = 975, ankY = sole - 4 * u;
-  const thick = thickAngle(light), ow = 5 * u;
+  const thick = thickAngle(light), ow = 3.8 * u;
   const legLen = (Bd.legs + 0.12) * HH - 4 * u, l1 = legLen / 2, l2 = legLen / 2;
   const nearCol = o.limb ?? mix(o.pants, INK, 0.55), farCol = o.limb ? mix(o.limb, INK, 0.25) : mix(o.pants, INK, 0.75), footCol = o.boots;
   type LegS = { ank: P2; pitch: number; near: boolean };
@@ -1271,6 +1302,7 @@ export const fxThermo = (p: Pen, u: number) => {
   p.poly([[50, 40], [66, 40], [66, 520], [50, 520]], "#ffffff", 5);
   p.poly([[52, top], [64, top], [64, 524], [52, 524]], "#e0352b", 0);
   p.ell(58, 540, 22, 22, "#e0352b", 6);
+  { const g = p.g; g.fillStyle = INK; g.font = "bold 40px 'Liberation Sans', sans-serif"; g.fillText("°F", 104, 52); }
 };
 export const fxBubble20 = (p: Pen, u: number) => {
   // thought bubble with the road stretching away and a sign: FINISH 20 MILES (Lucas p. 53)

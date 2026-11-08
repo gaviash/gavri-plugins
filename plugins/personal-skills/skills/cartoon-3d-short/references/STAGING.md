@@ -112,6 +112,24 @@ Rewrite or cut a moment whose answers are unclear. Then check the whole script: 
 - Preserve screen direction and spatial relationships across shots. Use a cut, object-following move or transition appropriate to the relationship; a dissolve must not hide the contact or merge two incompatible actions.
 - Reserve space for the actual subtitle style and destination interface. Check the exported frame with captions: they must not cover the key gesture, prop or diagram. A template y coordinate is only a starting point.
 
+## Contacts, groups and repeated scenes (marathon full pass, 2026-11-08)
+
+These moved the marathon from 6.5 to above 7.4 in Codex's grading. The scores stayed low until the contacts and the acting worked: new camera moves alone gave little.
+
+- **Hand-held object to a mouth, between two flat cards.** Put the holder's card nearer the lens than the receiver, so the object crosses in front of the face. Then move the receiver until the neck meets the mouth in that shot's camera: x for the side, knee bend (`sag`) for the height. Check at full resolution on a crop, never on a contact sheet. The mouth opens *before* contact (`gulp`), holds, and closes once the object has left. The reaction (jolt, stars) comes after the withdrawal, not during it.
+- **Lifted objects sit in the hands.** Pose `lift` brings both hands together over the head; the prop's base follows the hands' height, `y = hang + DY * poseK`. Start the shot with the pose already part-raised, so the hands never spread around an object floating between them. Check every held prop for a gap between hand and object: trophy, bucket, bottle.
+- **Overtaking or passing:** film it side on, with the camera tracking the slower character and that character centred. The passer comes from behind on the near side, and the slower one reacts in the same shot. Legs and position use the same speed.
+- **Dialogue:** over-the-shoulder with the near character drawn from behind (`back: true`) at the edge of the frame, the other facing the lens. The near shoulder must not cover the gesture being shown: move it to the edge until the hands are clear.
+- **Groups of three:** put the camera roughly along the line of the group, with a sideways offset, so they make a triangle in depth. Then check that no two heads overlap. Reverse angles from the other side of the road also give a new background for free.
+- **A scene reused for several beats** (the same running shot three times) reads as repetition, however the timing changes. Give each beat its own base: a different side, height or direction (low side view, back view running away down the road).
+- **Shots under about 0.7 s** (a face, then a bubble; a desk, a cover, the desk again) become one shot with several reveals (`chain()` in `templates/marathon_style/story.ts`). A cut through a matching object (the vial in his hand, then the vial on his desk) links two places.
+- **Mirrored side cards reverse printed text** (bib numbers). Choose the camera side, or the running direction, so the text stays readable.
+- **A drink that stays on the lips, and continuous:** draw the bottle on the *drinker's* card (`sip`, `drawSip()` in `templates/marathon_style/toon.ts`), not in the giver's hand. It pivots about the giver's hand point, from low (`sipK` 0) to tipped onto the mouth (`sipK` 1). It is taken away down and back toward the giver (`sipOut`), and the giver's raised hand comes down with it by the same amount (`holdDrop`). Switching between two drawings (the giver's prop and the drinker's) makes the size jump; a bottle drawn upright behind the giver's head loses the hand.
+- **A 3D prop held by a flat card:** put the prop where the drawn hand ends, and remove the card's own sway (`tilt` 0) for that shot, or the hand drifts off the object.
+- **A match cut on an object** (the vial in his hand, then the vial on the desk): if the two objects are not at the same place and size, two silhouettes show during a crossfade. Align them, or use a hard cut.
+- A gesture toward an object must land on it: move the object under the hand, then bring the hand down to it (`grip` with a large `gripY`), and hold the contact.
+- A global camera distance factor (`BACK`) helps the first pass. Then frame each shot for its own information, and add the shot to `CLOSE`.
+
 ## Motion design and graphic identity
 
 - Give graphic motion a narrative job: show quantity, direction, distance, a comparison, or a change of state. Distribute it where the story needs it, including setups and payoffs.

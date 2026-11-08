@@ -127,7 +127,7 @@ const tier = (d: number): [number, number, number] =>
 // ---------------- light ----------------
 const SUN = new THREE.Vector3(0.5, 0.75, -0.4).normalize();
 const tmp = new THREE.Vector3();
-let LNAME: "day" | "golden" | "lamp" = "day";
+let LNAME: "day" | "golden" | "lamp" | "heat" | "dusk" = "day";
 const sunOf = (root: THREE.Object3D) => {
   let s: THREE.DirectionalLight | null = null;
   root.traverse((o) => { if (!s && o instanceof THREE.DirectionalLight && o.castShadow) s = o; });
@@ -197,7 +197,7 @@ const person = (cam: CamInfo, who: Who, x: number, y: number, z: number, view: {
 /** ground shadow under a standing / sitting card (review rounds 2-4), multiply, blue-violet: a TIGHT contact pool right under
  *  the feet (~.5 on screen at the core) so nobody floats, plus by day (cards cast no real shadow) a lighter soft tail
  *  stretched AWAY from the sun, length ~1.6 m / tan(sun elevation), capped. Golden: world.ts casts real card shadows. */
-const CONTACT: Record<"day" | "golden" | "lamp", [number, number, number]> = { day: [0.2, 0.21, 0.33], golden: [0.24, 0.2, 0.33], lamp: [0.2, 0.2, 0.32] };
+const CONTACT: Record<"day" | "golden" | "lamp" | "heat" | "dusk", [number, number, number]> = { day: [0.2, 0.21, 0.33], golden: [0.24, 0.2, 0.33], lamp: [0.2, 0.2, 0.32], heat: [0.22, 0.2, 0.32], dusk: [0.2, 0.18, 0.34] };
 const TAIL: [number, number, number] = [0.42, 0.44, 0.62];
 const toSrgb = (v: number) => { const c = clamp01(v); return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055; };
 const hexOf = (c: [number, number, number], k: number) => "#" + c.map((v) => Math.round(255 * toSrgb(1 - (1 - v) * k)).toString(16).padStart(2, "0")).join("");
@@ -218,7 +218,7 @@ const blob = (out: Stage, x: number, y: number, z: number, sc = 1, k = 1) => {
 let measureCtx: CanvasRenderingContext2D | null = null;
 const MEASURE = () => { if (!measureCtx) { measureCtx = document.createElement("canvas").getContext("2d")!; measureCtx.font = "italic 92px 'Liberation Serif', serif"; } return measureCtx; };
 // ---------------- the marathon, shot by shot ----------------
-export type Prop3D = { kind: "vial" | "trophy"; x: number; y: number; z: number; rz?: number; ry?: number; open?: boolean };
+export type Prop3D = { kind: "vial" | "trophy"; x: number; y: number; z: number; rz?: number; ry?: number; open?: boolean; scale?: number };
 export type Stage = { places: Place[]; fx: FxPlace[]; props?: Prop3D[] };
 export type CarPose = { kind: "lorz" | "lucas" | "red"; x: number; z: number; dist: number; bounce?: number };
 
@@ -317,6 +317,7 @@ export const carsAt = (base: number, u: number): CarPose[] => {
 /** the finish tape droops in two pieces once Hicks goes through it: 0 whole .. 1 fallen */
 export const tapeAt = (base: number, u: number, contact: number) => (base === 48 ? 0 : base === 32 ? smooth((u - contact) / 8) : -1);
 export const tapeContact = (id: number) => { const s = S(id); return Math.max(14, WF[123] - s.a) - 4; };
+const TROPHY_Y0 = 0.86, TROPHY_DY = 0.98; // trophy base: hands at chest, then raised over the head (pose "lift")
 const hatRain = (out: Stage, u: number) => { for (let k = 0; k < 9; k++) { const up = (u * 0.022 + hh(k, 8)) % 1, col = ["#e8cf8a", "#3a3550", "#c9587a"][k % 3]; out.fx.push({ key: `hat${k % 3}`, cw: 200, ch: 130, draw: (p) => fxHat(p, col), x: STAD[0] - 6 + k * 1.4, y: 2.5 + Math.sin(up * Math.PI) * 4.5, z: STAD[2] + 7 + (k % 3), w: 0.55, h: 0.36, rot: u * 0.1 + k }); } };
 
 export const stage = (id: number, f: number, cam: CamInfo): Stage => {
@@ -341,23 +342,28 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
     }
     case 3: case 50: case 22: case 28: {
       // Lucas, the vial at Hicks's lips; Hicks jolts when it lands
-      const hx = EVE[0] - 0.05, hz = 0.05;
+      const hx = EVE[0] + 0.25, hz = 0.55; // Hicks stands behind Lucas, so the vial in Lucas's hand crosses in front of his mouth
       const give = base === 3 ? -20 : base === 50 ? -6 : base === 22 ? W(46) : W(101);
-      const gv = smooth((u - give + 2) / 8), jolt = base === 3 ? 0 : clamp01((u - give - 12) / 4) * (1 - clamp01((u - give - 24) / 16));
-      const hEx: Expr = jolt > 0.05 ? "shock" : "dazed";
-      out.places.push(person(cam, { i: 10, o: hicks(0.5), okey: "h5" }, hx, 0.09 * jolt, hz, { side: false, mirror: false }, { mode: "stroll", phase: q((u * 0.03) % 1, 24), expr: hEx, tilt: (7 + 3 * Math.sin(u * 0.16)) * (1 - jolt), headTilt: -10 * gv * (1 - jolt), blink: lidAt(t, 10), lift: 30 }, {}, 1));
+      const weak = base === 28; // the second dose: he can hardly stand, the jolt comes late and small
+      const gv = smooth((u - give + 2) / 8), jolt = (base === 3 ? 0 : clamp01((u - give - (weak ? 22 : 18)) / 4) * (1 - clamp01((u - give - 30) / 16))) * (weak ? 0.35 : 1);
+      const back0 = base === 3 ? 0 : clamp01((u - give - 10) / 8), drinking = gv > 0.25 && back0 < 0.6; // the mouth opens before the neck lands and closes once it has gone
+      const hEx: Expr = jolt > (weak ? 0.2 : 0.05) ? "shock" : drinking ? "gulp" : weak ? "pained" : "dazed";
+      // the vial is drawn on Hicks's card the whole shot, pivoting about Lucas's hand: upright, tipped onto his lips, upright again. He holds still while it touches
+      const sk = q(gv * (1 - back0), 24), still = q(smooth(gv * 1.4) * (1 - back0), 12);
+      out.places.push(person(cam, { i: 10, o: hicks(0.5), okey: "h5" }, hx, 0, hz, { side: false, mirror: false }, { mode: "stand", expr: hEx, tilt: (weak ? 12 : 7 + 3 * Math.sin(u * 0.16)) * (1 - jolt) * (1 - still), headTilt: 0, sag: weak ? 0.55 : 0.3, blink: lidAt(t, 10), lift: 30, sip: "vial", sipK: sk, sipOut: q(back0, 16) }, {}, 1));
       blob(out, hx, 0, hz);
-      if (jolt > 0.05) { const a = q((u * 0.09) % 1, 8); out.fx.push({ key: `stars${a}`, cw: 300, ch: 300, draw: (p) => fxStars(p, a), x: hx, y: 1.95, z: hz - 0.1, w: 0.5, h: 0.5 }); }
+      if (jolt > 0.05 && !weak) { const a = q((u * 0.09) % 1, 8); out.fx.push({ key: `stars${a}`, cw: 300, ch: 300, draw: (p) => fxStars(p, a), x: hx, y: 1.95, z: hz - 0.1, w: 0.5, h: 0.5 }); }
       const back = base === 3 ? 0 : clamp01((u - give - 10) / 8);
-      stand(cam, out, 11, LUCAS, "lucas", [EVE[0] + 0.72 - 0.26 * gv * (1 - 0.8 * back), 0, 0.4 - 0.38 * gv], { expr: u > give + 12 && base !== 3 ? "smile_closed" : "neutral", prop: "vial", propTilt: q(55 * gv * (1 - back), 12), look: 0.5, tilt: 4 * gv * (1 - back) }, t);
+      stand(cam, out, 11, LUCAS, "lucas", [EVE[0] + 0.72 - 0.26, 0, 0.02], { expr: u > give + 12 && base !== 3 ? "smile_closed" : "neutral", prop: "hold", holdDrop: q(back0, 16), look: 0.5, tilt: 4 * gv * (1 - back) }, t);
       if (base === 22 || base === 28) stand(cam, out, 12, AIDE, "aide", [EVE[0] + 1.6, 0, 1.6], { expr: "nervous", look: -0.6 }, t);
       sweat(out, hx, 1.7, hz, u, 1, 0.09);
       break;
     }
     case 43: { // the gold, held up high, the whole stand cheering
       crowd(cam, out, t, u, "cheer");
-      stand(cam, out, 14, OFFICIAL, "off", [STAD[0] + 0.15, 0, STAD[2] + 0.5], { expr: "grin", pose: "cheer", poseK: smooth(u / 5) }, t);
-      out.fx.push({ key: "trophy", cw: 300, ch: 300, draw: (p) => fxTrophy(p), x: STAD[0] + 0.15, y: 2.35 + 0.1 * smooth(u / 5), z: STAD[2] + 0.35, w: 0.72, h: 0.72 });
+      const up = 0.65 + 0.35 * smooth(u / 8); // already lifting as the shot fades in
+      stand(cam, out, 14, OFFICIAL, "off", [STAD[0] + 0.15, 0, STAD[2] + 0.5], { expr: "grin", pose: "lift", poseK: up }, t);
+      (out.props ??= []).push({ kind: "trophy", x: STAD[0] + 0.15, y: TROPHY_Y0 + TROPHY_DY * up, z: STAD[2] + 0.42, scale: 1.35 }); // the base rides in both hands
       const g = q(((u * 0.08) % 1), 12);
       out.fx.push({ key: `glint${g}`, cw: 200, ch: 200, draw: (p) => fxGlint(p, g), x: STAD[0] - 0.05, y: 2.6, z: STAD[2] + 0.3, w: 0.3, h: 0.3 });
       break;
@@ -369,21 +375,23 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
       out.fx.push({ key: `xray|${b2}|${nerve}|${pulse}|${l2}|${l3}|${jit}`, cw: 720, ch: 1280, draw: (p) => fxXray(p, b2, nerve, pulse, l2, l3, jit), x: LAB[0], y: LAB[1], z: LAB[2], w: 2.0, h: 3.56 });
       break;
     }
-    case 72: case 23: case 37: {
+    case 72: case 23: case 37: case 53: {
       const hasDrop = base === 23 && W(51) >= 0 && W(51) < sh.b - sh.a;
-      if (base === 23 || base === 72) { const th = hasDrop ? 2.25 * smooth((u - W(51)) / 7) : -0.08; (out.props ??= []).push({ kind: "vial", x: EVE[0] + 0.31 + Math.sin(th) * 0.13, y: 1.24 - Math.cos(th) * 0.13, z: 0.32, rz: th, open: hasDrop && u >= W(51) }); } // turns about the point the hand holds
-      stand(cam, out, 11, LUCAS, "lucas", [EVE[0] + 0.72, 0, 0.4], { propTilt: hasDrop ? q(100 * smooth((u - W(51)) / 5), 12) : 0, expr: base === 37 ? (u > W(140) ? "smile_closed" : "neutral") : "neutral", prop: base === 23 || base === 72 ? "hold" : "vial", gaze: base === 37 ? 0 : -0.3, look: base === 37 ? 0 : 0.3 + 0.2 * Math.sin(u * 0.14), tilt: 3 * Math.sin(u * 0.11), headTilt: base === 37 ? 5 * smooth((u - W(140)) / 8) : 0 }, t);
-      out.places.push(person(cam, { i: 10, o: hicks(0.5), okey: "h5" }, EVE[0] + 1.5, 0, 2.2, { side: false, mirror: false }, { mode: "stand", expr: "dazed", tilt: 7, blink: lidAt(t, 10) }, {}, 1));
-      if (hasDrop) { const a = clamp01((u - W(51) - 8) / 12); if (a > 0 && a < 1) out.fx.push({ key: "drop", cw: 100, ch: 100, draw: (p) => fxSweat(p), x: EVE[0] + 0.31 - Math.sin(2.25) * 0.14, y: 1.24 + Math.cos(2.25) * 0.14 - 0.02 - a * a * 0.42, z: 0.3, w: 0.05, h: 0.05 }); }
+      if (base === 23 || base === 72 || base === 53 || base === 37) { const th = hasDrop ? 2.25 * smooth((u - W(51)) / 7) : -0.08; (out.props ??= []).push({ kind: "vial", x: EVE[0] + 0.375 + Math.sin(th) * 0.13, y: 1.24 - Math.cos(th) * 0.13, z: 0.32, rz: th, open: hasDrop && u >= W(51) }); } // turns about the point the hand holds
+      stand(cam, out, 11, LUCAS, "lucas", [EVE[0] + 0.72, 0, 0.4], { propTilt: hasDrop ? q(100 * smooth((u - W(51)) / 5), 12) : 0, expr: base === 37 ? (u > W(140) ? "smile_closed" : "neutral") : "neutral", prop: "hold", gaze: base === 37 ? 0 : base === 72 ? -0.5 : -0.3, look: base === 37 ? 0 : base === 72 ? 0.85 : 0.3 + 0.2 * Math.sin(u * 0.14), tilt: base === 72 || base === 53 ? 0 : 3 * Math.sin(u * 0.11), headTilt: base === 37 ? 5 * smooth((u - W(140)) / 8) : 0 }, t);
+      const jolt = base === 53 ? clamp01((u - 35) / 4) * (1 - clamp01((u - 45) / 8)) : 0; // the hook: it hits him
+      out.places.push(person(cam, { i: 10, o: hicks(0.5), okey: "h5" }, EVE[0] + 1.5, 0.1 * jolt, 2.2, { side: false, mirror: false }, { mode: "stand", expr: base === 53 && u >= 35 ? "shock" : "dazed", tilt: 7 * (1 - jolt), blink: lidAt(t, 10) }, {}, 1));
+      if (base === 53 && u >= 35) { const a = q((u * 0.09) % 1, 8); out.fx.push({ key: `stars${a}`, cw: 300, ch: 300, draw: (p) => fxStars(p, a), x: EVE[0] + 1.5, y: 2.1, z: 2.1, w: 0.5, h: 0.5 }); }
+      if (hasDrop) { const a = clamp01((u - W(51) - 8) / 12); if (a > 0 && a < 1) out.fx.push({ key: "drop", cw: 100, ch: 100, draw: (p) => fxSweat(p), x: EVE[0] + 0.375 - Math.sin(2.25) * 0.14, y: 1.24 + Math.cos(2.25) * 0.14 - 0.02 - a * a * 0.42, z: 0.3, w: 0.05, h: 0.05 }); }
       const g = q(((u * 0.05) % 1), 12);
       out.fx.push({ key: `glint${g}`, cw: 200, ch: 200, draw: (p) => fxGlint(p, g), x: EVE[0] + 0.32, y: 1.68, z: 0.3, w: hasDrop ? 0.001 : 0.06, h: hasDrop ? 0.001 : 0.06 });
       break;
     }
     case 20: {
       const d = RUN * 0.3 * u;
-      out.places.push(person(cam, { i: 10, o: hicks(0.4), okey: "h4" }, EVE[0] + 0.1 - d * 0.1, 0, 1.0 - d, { side: false, mirror: false }, { mode: "stroll", phase: q((d / 1.2) % 1, 24), expr: "pained", tilt: 5, blink: lidAt(t, 10), lift: 26 }, {}, 1));
-      blob(out, EVE[0] + 0.1, 0, 1.0 - d);
-      sweat(out, EVE[0] + 0.1, 1.75, 1.0 - d, u, 1, 0.1);
+      out.places.push(person(cam, { i: 10, o: hicks(0.4), okey: "h4" }, EVE[0] + 1.3 - d, 0, 0.1, { side: false, mirror: false }, { mode: "stroll", phase: q((d / 1.2) % 1, 24), expr: "pained", tilt: 5, blink: lidAt(t, 10), lift: 26 }, {}, 1));
+      blob(out, EVE[0] + 1.3 - d, 0, 0.1);
+      sweat(out, EVE[0] + 1.3 - d, 1.75, 0.1, u, 1, 0.1);
       break;
     }
     case 4: {
@@ -394,31 +402,37 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
         if (!fire) stand(cam, out, 20 + k, SORGE[k % 6], `r${k % 6}`, [x0, 0, z], { expr: "stern", tilt: 8, lift: 0 }, t);
         else runner(cam, out, 20 + k, SORGE[k % 6], `r${k % 6}`, x0 - dd, z, -1, dd + k * 0.2, t, "stern");
       }
-      stand(cam, out, 40, OFFICIAL, "off", [STAD[0] - 2.5, 0, STAD[2] - 3], { expr: "stern", pose: "point", poseK: 1 }, t);
-      if (fire && u < 44) { const a = q((u - 28) / 16, 16); out.fx.push({ key: `smoke${a}`, cw: 300, ch: 300, draw: (p) => fxSmoke(p, a), x: STAD[0] - 3.2, y: 2.0 + a, z: STAD[2] - 3, w: 0.7 + a, h: 0.7 + a }); }
+      stand(cam, out, 40, OFFICIAL, "off", [STAD[0] + 1.6, 0, STAD[2] + 2.4], { expr: "stern", pose: "cheer", poseK: smooth((u - 8) / 8) }, t); // the starter at the end of the row, pistol up
+      flash(out, STAD[0] + 1.25, 2.15, STAD[2] + 2.3, u, 28, 0.9);
+      if (fire && u < 50) { const a = q((u - 28) / 22, 16); out.fx.push({ key: `smoke${a}`, cw: 300, ch: 300, draw: (p) => fxSmoke(p, a), x: STAD[0] + 1.2, y: 2.2 + 0.6 * a, z: STAD[2] + 2.3, w: 0.4 + 0.8 * a, h: 0.4 + 0.8 * a }); }
       break;
     }
     case 5: {
       const a = q(smooth(u / 24), 30);
       out.fx.push({ key: `thermo${a}`, cw: 200, ch: 600, draw: (p) => fxThermo(p, a), x: 2.7, y: 1.55, z: 3.42, w: 0.42, h: 1.26 });
-      stand(cam, out, 41, FOLK1904[1], "f1", [1.7, 0, 4.4], { expr: "pained", wave: q(Math.sin(u * 0.7), 8) }, t);
+      stand(cam, out, 41, FOLK1904[1], "f1", [2.12, 0, 3.75], { expr: "pained", wave: q(Math.sin(u * 0.7), 8) }, t); // fanning himself right beside the scale
       break;
     }
     case 6: {
       const P = (x0: number, z: number, k: number, e: Expr) => runner(cam, out, 43 + k, SORGE[k % 6], `r${k % 6}`, x0 - RUN * u, z, -1, RUN * u + k * 0.31, t, e);
-      P(-3.0, 1.2, 0, "pained"); P(-1.3, -0.5, 1, "pained"); P(1.5, 2.0, 2, "nervous"); P(3.0, 0.1, 3, "pained"); P(5.0, 1.0, 4, "nervous");
-      dustTrail(out, (v) => 8 - 0.16 * v, 1.4, u, 9, 3.2, 4);
-      dustTrail(out, (v) => 12 - 0.16 * v, -1.0, u, 9, 3.2, 4);
-      for (let k = 0; k < 10; k++) { const a = (u * 0.012 + hh(k, 4)) % 1; puff(out, -6 + k * 1.3 - 0.03 * u, 0.25 + a * 1.2, -1.6 + (k % 4) * 1.1, a, 1.4 + a * 1.4, k); }
+      P(-1.6, 1.2, 0, "pained"); P(-0.4, -0.3, 1, "pained"); P(1.5, 2.0, 2, "nervous"); P(3.0, 0.4, 3, "pained"); P(5.0, 1.0, 4, "nervous");
+      // the nearest runner walks into it and pinches his nose
+      out.places.push(person(cam, { i: 49, o: SORGE[5], okey: "r5" }, -1.2 - RUN * 0.6 * u, 0, 0.05, { side: false, mirror: false }, { mode: "stroll", phase: q(((RUN * 0.6 * u) / 1.2) % 1, 24), expr: "pained", pose: "nose", poseK: smooth((u - 6) / 6), blink: lidAt(t, 49), lift: 26 }, {}, 1));
+      blob(out, -1.2 - RUN * 0.6 * u, 0, 0.05);
+      dustTrail(out, (v) => 8 - 0.16 * v, 1.6, u, 10, 2.6, 3);
+      // a thin veil of dust between us and the runners, drifting: they walk through the air, not past a few puffs
+      for (let k = 0; k < 3; k++) { const vx = -2.5 + k * 2.2 - 0.02 * u; out.fx.push({ key: "veil", cw: 300, ch: 300, draw: (p) => { const g = p.g, gr = g.createRadialGradient(150, 150, 10, 150, 150, 150); gr.addColorStop(0, "rgba(232,208,160,0.26)"); gr.addColorStop(1, "rgba(232,208,160,0)"); g.fillStyle = gr; g.fillRect(0, 0, 300, 300); }, x: vx, y: 1.0 + 0.2 * k, z: -0.55 + 0.3 * k, w: 3.6, h: 2.2, soft: true }); }
+      for (let k = 0; k < 16; k++) { const a = (u * 0.014 + hh(k, 4)) % 1; puff(out, -4 + k * 0.75 - 0.03 * u, (k % 3 ? 0.15 : 0.7) + a * 1.3, 0.2 + (k % 5) * 0.55, a, 0.9 + a * 1.3, k); }
       break;
     }
     case 44: { // the one well: a runner gets a last drop out of the bucket, the next one waits, tongue out
       const [wx, , wz] = WELL, tip = smooth((u - 8) / 8);
-      stand(cam, out, 43, SORGE[1], "r1", [wx + 0.5, 0, wz - 0.85], { expr: u < 20 ? "pained" : "shock", pose: "cheer", poseK: tip, headTilt: -10 * tip, gaze: 0.9 }, t);
-      out.fx.push({ key: "bucket", cw: 200, ch: 200, draw: (p) => { p.poly([[40, 50], [160, 50], [142, 170], [58, 170]], "#8a6a48", 9); p.ell(100, 50, 60, 18, "#3a2c22", 7); p.arc(100, 50, 66, 44, 180, 360, 6); }, x: wx + 0.5, y: 1.55 + 0.55 * tip, z: wz - 0.95, w: 0.42, h: 0.42, rot: -2.3 * tip });
+      const hold = 0.62 + 0.38 * tip, rz = wz - 1.3; // both hands on the bucket, lifted over the head, then tipped
+      stand(cam, out, 43, SORGE[1], "r1", [wx + 0.5, 0, rz], { expr: u < 20 ? "pained" : "shock", pose: "lift", poseK: hold, headTilt: -10 * tip, gaze: 0.9 }, t);
+      out.fx.push({ key: "bucket", cw: 200, ch: 200, draw: (p) => { p.poly([[40, 50], [160, 50], [142, 170], [58, 170]], "#8a6a48", 9); p.ell(100, 50, 60, 18, "#3a2c22", 7); p.arc(100, 50, 66, 44, 180, 360, 6); }, x: wx + 0.5, y: 0.98 + 0.98 * hold, z: rz - 0.08, w: 0.4, h: 0.4, rot: -2.3 * tip });
       stand(cam, out, 44, SORGE[3], "r3", [wx - 0.95, 0, wz - 1.2], { expr: "pained", tilt: 6, look: 0.6 }, t);
-      const a = clamp01((u - 14) / 9); if (a > 0 && a < 1) out.fx.push({ key: "drop", cw: 100, ch: 100, draw: (p) => fxSweat(p), x: wx + 0.5, y: 1.95 - a * 0.42, z: wz - 1.0, w: 0.06, h: 0.06 });
-      sweat(out, wx + 0.5, 1.75, wz - 0.85, u, 1, 0.09);
+      const a = clamp01((u - 14) / 9); if (a > 0 && a < 1) out.fx.push({ key: "drop", cw: 100, ch: 100, draw: (p) => fxSweat(p), x: wx + 0.5, y: 1.85 - a * 0.42, z: rz - 0.1, w: 0.06, h: 0.06 });
+      sweat(out, wx + 0.5, 1.75, rz, u, 1, 0.09);
       break;
     }
     case 19: {
@@ -431,62 +445,79 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
       const going = W(54) > -60 && W(54) < 60, again = W(98) > -60 && W(98) < 60;
       const sp = going ? 1.5 : again ? 1.25 : 0.6, x = EVE[0] - 28 - RUN * 0.6 * u - RUN * (sp - 0.6) * u * 0.2, d = RUN * (0.6 + (sp - 0.6) * 0.2) * u; // the legs follow the distance really covered
       const k = Math.sin(u * 0.2);
-      runner(cam, out, 10, hicks(going ? 0.55 : again ? 0.6 : 0.45), going ? "h55" : again ? "h6" : "h45", x, 0, -1, d, t, going ? "grin" : again ? "grin" : "pained", going ? 1.3 : again ? 1.2 : 0.75, 1, going || again ? 0 : 8 * k);
+      runner(cam, out, 10, hicks(going ? 0.55 : again ? 0.6 : 0.45), going ? "h55" : again ? "h6" : "h45", x, 0, -1, d, t, going ? "grin" : again ? "grin" : "pained", going ? 1.3 : again ? 1.2 : 0.75, 1, going ? 12 * (1 - smooth(u / 24)) * Math.sin(u * 0.5) : again ? 0 : 8 * k);
       sweat(out, x, 1.72, 0, u, 1, 0.09);
       break;
     }
-    case 21: { // "water?" "no": the aide steps in and sponges his mouth
-      const nope = W(40) + 4;
-      stand(cam, out, 10, hicks(0.45), "h45", [EVE[0] - 0.1, 0, -0.34], { facing: 1, expr: u < nope ? "pained" : "shock", tilt: 6, pose: "point", poseK: smooth((u - W(37) + 4) / 6) * (1 - smooth((u - nope - 8) / 8)), look: 0.6 }, t);
-      stand(cam, out, 12, AIDE, "aide", [EVE[0] - 0.1, 0, 0.5 - 0.14 * smooth((u - nope - 8) / 8)], { facing: 1, expr: u < nope ? "neutral" : "stern", prop: u > nope + 8 ? "sponge" : null, pose: u <= nope + 8 ? "point" : undefined, poseK: smooth((u - nope + 8) / 6), look: u >= nope - 2 && u < nope + 14 ? q(Math.sin(u * 0.9), 6) * 0.95 : -0.5, headTilt: u >= nope - 2 && u < nope + 14 ? 5 * Math.sin(u * 0.9) : 0 }, t); flipLast();
+    case 21: { // "water?" "no": over the aide's shoulder. Hicks reaches for the canteen; the aide pulls it back and shakes his head
+      const ask = W(37) - 4, nope = W(40) + 2, back = smooth((u - nope) / 6);
+      stand(cam, out, 10, hicks(0.45), "h45", [EVE[0] + 0.15, 0, 0.45], { facing: -1, expr: u < nope ? "pained" : "shock", tilt: 6, pose: "point", poseK: smooth((u - ask) / 7) * (1 - 0.7 * back), look: -0.5, gaze: -0.2 }, t);
+      const shake = u >= nope - 2 && u < nope + 20 ? Math.sin((u - nope) * 0.8) : 0;
+      stand(cam, out, 12, AIDE, "aide", [EVE[0] - 0.86, 0, -1.02], { back: true, pose: "point", poseK: back, headTilt: 14 * shake, tilt: -6 * back }, t); flipLast(); // a hand up: no
       break;
     }
     case 24: case 25: {
       const k = base === 24 ? smooth((u - 2) / 26) : 1 - smooth((u - 2) / 13);
       const dx = EVE[0] - 6.0;
-      stand(cam, out, 10, hicks(0.55), "h55", [dx, 0, 0], { expr: base === 24 ? "pained" : "dazed", sag: (base === 24 ? 1.5 * k : 0.25 + 1.25 * k), tilt: base === 24 ? 12 * k : 6 + 6 * Math.sin(u * 0.15), gaze: -0.5 }, t);
+      stand(cam, out, 10, hicks(0.55), "h55", [dx, 0, 0], { expr: base === 24 ? "pained" : "dazed", sag: (base === 24 ? 1.5 * k : 0.25 + 1.25 * k), tilt: base === 24 ? 12 * k : 6 + 6 * Math.sin(u * 0.15), gaze: -0.5, pose: base === 24 ? "offer" : undefined, poseK: base === 24 ? k : 0 }, t);
       const lift = base === 25 ? 1 : smooth((u - 28) / 8);
       const inK = base === 25 ? 0 : 1 - smooth((u - 16) / 11); // they walk in from outside the frame
-      if (base === 25 || u > 16) { const sagNow = base === 24 ? 1.5 * k : 0.25 + 1.25 * k, off2 = 0.67 + 1.0 * inK, gy = 0.42 * sagNow; stand(cam, out, 12, AIDE, "aide", [dx + 0.654 * off2, 0, -0.756 * off2], { facing: 1, expr: "stern", pose: "grip", poseK: lift, gripY: gy, look: 0.4, tilt: 4 * lift }, t); stand(cam, out, 11, LUCAS, "lucas", [dx - 0.654 * off2, 0, 0.756 * off2], { facing: 1, expr: "neutral", pose: "grip", poseK: lift, gripY: gy, look: 0.4, tilt: 4 * lift }, t); flipLast(); }
+      if (base === 25 || u > 16) { const sagNow = base === 24 ? 1.5 * k : 0.25 + 1.25 * k, off2 = 0.67 + 1.0 * inK, gy = 0.42 * sagNow; stand(cam, out, 12, AIDE, "aide", [dx + 0.654 * off2 + 0.4, 0, -0.756 * off2], { facing: 1, expr: "stern", pose: "grip", poseK: lift, gripY: gy, look: 0.4, tilt: 4 * lift }, t); flipLast(); stand(cam, out, 11, LUCAS, "lucas", [dx - 0.654 * off2 - 0.28, 0, 0.756 * off2], { facing: 1, expr: "neutral", pose: "grip", poseK: lift, gripY: gy, look: 0.4, tilt: 4 * lift }, t); }
       break;
     }
     case 26: {
-      const hx = EVE[0] - 9.2, d = RUN * 1.35 * u;
-      runner(cam, out, 10, hicks(0.6), "h6", hx - RUN * 0.2 * u, 0.2, -1, RUN * 0.3 * u, t, "dazed", 0.8);
-      const ld = RUN * 0.72 * u; runner(cam, out, 1, LORZ, "lorz", EVE[0] - 7.4 - ld, -0.9, -1, ld, t, "grin", 1.25); void d;
-      out.fx.push({ key: "sw", cw: 100, ch: 100, draw: (p) => fxSweat(p), x: hx - RUN * 0.2 * u + 0.2, y: 1.8, z: 0.2, w: 0.09, h: 0.09 });
+      // side on: Hicks shuffles; the other runner comes up from behind on the near side and passes him
+      const hd = RUN * 0.3 * u, hx = EVE[0] - 9.2 - hd;
+      const ld = RUN * 1.15 * u, lx = EVE[0] - 7.0 - ld, past = lx < hx;
+      runner(cam, out, 10, hicks(0.6), "h6", hx, 0.2, -1, hd, t, past ? "shock" : "dazed", 0.8, 1, 6);
+      runner(cam, out, 1, LORZ, "lorz", lx, -0.45, -1, ld, t, "grin", 1.25);
+      out.fx.push({ key: "sw", cw: 100, ch: 100, draw: (p) => fxSweat(p), x: hx + 0.2, y: 1.8, z: 0.2, w: 0.09, h: 0.09 });
       break;
     }
     case 49: { // "looking brand new": the runner, big, bright, grinning; Hicks soft behind him
-      out.places.push(person(cam, { i: 1, o: LORZ, okey: "lorz" }, EVE[0] - 11.62 - 0.006 * u, 0, -0.7, { side: false, mirror: false }, { mode: "march", phase: q((u * 0.055) % 1, 24), expr: u % 24 < 12 ? "grin" : "laugh", blink: lidAt(t, 1), lift: 40, wave: q(Math.sin(u * 0.5), 8) }, {}, 1));
+      out.places.push(person(cam, { i: 1, o: LORZ, okey: "lorz" }, EVE[0] - 11.62 - 0.006 * u, 0, -0.7, { side: false, mirror: false }, { mode: "march", phase: q((u * 0.055) % 1, 24), expr: u < 16 ? "grin" : "laugh", look: u < 16 ? -0.7 : 0, blink: lidAt(t, 1), lift: 40, wave: u > 14 && u < 30 ? q(Math.sin((u - 14) * 0.4), 8) : undefined }, {}, 1)); // a glance back at Hicks, then one cheeky wave
       blob(out, EVE[0] - 11.62, 0, -0.7);
-      out.places.push(person(cam, { i: 10, o: hicks(0.6), okey: "h6" }, EVE[0] - 10.8, 0, 2.0, { side: false, mirror: false }, { mode: "stand", expr: "dazed", tilt: 8, blink: lidAt(t, 10) }, {}, 1));
+      out.places.push(person(cam, { i: 10, o: hicks(0.6), okey: "h6" }, EVE[0] - 8.9, 0, -0.15, { side: false, mirror: false }, { mode: "stand", expr: "shock", tilt: 10, sag: 0.3, blink: lidAt(t, 10) }, {}, 1));
       break;
     }
-    case 27: { // Hicks sees him go: the shock, then the knees
-      const col = smooth((u - W(76) + 6) / 16);
-      stand(cam, out, 10, hicks(0.65), "h65", [EVE[0] - 10.0, 0, 0], { expr: u < 8 ? "dazed" : "shock", look: -0.7 * smooth(u / 8), tilt: 4 + 14 * col, sag: 1.3 * col }, t);
-      runner(cam, out, 1, LORZ, "lorz", EVE[0] - 11.0 - RUN * 1.35 * u, 2.2, -1, RUN * 1.35 * u, t, "grin", 1.4);
+    case 27: { // Hicks watches him go (screen right), stops dead, then the knees give
+      const col = smooth((u - W(76) + 6) / 16), see = smooth(u / 8);
+      stand(cam, out, 10, hicks(0.65), "h65", [EVE[0] - 10.0, 0, 0], { facing: -1, expr: u < 8 ? "dazed" : "shock", look: 0.9 * see, tilt: 4 + 16 * col, sag: 1.4 * col, headTilt: -6 * col, pose: "point", poseK: smooth((u - 10) / 8) * (1 - col) }, t);
+      runner(cam, out, 1, LORZ, "lorz", EVE[0] - 10.7 - RUN * 1.35 * u, 0.9, -1, RUN * 1.35 * u, t, "grin", 1.4);
       break;
     }
     case 7: { // the cheat: cramps, then he climbs into the car
       const cl = 6, up = smooth((u - cl) / 14), inCar = u > cl + 14;
-      if (!inCar) stand(cam, out, 1, LORZ, "lorz", [1.15 + up * 0.42, up * 0.31 + 0.22 * Math.sin(Math.PI * up), 1.75 - up * 1.0], { expr: u < cl ? "pained" : "grin", tilt: (1 - up) * -14, sag: (1 - up) * 0.3, pose: "hips", poseK: 1 - up }, t);
+      if (!inCar) stand(cam, out, 1, LORZ, "lorz", [1.5 + up * 0.07, up * 0.31 + 0.22 * Math.sin(Math.PI * up), -0.55 + up * 1.3], { expr: u < cl ? "pained" : "grin", tilt: (1 - up) * -14, sag: (1 - up) * 0.3, pose: "hips", poseK: 1 - up }, t);
       else seated(cam, out, 1, LORZ, "lorz", 1.57, 0.75, { expr: "grin" }, t, 0.92);
       seated(cam, out, 2, DRIVER, "driver", 0.55, 0.75, { expr: "smile", wave: u < cl ? q(Math.sin(u * 0.4), 8) : undefined }, t);
       runner(cam, out, 3, SORGE[1], "r1", 5.0 - RUN * u, 2.4, -1, RUN * u, t, "pained");
       break;
     }
-    case 47: { // the aide tells him: that man is out. Hicks's face opens
-      const told = W(93), k = smooth((u - told) / 8);
-      stand(cam, out, 10, hicks(0.55), "h55", [EVE[0] - 0.1, 0, 0.3], { expr: k > 0.5 ? "relief_open" : "dazed", sag: 0.5 * (1 - k), tilt: 9 * (1 - k), look: -0.5 }, t);
-      stand(cam, out, 12, AIDE, "aide", [EVE[0] - 0.95, 0, 0.1], { expr: "grin", pose: "point", poseK: smooth((u - 4) / 7), look: 0.4, tilt: 3 * Math.sin(u * 0.3) }, t); flipLast();
+    case 51: { // "but he can barely run": seen from the far side, staggering, the legs following the distance really covered
+      const d = RUN * 0.6 * u, x = EVE[0] - 28 - d, k = Math.sin(u * 0.2);
+      runner(cam, out, 10, hicks(0.45), "h45", x, 0, -1, d, t, "pained", 0.75, 1, 8 * k);
+      sweat(out, x, 1.72, 0, u, 1, 0.09);
+      break;
+    }
+    case 52: { // he sets off again: from behind, down the road, the aide cheering him on in the foreground
+      const go = smooth((u - 3) / 10), d = RUN * 1.15 * Math.max(0, u - 4) * go, x = EVE[0] - 0.1 - d;
+      out.places.push(person(cam, { i: 10, o: hicks(0.6), okey: "h6" }, x, 0, 0.3, { side: false, mirror: false }, { mode: "march", phase: q(((d / 1.6) % 1 + 1) % 1, 24), back: true, blink: 0, lift: 40 }, {}, 1));
+      blob(out, x, 0, 0.3);
+      stand(cam, out, 12, AIDE, "aide", [EVE[0] + 0.55, 0, 1.25], { facing: 1, expr: "grin", pose: "cheer", poseK: q(0.7 + 0.3 * Math.sin(u * 0.5), 8), look: -0.5 }, t);
+      break;
+    }
+    case 47: { // the aide, turned to Hicks, tells him: that man is out. Hicks looks at him, his head comes up, then the smile
+      const told = W(93), k = smooth((u - told) / 8), up = smooth((u - told + 6) / 10);
+      stand(cam, out, 10, hicks(0.55), "h55", [EVE[0] - 0.1, 0, 0.35], { facing: -1, expr: k > 0.5 ? "relief_open" : "dazed", sag: 0.5 * (1 - up), tilt: 9 * (1 - up), headTilt: -6 * (1 - up), look: 0.7, gaze: 0.3 * up }, t);
+      stand(cam, out, 12, AIDE, "aide", [EVE[0] - 0.52, 0, -0.66], { facing: 1, expr: "grin", pose: "point", poseK: smooth((u - 4) / 7), look: 0.8, tilt: 6 + 3 * Math.sin(u * 0.3) }, t); flipLast();
       break;
     }
     case 29: {
       steam(out, EVE[0] + 6.6, 1.0, u + 40);
-      stand(cam, out, 12, AIDE, "aide", [EVE[0] + 6.62, 0, 0.1], { expr: "neutral", prop: "bottle", propTilt: q(55 * smooth((u - 3) / 6), 12), gaze: -0.2, look: 0.5 }, t);
-      stand(cam, out, 10, hicks(0.75), "h75", [EVE[0] + 5.92, 0, 0.3], { expr: "dazed", tilt: 8, headTilt: -8 }, t);
+      const pour = smooth((u - 3) / 6) * (1 - smooth((u - 20) / 6));
+      stand(cam, out, 12, AIDE, "aide", [EVE[0] + 6.62, 0, -0.35], { expr: "neutral", prop: "hold", holdDrop: q(smooth((u - 20) / 6), 16), gaze: -0.2, look: 0.5 }, t);
+      stand(cam, out, 10, hicks(0.75), "h75", [EVE[0] + 6.29, 0, 0.32], { expr: pour > 0.35 ? "gulp" : u >= 22 && u < 34 ? "shock" : "dazed", sag: 0.3, tilt: 6 * (1 - pour), headTilt: 0, sip: "bottle", sipAng: 100, sipK: q(pour, 24), sipOut: q(smooth((u - 20) / 6), 16) }, t); // behind the bottle, mouth open on it
       break;
     }
     case 30: {
@@ -495,16 +526,17 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
       break;
     }
     case 31: {
-      const a = q(smooth(u / 40), 24), k = Math.sin(u * 0.13);
+      const a = q(smooth((u - 14) / 36), 24), k = Math.sin(u * 0.13);
       out.places.push(person(cam, { i: 10, o: hicks(0.8), okey: "h8" }, EVE[0] - 14, 0, 0, { side: false, mirror: false }, { mode: "stroll", phase: q((u * 0.03) % 1, 24), expr: "dazed", tilt: 8 * k, blink: lidAt(t, 10), lift: 26 }, {}, 1));
       blob(out, EVE[0] - 14, 0, 0);
       out.fx.push({ key: `bub${a}`, cw: 600, ch: 520, draw: (p) => fxBubble20(p, a), x: EVE[0] - 14.3, y: 2.72, z: -0.1, w: 1.55, h: 1.34 });
       break;
     }
     case 48: { // he reaches the stadium: the stand on its feet
-      crowd(cam, out, t, u, "clap", 7);
-      const d = RUN * 0.55 * u;
-      runner(cam, out, 10, hicks(0.85), "h85", STAD[0] + 7 - d, STAD[2], -1, d, t, "dazed", 0.85, 1, 7);
+      crowd(cam, out, t, u, "clap", -2);
+      const d = RUN * 0.55 * u, x = STAD[0] + 7 - d;
+      out.places.push(person(cam, { i: 10, o: hicks(0.85), okey: "h85" }, x, 0, STAD[2], { side: false, mirror: false }, { mode: "march", phase: q(((d / (1.6 * 0.85)) % 1 + 1) % 1, 24), back: true, tilt: 7 * Math.sin(u * 0.15), blink: 0, lift: 30 }, {}, 1)); // from behind, staggering toward the line
+      blob(out, x, 0, STAD[2]);
       break;
     }
     case 32: { // he crosses the line, the aide catches him, hats in the air
@@ -512,23 +544,25 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
       if (u > W(123)) hatRain(out, u - W(123));
       const stop = Math.max(14, W(123)), d = Math.min(u, stop) * 0.05;
       if (u < stop) runner(cam, out, 10, hicks(0.9), "h9", STAD[0] + 1.0 - d, STAD[2], -1, d, t, "dazed", 0.7);
-      else stand(cam, out, 10, hicks(0.9), "h9", [STAD[0] + 1.0 - d, 0, STAD[2]], { expr: "dazed", sag: 0.5 + 0.7 * smooth((u - stop) / 14), tilt: 9 + 8 * smooth((u - stop) / 14) }, t);
-      stand(cam, out, 12, AIDE, "aide", [STAD[0] - 1.25 + 0.4 * smooth((u - stop) / 8), 0, STAD[2] + 0.2], { expr: "nervous", pose: "point", poseK: smooth((u - stop + 3) / 6), look: 0.5 }, t); flipLast();
+      else stand(cam, out, 10, hicks(0.9), "h9", [STAD[0] + 1.0 - d, 0, STAD[2]], { expr: "dazed", sag: 0.5 + 0.7 * smooth((u - stop - 6) / 14), tilt: 9 + 8 * smooth((u - stop - 6) / 14) }, t);
+      // the aide steps in and his hand lands on Hicks's shoulder before the knees go
+      const catchK = smooth((u - stop + 4) / 8);
+      stand(cam, out, 12, AIDE, "aide", [STAD[0] - 1.3 + 0.5 * catchK, 0, STAD[2] + 0.2], { expr: "nervous", pose: "grip", poseK: catchK, gripY: 0.25 + 0.3 * smooth((u - stop - 6) / 14), look: 0.5, tilt: 5 * catchK }, t); flipLast();
       break;
     }
     case 33: { // the trophy is held out to him; he tries, the arm falls, he slumps
       const cx = STAD[0] - 10.4, cz = STAD[2] + 6.4, tryA = W(132), tryB = W(135) + 8, slump = smooth((u - tryB) / 12);
-      out.places.push(person(cam, { i: 10, o: hicks(0.9), okey: "h9" }, cx, 0.5, cz, { side: false, mirror: false }, { mode: "sit", expr: u > tryB ? "pained" : "dazed", tilt: 6 + 4 * Math.sin(u * 0.14) + 16 * slump, headTilt: 6 * Math.sin(u * 0.2), blink: lidAt(t, 10), gaze: -0.3, reachK: u > tryA && u < tryB ? q(0.92 * Math.sin(((u - tryA) / (tryB - tryA)) * Math.PI), 12) : 0 }, {}, 1));
+      out.places.push(person(cam, { i: 10, o: hicks(0.9), okey: "h9" }, cx, 0.5, cz, { side: false, mirror: false }, { mode: "sit", expr: u > tryB ? "pained" : "dazed", tilt: 6 + 4 * Math.sin(u * 0.14) + 16 * slump, headTilt: 6 * Math.sin(u * 0.2), blink: lidAt(t, 10), gaze: -0.3, reachK: q(smooth((u - tryA) / 10) * (1 - smooth((u - tryB + 8) / 8)), 12) }, {}, 1));
       stand(cam, out, 12, AIDE, "aide", [cx + 0.42, 0.24, cz + 0.95], { expr: "nervous", prop: "sponge", look: 0.6, tilt: 6 * Math.sin(u * 0.5) }, t);
       const go = smooth((u - W(127)) / 10);
       stand(cam, out, 14, OFFICIAL, "off", [cx - 0.93 - 0.35 * (1 - go) - 0.3 * slump, 0.24, cz - 0.1], { facing: 1, expr: u < tryB ? "smile" : "nervous", pose: "offer", poseK: 0.5 + 0.5 * go, look: 0.5 }, t); flipLast();
-      (out.props ??= []).push({ kind: "trophy", x: cx - 0.52 - 0.35 * (1 - go) - 0.3 * slump, y: 1.07, z: cz - 0.16,  });
-      for (let k = 0; k < 12; k++) { const r2 = k >= 6, fk2 = (k + 3) % FOLK1904.length; stand(cam, out, 70 + k, FOLK1904[fk2], `f${fk2}`, [cx - 3.0 + (k % 6) * 1.15 + (r2 ? 0.55 : 0), r2 ? 1.1 : 0.5, cz + (r2 ? 3.0 : 2.0)], { expr: k % 3 ? "shock" : "nervous", pose: k % 4 === 0 ? "armsUp" : undefined, poseK: 1 }, t); }
+      (out.props ??= []).push({ kind: "trophy", x: cx - 0.52 - 0.35 * (1 - go) - 0.3 * slump, y: 0.9, z: cz - 0.16 });
+      for (let k = 0; k < 12; k++) { const r2 = k >= 6, fk2 = (k + 3) % FOLK1904.length; stand(cam, out, 70 + k, FOLK1904[fk2], `f${fk2}`, [cx - 3.0 + (k % 6) * 1.15 + (r2 ? 0.55 : 0), r2 ? 1.1 : 0.5, cz + (r2 ? 3.0 : 2.0)], { expr: (k === 1 || k === 4) && u > tryB + 4 ? "shock" : k % 3 ? "neutral" : "smile_closed", pose: k === 1 && u > tryB + 6 ? "armsUp" : undefined, poseK: smooth((u - tryB - 6) / 6) }, t); } // only two witnesses react, late
       break;
     }
-    case 38: case 40: {
-      const dip = base === 40 && u > 28, wr = base === 38 ? 4 * Math.sin(u * 0.8) : 0;
-      out.places.push(person(cam, { i: 11, o: LUCAS, okey: "lucas" }, DESK[0], 0.12, DESK[2] + 0.85, { side: false, mirror: false }, { mode: "stand", expr: base === 40 ? "smile_closed" : "neutral", prop: "quill", gaze: base === 40 && !dip ? 0.8 : -0.5, look: base === 40 && !dip ? 0.2 + 0.5 * Math.sin(u * 0.12) : 0, blink: lidAt(t, 11), tilt: dip ? 14 * smooth((u - 28) / 8) : base === 38 ? 10 + wr : 0, headTilt: base === 40 && !dip ? -6 + 6 * Math.sin(u * 0.12) : 0 }, {}, 1));
+    case 38: { // at his desk, pleased with himself; his finished book lies in front of him
+      out.places.push(person(cam, { i: 11, o: LUCAS, okey: "lucas" }, DESK[0], 0.12, DESK[2] + 0.85, { side: false, mirror: false }, { mode: "stand", expr: u > 45 ? "smile_closed" : "neutral", gaze: u > 14 ? -0.6 : 0, look: 0.2, pose: "grip", poseK: smooth((u - 20) / 10), gripY: 1.25, blink: lidAt(t, 11), tilt: 6 * smooth((u - 14) / 10), headTilt: u > 45 ? 6 * smooth((u - 45) / 8) : 0 }, {}, 1));
+      out.fx.push({ key: "cover", cw: 900, ch: 1200, draw: (p) => fxCover(p), x: DESK[0] - 0.3, y: 0.822, z: DESK[2] + 0.04, w: 0.3, h: 0.4, flat: true, rot: Math.PI });
       break;
     }
     case 39: {
@@ -546,20 +580,19 @@ export const stage = (id: number, f: number, cam: CamInfo): Stage => {
       out.fx.push({ key: "quill", cw: 200, ch: 400, draw: (p) => fxQuill(p), x: DESK[0] - 0.45 + ((450 - lx - wg) / 900) * 0.42 - 0.074, y: 0.835, z: DESK[2] - 0.6 + ((600 - ly) / 1200) * 0.56 + 0.042 + dip, w: 0.05, h: 0.17, rot: -1.05 });
       break;
     }
-    case 60: { // the thumbnail: Hicks's shocked face, a big vial with the crossed-out rat at his mouth, the gold beside him
-      const hx = EVE[0] - 0.02, hz = 0.1;
-      stand(cam, out, 11, LUCAS, "lucas", [EVE[0] + 0.72, 0, 0.7], { expr: "smile_closed", look: 0.5, blink: 0 }, 0);
-      stand(cam, out, 10, hicks(0.45), "h45", [hx, 0, hz], { expr: "shock", tilt: -3, blink: 0 }, 0);
-      out.fx.push({ key: "vialbig", cw: 300, ch: 600, draw: (p) => fxVialBig(p), x: EVE[0] + 0.3, y: 1.28, z: -0.3, w: 0.27, h: 0.54, rot: -0.95 });
-      out.fx.push({ key: "trophy", cw: 300, ch: 300, draw: (p) => fxTrophy(p), x: EVE[0] - 0.26, y: 1.92, z: -0.1, w: 0.42, h: 0.42, rot: 0.12 });
+    case 60: { // the thumbnail: Lucas tipping the rat-poison vial into Hicks's mouth, Hicks wide-eyed, the gold trophy in front
+      const hx = EVE[0] + 0.25, hz = 0.55;
+      stand(cam, out, 11, LUCAS, "lucas", [EVE[0] + 0.72, 0, 0.02], { expr: "smile_closed", prop: "hold", look: 0.5, blink: 0 }, 0);
+      out.places.push(person(cam, { i: 10, o: hicks(0.45), okey: "h45" }, hx, 0, hz, { side: false, mirror: false }, { mode: "stand", expr: "shock", sag: 0.3, blink: 0, sip: "vial" }, {}, 1));
       sweat(out, hx - 0.33, 1.72, hz, 2, 1, 0.09);
+      (out.props ??= []).push({ kind: "trophy", x: EVE[0] - 0.22, y: 0.82, z: -0.62, scale: 0.95 });
       break;
     }
     case 42: {
       const cx = STAD[0] - 10.4, cz = STAD[2] + 6.4, a = q((u * 0.05) % 1, 8);
       out.places.push(person(cam, { i: 10, o: hicks(0.9), okey: "h9" }, cx, 0.5, cz, { side: false, mirror: false }, { mode: "sit", expr: "dazed", tilt: 16 + 4 * Math.sin(u * 0.1), headTilt: 5 * Math.sin(u * 0.13), blink: lidAt(t, 10), gaze: 0 }, {}, 1));
-      out.fx.push({ key: `stars${a}`, cw: 300, ch: 300, draw: (p) => fxStars(p, a), x: cx - 0.2, y: 2.08, z: cz - 0.2, w: 0.5, h: 0.5 });
-      out.fx.push({ key: "trophy", cw: 300, ch: 300, draw: (p) => fxTrophy(p), x: cx - 0.62, y: 1.0, z: cz - 0.3, w: 0.42, h: 0.42 });
+      out.fx.push({ key: `stars${a}`, cw: 300, ch: 300, draw: (p) => fxStars(p, a), x: cx - 0.02, y: 1.6, z: cz - 0.45, w: 0.36, h: 0.36 });
+      (out.props ??= []).push({ kind: "trophy", x: cx + 0.5, y: 0.92, z: cz - 0.22 }); // standing on the chair's armrest
       break;
     }
   }

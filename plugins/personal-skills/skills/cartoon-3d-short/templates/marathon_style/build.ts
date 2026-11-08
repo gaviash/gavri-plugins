@@ -23,7 +23,7 @@ export const lam = (key: string, make: () => THREE.MeshLambertMaterialParameters
       const c = twoTone(new THREE.MeshPhongMaterial({ color: "#7a8490", specular: "#6c727b", shininess: 30 }));
       CHAIN_MATS.add(c);
       m = c as unknown as THREE.MeshLambertMaterial;
-    } else m = twoTone(new THREE.MeshLambertMaterial(make()));
+    } else m = key.startsWith("leafHD") ? twoTone(new THREE.MeshLambertMaterial(make()), 0.4, 0.9, 1.25) : twoTone(new THREE.MeshLambertMaterial(make()));
     mats.set(key, m);
   }
   return m;
@@ -266,18 +266,14 @@ const VEG: Record<string, VegKind> = {
 const LEAF = ["#5aa83c", "#4c9a37", "#69b545", "#55a243", "#3f8f3c"];
 /** canopy paint (equal px per metre on a unit sphere: 256 around x 128 pole to pole): light crown, darker belly,
  *  soft leaf-clump dabs (kept low contrast: the two-tone sun term does the main modelling) */
-const leafTex = (i: number) => ctex("leafHD" + i, 256, 128, (g, r) => {
-  const base = new THREE.Color(LEAF[i]), top = base.clone().offsetHSL(0.012, 0.03, 0.08), bot = base.clone().offsetHSL(-0.015, 0.0, -0.08);
-  const gr = g.createLinearGradient(0, 0, 0, 128);
-  gr.addColorStop(0, "#" + top.getHexString()); gr.addColorStop(0.42, "#" + base.getHexString()); gr.addColorStop(1, "#" + bot.getHexString());
-  g.fillStyle = gr; g.fillRect(0, 0, 256, 128);
-  for (let k = 0; k < 46; k++) {
-    const x = r() * 256, y = 10 + r() * 108, rad = 5 + r() * 9, light = y < 64 ? r() < 0.7 : r() < 0.25;
-    for (const ox of [-256, 0, 256]) {
-      g.strokeStyle = light ? "rgba(225,255,170,0.22)" : "rgba(20,70,30,0.2)"; g.lineWidth = 2.5; g.lineCap = "round";
-      g.beginPath(); g.arc(x + ox, y + rad * 0.6, rad, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
-    }
-  }
+const leafTex = (i: number) => ctex("leafHD" + i, 512, 256, (g, r) => {
+  const P = [["#3f8a32", "#2c6a28", "#62b03e", "#8ccb4e"], ["#4a9236", "#2f7028", "#6cb840", "#9ad254"], ["#37822f", "#266026", "#58a63c", "#84c44a"], ["#5a9a34", "#3a7a2a", "#7cc044", "#a8d85a"], ["#2f6a34", "#204f2c", "#468a3c", "#6aa84a"]][i % 5];
+  g.fillStyle = P[0]; g.fillRect(0, 0, 512, 256);
+  const dab = (x: number, y: number, s: number, c: string) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, s, s * 0.62, r() * 3.14, 0, 7); g.fill(); };
+  // painted clumps rather than even speckle: dark masses low, light clusters high, a few bright touches
+  for (let k = 0; k < 160; k++) { const y = 120 + r() * 136; dab(r() * 512, y, 14 + r() * 18, P[1]); }
+  for (let k = 0; k < 220; k++) { const cx = r() * 512, cy = r() * 170; for (let j = 0; j < 4; j++) dab(cx + (r() - 0.5) * 30, cy + (r() - 0.5) * 18, 8 + r() * 10, P[2]); }
+  for (let k = 0; k < 140; k++) dab(r() * 512, r() * 120, 4 + r() * 6, P[3]);
 });
 const leafMat = (i: number) => lam("leafHD" + i, () => ({ map: leafTex(i) }));
 const barkMat = () => lam("barkHD", () => ({ color: "#8f5d3b" }));
@@ -338,6 +334,8 @@ const addVeg = (b: Batch, k: VegKind, x: number, y: number, z: number, h: number
       put(Math.cos(a) * dd, cy + U(-dy, dy), Math.sin(a) * dd, U(r0, r1));
     }
   };
+  const fringe = (n: number, cy: number, dist: number, sz: number) => { if (q > 0) return; for (let i = 0; i < n; i++) { const a = r() * 6.28, e = U(-0.5, 0.75), dd = dist * Math.cos(e); put(Math.cos(a) * dd, cy + Math.sin(e) * dist, Math.sin(a) * dd, sz * U(0.75, 1.2)); } };
+  if (k === "round" || k === "fat") fringe(16, (k === "fat" ? 0.58 : 0.64) * h, 0.34 * h, 0.075 * h);
   if (k === "round" || k === "fat") {
     const f = k === "fat";
     trunk((f ? 0.4 : 0.48) * h, 0.055 * h);

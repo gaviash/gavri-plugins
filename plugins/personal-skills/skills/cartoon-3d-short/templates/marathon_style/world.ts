@@ -37,13 +37,23 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
   g.putImageData(im, 0, 0);
 });
 // ---------------- painted ground ----------------
-const roadHD = () => ctex("roadHD", 1024, 1024, (g, r) => {
-  g.fillStyle = "#d8bf8e"; g.fillRect(0, 0, 1024, 1024);
-  for (let i = 0; i < 9000; i++) { g.fillStyle = r() < 0.5 ? "rgba(120,88,50,0.13)" : "rgba(250,235,200,0.15)"; g.fillRect(r() * 1024, r() * 1024, 2 + r() * 5, 2 + r() * 3); }
-  for (let i = 0; i < 260; i++) { g.fillStyle = r() < 0.6 ? "rgba(120,104,84,0.7)" : "rgba(235,225,205,0.7)"; g.beginPath(); g.ellipse(r() * 1024, r() * 1024, 2 + r() * 6, 2 + r() * 4, r() * 3, 0, 7); g.fill(); } // cracked stone strewn over the road (Lucas p. 50)
-  g.strokeStyle = "rgba(110,80,46,0.28)"; g.lineCap = "round";
-  for (const y of [300, 700]) { g.lineWidth = 34; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(300, y - 22, 700, y + 22, 1024, y); g.stroke(); } // wheel ruts
+const roadHD = () => ctex("roadHD", 2048, 2048, (g, r) => {
+  g.fillStyle = "#d6b784"; g.fillRect(0, 0, 2048, 2048);
+  for (let i = 0; i < 40; i++) { g.fillStyle = r() < 0.5 ? "rgba(150,108,62,0.10)" : "rgba(250,230,190,0.10)"; g.beginPath(); g.ellipse(r() * 2048, r() * 2048, 100 + r() * 300, 40 + r() * 120, r() * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 26000; i++) { g.fillStyle = r() < 0.5 ? "rgba(110,78,44,0.16)" : "rgba(252,236,200,0.18)"; g.fillRect(r() * 2048, r() * 2048, 1.5 + r() * 5, 1.5 + r() * 3); }
+  for (let i = 0; i < 900; i++) { const x = r() * 2048, y = r() * 2048, a = 3 + r() * 9, b2 = 2 + r() * 6; g.fillStyle = "rgba(70,48,30,0.5)"; g.beginPath(); g.ellipse(x + 1, y + 2, a, b2, 0, 0, 7); g.fill(); g.fillStyle = r() < 0.6 ? "#a8927a" : "#e6dac0"; g.beginPath(); g.ellipse(x, y, a, b2, 0, 0, 7); g.fill(); }
+  g.strokeStyle = "rgba(96,66,38,0.34)"; g.lineCap = "round";
+  for (const y of [560, 1440]) for (const dy of [-16, 16]) { g.lineWidth = 24; g.beginPath(); g.moveTo(0, y + dy); g.bezierCurveTo(600, y + dy - 44, 1400, y + dy + 44, 2048, y + dy); g.stroke(); }
+  g.strokeStyle = "rgba(60,40,24,0.2)"; g.lineWidth = 3; for (let i = 0; i < 40; i++) { const x = r() * 2048, y = r() * 2048; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 40 + r() * 120, y + (r() - 0.5) * 16); g.stroke(); }
 });
+const tuftTex = () => ctex("tuft", 256, 128, (g, r) => {
+  for (let i = 0; i < 70; i++) { const x = 20 + r() * 216, h = 40 + r() * 80, lean = (r() - 0.5) * 34, c = ["#6d9e3a", "#8ab446", "#587f2e", "#b9b65a", "#a48f3e"][Math.floor(r() * 5)]; g.strokeStyle = c; g.lineWidth = 3 + r() * 3; g.lineCap = "round"; g.beginPath(); g.moveTo(x, 128); g.quadraticCurveTo(x + lean * 0.3, 128 - h * 0.6, x + lean, 128 - h); g.stroke(); }
+});
+const crowdRowTex = () => ctex("crowdRow", 2048, 128, (g, r) => {
+  const cols = ["#c9587a", "#5a8fc0", "#e8a23c", "#7fae5f", "#3a4a6a", "#e8dcc0", "#8a4a3a", "#26406e", "#f4f1ea", "#b24a3a"], skins = ["#fff1df", "#f7e2cc", "#ecd0b6", "#d9a87a"], hats = ["#e8cf8a", "#2e2a36", "#c8363a", "#f4e3b0", "#5a8fc0", "#3a3028"];
+  for (let i = 0; i < 74; i++) { const x = 14 + i * 27.4 + (r() - 0.5) * 8, y = 66 + (r() - 0.5) * 8; g.fillStyle = cols[Math.floor(r() * 10)]; g.strokeStyle = "#241726"; g.lineWidth = 2.4; g.beginPath(); g.ellipse(x, y + 34, 11, 26, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = skins[Math.floor(r() * 4)]; g.beginPath(); g.arc(x, y, 11, 0, 7); g.fill(); g.stroke(); const hk = r(); if (hk < 0.8) { g.fillStyle = hats[Math.floor(r() * 6)]; g.beginPath(); g.ellipse(x, y - 8, 15, 4.5, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.ellipse(x, y - 12, 8.5, 7, 0, 3.14, 6.28); g.fill(); g.stroke(); } g.fillStyle = "#241726"; g.fillRect(x - 5, y - 1, 2.4, 2.4); g.fillRect(x + 3, y - 1, 2.4, 2.4); if (r() < 0.45) { g.strokeStyle = cols[Math.floor(r() * 10)]; g.lineWidth = 4; g.beginPath(); g.moveTo(x + 9, y + 20); g.lineTo(x + 18, y - 16); g.stroke(); } }
+});
+const awningTex = () => ctex("awning", 512, 128, (g) => { for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? "#f4efe0" : "#c8363a"; g.fillRect(i * 32, 0, 32, 92); g.beginPath(); g.moveTo(i * 32, 92); g.quadraticCurveTo(i * 32 + 16, 128, i * 32 + 32, 92); g.fill(); } });
 const wheatHD = (key: string, a: string, b: string) => ctex("wheat" + key, 512, 512, (g, r) => {
   g.fillStyle = a; g.fillRect(0, 0, 512, 512);
   for (let i = 0; i < 26; i++) { g.fillStyle = i % 2 ? b : "rgba(255,255,255,0.05)"; g.fillRect(0, i * 20, 512, 9); }
@@ -242,6 +252,10 @@ export class World {
     for (let i = 0; i < 26; i++) { const g = new THREE.ConeGeometry(1.7, 2.6, 18); b.add(g, hay, new THREE.Matrix4().makeTranslation(-410 + i * 33 + r() * 16, 1.3, 13 + r() * 30)); }
     // trees behind the lens along the evening stretch: their long low-sun shadows dapple the road (DENSITY: shadow patterns)
     for (let i = 0; i < 14; i++) prop(b, kit, "tree_oak", EVE[0] - 36 + i * 6.2 + r() * 2, 0, -11 - (i % 3) * 3, 7 + r() * 2, r() * 6);
+    // the near side of the evening stretch gets its own places, so reverse angles do not repeat the far side: two farms, haystacks, a bushy hedge
+    house(b, EVE[0] - 7, -22, 0, 9, 6, 6, 3); house(b, EVE[0] - 31, -24, 0, 8, 7, 6.5, 5); house(b, EVE[0] + 12, -26, 0, 7, 6, 6, 6);
+    for (let i = 0; i < 7; i++) { const g = new THREE.ConeGeometry(1.4, 2.2, 18); b.add(g, hay, new THREE.Matrix4().makeTranslation(EVE[0] - 24 + i * 5.5 + r() * 2, 1.1, -8.5 - r() * 4)); }
+    for (let i = 0; i < 12; i++) prop(b, kit, "plant_bushLarge", EVE[0] - 34 + i * 4.1 + r(), 0, -5.6 - r() * 0.6, 1.1 + r() * 0.6, r() * 6);
     // the thermometer post, in the shade of a little roof (shot 5)
     b.add(boxGeo(V(2.45, 0, 3.5), V(2.95, 2.5, 3.72)), col("postCream", "#8a6a48"));
     b.add(boxGeo(V(1.7, 2.5, 3.0), V(3.7, 2.62, 4.4)), col("porch", "#a0503a"));
@@ -257,6 +271,11 @@ export class World {
       b.add(boxGeo(V(wx - 0.012, 1.15, wz - 0.012), V(wx + 0.012, 1.75, wz + 0.012)), col("wire", "#2a2430"));
       b.add(new THREE.CylinderGeometry(0.13, 0.1, 0.22, 12).translate(wx, 1.05, wz), col("bucket", "#8a6a48"));
     }
+    // ---- close to the camera, the ground has grain: tufts and stones along the verges of the places we film ----
+    { const tm2 = lam("tuftM", () => ({ map: tuftTex(), alphaTest: 0.5, side: THREE.DoubleSide })), st2 = col("stoneS", "#a89a84");
+      const tg = new THREE.PlaneGeometry(0.7, 0.35); { const nr = tg.attributes.normal; for (let i = 0; i < nr.count; i++) nr.setXYZ(i, 0, 1, 0); } const put2 = (x: number, z: number, sc: number, y: number) => { for (const a2 of [y, y + 1.57]) b.add(tg, tm2, new THREE.Matrix4().compose(V(x, 0.175 * sc, z), new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), a2), V(sc, sc, sc))); };
+      for (const [x0, x1] of [[EVE[0] - 48, EVE[0] + 14], [-16, 16], [WELL[0] - 10, WELL[0] + 8]]) for (let x = x0; x < x1; x += 0.95) { for (const s2 of [-1, 1]) { put2(x + r() * 0.8, s2 * (ROAD_W / 2 + 0.05 + r() * 1.2), 0.6 + r() * 0.9, r() * 6); if (r() < 0.25) b.add(new THREE.IcosahedronGeometry(0.03 + r() * 0.05, 0), st2, new THREE.Matrix4().makeTranslation(x + r(), 0.04, s2 * (ROAD_W / 2 - 0.2 - r() * 2.2))); } }
+    }
     // ---- the stadium: track along x, stand behind it, flags, president's box ----
     b.add(groundQuad(-120, 120, STAD[2] - 3.2, STAD[2] + 6.8, 0.014, 6), lam("track", () => ({ map: (() => { const t = trackHD(); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })() })));
     b.add(groundQuad(-120, 120, STAD[2] - 34, STAD[2] - 3.2, 0.008, 7), lam("infield", () => ({ color: "#5f9a48" })));
@@ -270,6 +289,10 @@ export class World {
     { const w = groundQuad(0, 1, 0, 1, 0, 1); void w; const q = new THREE.BufferGeometry(); q.setAttribute("position", new THREE.Float32BufferAttribute([-60, 0, STAD[2] + 15, 60, 0, STAD[2] + 15, 60, 8.5, STAD[2] + 15, -60, 0, STAD[2] + 15, 60, 8.5, STAD[2] + 15, -60, 8.5, STAD[2] + 15], 3)); q.setAttribute("normal", new THREE.Float32BufferAttribute([0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1, 0, 0, -1], 3)); q.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, 22, 0, 22, 1, 0, 0, 22, 1, 0, 1], 2)); b.add(q, arches); }
     b.add(boxGeo(V(-62, 8.5, STAD[2] + 6), V(62, 8.8, STAD[2] + 16.2)), roofC);
     for (let k = 0; k < 15; k++) b.add(boxGeo(V(-60 + k * 8.6 - 0.12, 0, STAD[2] + 6.6), V(-60 + k * 8.6 + 0.12, 8.5, STAD[2] + 6.84)), cream);
+    // the stand is packed: rows of little people on every step, a striped awning under the roof
+    { const cm = new THREE.MeshLambertMaterial({ map: (() => { const t = crowdRowTex(); t.wrapS = THREE.RepeatWrapping; t.repeat.set(5, 1); return t; })(), alphaTest: 0.5, side: THREE.DoubleSide }); twoTone(cm, 0.6, 0.4);
+      for (let k = 0; k < 11; k++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(122, 0.95), cm); m.position.set(0.7 * (k % 2), 0.72 + k * 0.5, STAD[2] + 9.1 + k * 0.72); m.rotation.y = Math.PI; m.rotation.x = 0; m.layers.set(NOINK); m.receiveShadow = false; R.add(m); }
+      const aw = new THREE.Mesh(new THREE.PlaneGeometry(124, 1.0), new THREE.MeshLambertMaterial({ map: (() => { const t = awningTex(); t.wrapS = THREE.RepeatWrapping; t.repeat.set(30, 1); return t; })(), alphaTest: 0.5, side: THREE.DoubleSide })); twoTone(aw.material as THREE.MeshLambertMaterial); aw.position.set(0, 8.05, STAD[2] + 6.45); aw.rotation.y = Math.PI; aw.layers.set(NOINK); R.add(aw); }
     // low rail along the stand, with bunting
     b.add(boxGeo(V(-60, 0.9, STAD[2] + 6.82), V(60, 1.0, STAD[2] + 6.9)), cream);
     const bt = new THREE.Mesh(groundQuad(0, 1, 0, 1, 0, 1), new THREE.MeshBasicMaterial()); void bt;
@@ -285,7 +308,7 @@ export class World {
     for (const z of [-2.8, 2.8]) b.add(boxGeo(V(STAD[0] - 0.05, 0, STAD[2] + z - 0.05), V(STAD[0] + 0.05, 1.55, STAD[2] + z + 0.05)), col("finish", "#f4f1ea"));
     // the tape: two pieces hinged on the posts, so it can part on contact
     const tm = new THREE.MeshBasicMaterial({ color: "#d8362f" });
-    this.tape = [-1, 1].map((s) => { const g = new THREE.BoxGeometry(0.02, 0.05, 2.8); g.translate(0, 0, -s * 1.4); const m = new THREE.Mesh(g, tm); m.position.set(STAD[0], 1.2, STAD[2] + s * 2.8); m.layers.set(NOINK); R.add(m); return m; });
+    this.tape = [-1, 1].map((s) => { const g = new THREE.BoxGeometry(0.02, 0.05, 2.8); g.translate(0, 0, -s * 1.4); const m = new THREE.Mesh(g, tm); m.position.set(STAD[0], 0.95, STAD[2] + s * 2.8); m.layers.set(NOINK); R.add(m); return m; });
     // flags on the stand roof
     for (let i = 0; i < 9; i++) {
       const x = STAD[0] - 28 + i * 7;
@@ -305,12 +328,14 @@ export class World {
     b.add(boxGeo(V(DX - 1.0, 0, DZ - 0.95), V(DX + 1.0, 0.78, DZ + 0.2)), dk);
     b.add(boxGeo(V(DX - 1.08, 0.78, DZ - 1.0), V(DX + 1.08, 0.82, DZ + 0.26)), dk2);
     // shelves of books behind him
-    const bookCols = ["#8a2f2a", "#2f5f6a", "#c9952a", "#3a4a2a", "#5a3b6a", "#d9c9a0"];
+    const bookCols = ["#c0392b", "#2f8a96", "#e6ae2c", "#5a8a32", "#8a5ab0", "#f0e2bc"];
+    // the cold window light alone turned every spine violet: a little of their own colour keeps them apart
+    const bookM = (c: string) => lam("bookE" + c, () => ({ color: c, emissive: c, emissiveIntensity: 0.32 }));
     for (const sx of [-1, 1]) for (let l = 0; l < 4; l++) {
       const x0 = DX + sx * 1.8 - 1.0, y0 = 0.5 + l * 0.72;
       b.add(boxGeo(V(x0, y0 - 0.05, DZ + 2.7), V(x0 + 2, y0, DZ + 3.05)), wain);
       let x = x0 + 0.04;
-      while (x < x0 + 1.9) { const w = 0.05 + r() * 0.06, h = 0.42 + r() * 0.2; b.add(boxGeo(V(x, y0, DZ + 2.76), V(x + w, y0 + h, DZ + 3.0)), col("book" + bookCols[Math.floor(x * 97) % 6 < 0 ? 0 : Math.abs(Math.floor(x * 97)) % 6], bookCols[Math.abs(Math.floor(x * 97)) % 6])); x += w + 0.008; }
+      while (x < x0 + 1.9) { const w = 0.05 + r() * 0.06, h = 0.42 + r() * 0.2; b.add(boxGeo(V(x, y0, DZ + 2.76), V(x + w, y0 + h, DZ + 3.0)), bookM(bookCols[Math.floor(r() * 6)])); x += w + 0.008; }
     }
     b.build(R);
     // desk things: lamp, the vial, inkwell, a pile of books, the chair back, dark pieces with their own glow
@@ -373,7 +398,7 @@ export class World {
     this.hemi.color.set(L.sky); this.hemi.groundColor.set(L.ground); this.hemi.intensity = L.hemiI;
     this.sun.color.set(L.sunCol); this.sun.intensity = L.sunI;
     let Rr = THREE.MathUtils.clamp(dist * 1.15 + 7, 12, 95);
-    if (s.light === "golden") Rr = Math.max(Rr, 30);
+    if (s.light === "golden" || s.light === "dusk") Rr = Math.max(Rr, 30);
     this.sun.position.copy(focus).addScaledVector(sunDir, 220); this.sun.target.position.copy(focus);
     const sc = this.sun.shadow.camera;
     sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 20; sc.far = 480; sc.updateProjectionMatrix();
@@ -390,7 +415,7 @@ export class World {
     this.sky.position.copy(cam.position);
     untone(L.fog, this.fog.color); this.fog.near = L.fogNear; this.fog.far = L.fogFar;
     scene.fog = this.fog; scene.background = null;
-    const showSun = s.light === "golden";
+    const showSun = s.light === "golden" || s.light === "dusk";
     this.sunDisc.visible = this.sunHalo.visible = showSun;
     if (showSun) {
       this.sunDisc.position.copy(cam.position).addScaledVector(sunDir, 900);
@@ -401,7 +426,7 @@ export class World {
     for (let i = 0; i < this.clouds.length; i++) {
       const m = this.clouds[i], mat = m.material as THREE.MeshBasicMaterial;
       m.lookAt(cam.position.x, m.position.y, cam.position.z);
-      m.position.x += 0; mat.map = this.cloudMaps[s.light === "lamp" ? "golden" : s.light][i % 4];
+      m.position.x += 0; mat.map = this.cloudMaps[s.light === "lamp" || s.light === "dusk" ? "golden" : s.light === "heat" ? "day" : s.light][i % 4];
     }
         // ---- cars ----
     for (const k of Object.keys(this.cars)) this.cars[k].g.visible = false;
@@ -415,7 +440,7 @@ export class World {
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const st = stage(id, f, { pos: cam.position, right, sun: sunDir });
     for (const h of Object.values(this.hero)) h.visible = false;
-    for (const p of st.props ?? []) { const h = this.hero[p.kind]; h.visible = true; h.position.set(p.x, p.y, p.z); h.rotation.set(0, p.ry ?? 0, p.rz ?? 0); const ck = h.getObjectByName("cork"); if (ck) ck.visible = !p.open; }
+    for (const p of st.props ?? []) { const h = this.hero[p.kind]; h.visible = true; h.position.set(p.x, p.y, p.z); h.rotation.set(0, p.ry ?? 0, p.rz ?? 0); h.scale.setScalar(p.scale ?? 1); const ck = h.getObjectByName("cork"); if (ck) ck.visible = !p.open; }
     this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     let ai = 0;
     const used: Actor[] = [];
