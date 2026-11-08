@@ -18,7 +18,7 @@ def phrases(words, max_chars):
     for w in words:
         if cur and len(" ".join(x["w"] for x in cur + [w])) > max_chars: out.append(cur); cur = []
         cur.append(w)
-        if w["w"][-1] in ".,?!:;": out.append(cur); cur = []
+        if w["w"].rstrip('"')[-1] in ".,?!:;": out.append(cur); cur = []
     if cur: out.append(cur)
     return out
 

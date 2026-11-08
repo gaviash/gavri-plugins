@@ -2,7 +2,16 @@
 Private study only. Videos: vids/ (720p, original EN audio), transcripts: tx/, per-video measurements: measure/summary.json,
 30 fps contact sheets: measure/<video>_sheets/ (each sheet = 2 s, 60 frames).
 
-These are observations of a private reference sample, not universal production rules. Current user preferences and [STAGING.md](STAGING.md) govern new stories; the later [motion report](reports/motion.md) corrects the early camera measurements below.
+These are observations of a private reference sample. Since 2026-11-07 the goal is to come as close as possible to this style with our own stories and characters: after the current user choices, this file wins over the other files of the skill. The later [motion report](reports/motion.md) corrects the early camera measurements below.
+
+## Update: 26 narrated films (2026-11-07)
+Measured against our marathon film; Codex and Claude looked at the sheets separately.
+- Length 31 to 78 s, median 59 s. 218 words, 3.7 words/s, 13 words per sentence (112-295 words, 3.35-4.12 words/s). "You see" in 18 of 26 films; "you/your" 4 times in the median film. Speech rate alone does not predict views (Spearman about -0.35): the structure counts.
+- Shots counted by eye on 3 films: 11, 15 and 20, or 3.2 to 5.1 s each, against 39 and 1.7 s on ours. Nearly all changes of place are crossfades with the camera moving on both sides, some matched on a shape or object. One film has 18 crossfades and one hard cut. Each shot gives several images through its move.
+- Characters behave like layered 2D puppets in a 3D world (deduced, medium confidence): the face swaps across a turn with 2 blank frames, the body foreshortens under a high camera, the hat changes perspective in a nod, there is a drawn back view, and the hat shadow falls on the head.
+- Each sequence has its own regime of light and colour: noon, sunset, night, neon, storm, lamp. Light sources light their surroundings. Median luma .45 and saturation .46 over whole films: the colour comes from objects, with darks allowed.
+- Sets show the place in depth with lines leading the eye, and read at three scales: architecture, furniture, small objects of use. Hero props have volume, material and reflections.
+- Graphic inserts change the language of the image: X-ray, cross-section, blueprint, map, thermal camera, phone screen, game screen. They often carry short funny labels.
 
 ## Format
 - Vertical 1080x1920, 30 fps, 31-78 s (median ~60 s), voice starts at frame 1-4 (no intro, no logo, no outro, no CTA).

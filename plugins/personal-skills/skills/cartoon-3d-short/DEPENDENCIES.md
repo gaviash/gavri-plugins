@@ -83,3 +83,13 @@ Sur cette machine, le résultat attendu contient `Intel(R) HD Graphics 620`, au 
 - **Pauses** : `templates/scripts/pauses.py` (python standard), `make_pauses.py` (venv : numpy), `plan_frames.py`, `assemble.py` (ffmpeg), `render-ranges.mjs` (`@remotion/bundler` + `@remotion/renderer`, déjà dans le projet). Copier `render-ranges.mjs` dans `scripts/` du projet Remotion.
 - **Google Drive** : `rclone` v1.75 installé dans `~/.local/bin` (sans sudo, zip de downloads.rclone.org), remote `drive:` déjà configuré dans `~/.config/rclone/rclone.conf`. Ne jamais lancer `rclone link` (rend le fichier public).
 - **Exemple complet** : `templates/whale/` (code), `templates/whale_audio/whale_audio.py` (son en un fichier : musique, SFX, mix, `fr()` branché sur les pauses), `templates/SCRIPT_whale.md`.
+
+## Voix : Fish Audio
+
+La voix des films vient de Fish Audio (`templates/scripts/make_fish_lines.py`, bibliothèque standard de Python, aucune installation). Enregistrer la clé une fois, sans qu'elle s'affiche :
+
+```bash
+mkdir -p ~/.config/fish-audio && read -rsp 'Clé Fish Audio : ' k && printf '%s' "$k" > ~/.config/fish-audio/api_key && chmod 600 ~/.config/fish-audio/api_key && unset k && echo && echo OK
+```
+
+Le modèle `s2.1-pro-free` est gratuit. Whisper reste nécessaire pour contrôler les timings.
