@@ -719,3 +719,67 @@ export const chainHD = () => ctex("chainHD", 256, 1024, (g) => {
   }
 });
 
+
+// ---------------- aged surfaces + carved text (adapted from the ReachMora cartoon-short-kit paint.js, MIT) ----------------
+const hsla = (h: number, s: number, l: number, a = 1) => `hsla(${h},${s}%,${l}%,${a})`;
+/** rotting wooden pile / post: dry top, wet dark foot, moss at the water line, rot holes with cracks, pale fungus. Map v along the height. */
+export const rottenHD = (key = "rottenHD") => ctex(key, 512, 2048, (g, r) => {
+  const gr = g.createLinearGradient(0, 0, 0, 2048);
+  gr.addColorStop(0, "#6b4a2e"); gr.addColorStop(0.45, "#4f3722"); gr.addColorStop(0.8, "#33281c"); gr.addColorStop(1, "#22231a");
+  g.fillStyle = gr; g.fillRect(0, 0, 512, 2048);
+  for (let k = 0; k < 60; k++) { g.strokeStyle = `rgba(20,12,6,${0.3 + r() * 0.4})`; g.lineWidth = 2 + r() * 5; g.beginPath(); const x = r() * 512; g.moveTo(x, 0); g.bezierCurveTo(x + 20, 600, x - 20, 1400, x + r() * 20 - 10, 2048); g.stroke(); }
+  for (let i = 0; i < 320; i++) { const y = 1300 + Math.pow(r(), 0.6) * 748; g.fillStyle = hsla(85 + r() * 25, 45, 26 + r() * 14, 0.85); g.beginPath(); g.ellipse(r() * 512, y, 8 + r() * 24, 6 + r() * 12, 0, 0, 7); g.fill(); }
+  for (let i = 0; i < 90; i++) { g.fillStyle = hsla(95, 40, 30 + r() * 10, 0.8); g.beginPath(); g.ellipse(r() * 512, r() * 1300, 6 + r() * 16, 4 + r() * 10, 0, 0, 7); g.fill(); }
+  for (let i = 0; i < 9; i++) {
+    const x = r() * 512, y = 400 + r() * 1520, w = 20 + r() * 52, h = 36 + r() * 100;
+    g.fillStyle = "#120c08"; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, 7); g.fill();
+    g.strokeStyle = "#8a6a48"; g.lineWidth = 6; g.beginPath(); g.ellipse(x - 4, y - 4, w, h, 0, 3.6, 5.6); g.stroke();
+    g.strokeStyle = "#120c08"; g.lineWidth = 5; g.beginPath(); g.moveTo(x, y - h); g.lineTo(x + 12, y - h - 80 - r() * 120); g.moveTo(x, y + h); g.lineTo(x - 10, y + h + 60 + r() * 100); g.stroke();
+  }
+  for (let i = 0; i < 50; i++) { g.fillStyle = `rgba(226,214,180,${0.5 + r() * 0.4})`; g.beginPath(); g.ellipse(r() * 512, 300 + r() * 1400, 4 + r() * 8, 4 + r() * 6, 0, 0, 7); g.fill(); }
+});
+/** moss + climbing ivy over an existing painted texture (planksHD, stoneHD, facadeHD...): moss thickens toward the bottom (v = 1).
+ *  amt 0.5 = a few tufts, 1 = neglected, 2 = overgrown. Use on a wall foot, an old jetty, a ruin: age is a story beat. */
+export const mossOver = (base: THREE.CanvasTexture, amt = 1, key = "") => {
+  const src = base.image as HTMLCanvasElement, W = src.width, Hh = src.height, s = W / 512;
+  const t = ctex(`moss_${key || base.uuid}_${amt}`, W, Hh, (g, r) => {
+    g.drawImage(src, 0, 0);
+    for (let i = 0; i < 500 * amt; i++) { const y = Hh * (0.4 + 0.6 * Math.pow(r(), 0.5)); g.fillStyle = hsla(78 + r() * 22, 26, 30 + r() * 12, 0.8); g.beginPath(); g.ellipse(r() * W, y, (4 + r() * 10) * s, (3 + r() * 6) * s, 0, 0, 7); g.fill(); }
+    for (let k = 0; k < Math.round(8 * amt); k++) { // ivy strands with inked leaves
+      let x = r() * W, y = Hh;
+      for (let i = 0; i < 40; i++) { x += (r() - 0.5) * 18 * s; y -= (8 + r() * 6) * s; g.fillStyle = hsla(95 + r() * 20, 32, 28 + r() * 12); g.beginPath(); g.ellipse(x, y, 7 * s, 5 * s, r() * 3, 0, 7); g.fill(); g.strokeStyle = "#1d2b14"; g.lineWidth = 1.5 * s; g.stroke(); }
+    }
+  });
+  t.repeat.copy(base.repeat); // keep the base texture's texel density
+  return t;
+};
+/** text carved into a surface (stone, iron, wood): a dark groove, a lit lower lip, letters slightly uneven, scratches and stains.
+ *  For a diegetic insert (a message in a helmet, an inscription, a carved sign). Planar-map it on the object and check it is not mirrored. */
+export const carvedHD = (key: string, lines: string[], o: { base?: [string, string, string]; stain?: number; size?: number[]; lip?: string; underline?: boolean } = {}) =>
+  ctex("carved_" + key, 1024, 1024, (g, r) => {
+    const [c0, c1, c2] = o.base ?? ["#6d675e", "#575148", "#3a352f"], hue = o.stain ?? 22, lip = o.lip ?? "#d6cdbd";
+    const gr = g.createRadialGradient(512, 512, 40, 512, 512, 520); gr.addColorStop(0, c0); gr.addColorStop(0.7, c1); gr.addColorStop(1, c2);
+    g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 220; i++) { g.fillStyle = hsla(hue + r() * 12, 55, 28 + r() * 16, 0.35 + r() * 0.4); g.beginPath(); g.ellipse(r() * 1024, r() * 1024, 4 + r() * 26, 3 + r() * 14, r() * 3, 0, 7); g.fill(); }
+    for (let i = 0; i < 90; i++) { g.strokeStyle = `rgba(30,26,22,${0.2 + r() * 0.3})`; g.lineWidth = 1 + r() * 2; g.beginPath(); const x = r() * 1024, y = r() * 1024; g.moveTo(x, y); g.lineTo(x + r() * 60 - 30, y + r() * 60 - 30); g.stroke(); }
+    const n = lines.length, sz = o.size ?? lines.map((_, i) => (i === n - 1 ? 150 : 110)), gap = 30;
+    const tot = sz.reduce((a, b) => a + b, 0) + gap * (n - 1); let y = 512 - tot / 2;
+    g.textAlign = "center"; g.textBaseline = "middle";
+    lines.forEach((t, li) => {
+      g.font = `bold ${sz[li]}px DejaVu Serif, serif`; y += sz[li] / 2;
+      const w = g.measureText(t).width; let x = 512 - w / 2;
+      for (const ch of t) {
+        const cw = g.measureText(ch).width, a = (r() - 0.5) * 0.12, dy = (r() - 0.5) * 10;
+        g.save(); g.translate(x + cw / 2, y + dy); g.rotate(a);
+        g.fillStyle = lip; g.fillText(ch, 3, 4);               // lit lower lip of the groove
+        g.fillStyle = "#16120f"; g.fillText(ch, 0, 0);         // groove
+        g.fillStyle = "rgba(70,60,50,.9)"; g.fillText(ch, -2, -3);
+        g.restore(); x += cw;
+      }
+      y += sz[li] / 2 + gap;
+    });
+    if (o.underline !== false) {
+      g.strokeStyle = "#16120f"; g.lineWidth = 7; g.beginPath(); g.moveTo(330, y + 10); g.lineTo(700, y + 5); g.stroke();
+      g.strokeStyle = lip; g.lineWidth = 3; g.beginPath(); g.moveTo(332, y + 17); g.lineTo(702, y + 12); g.stroke();
+    }
+  });

@@ -25,6 +25,16 @@ The viewer must understand the premise before any joke can work. Early on, insid
 
 Each piece of context changes the danger, a decision or how the viewer reads the situation: a name and a date alone are not enough to earn a sentence of their own. Show the situation (each place or contrast gets its own image), and state the plan in one simple sentence. A witty line whose meaning depends on knowing the plan comes after the plan. Reject a pun or period quotation in the setup when a first-time viewer would have to work it out (on the Tudor film, Gavri cut "a slippery speculation" for this reason). If the ending callback relies on a phrase, plant that phrase clearly here.
 
+### Thread check (Gavri, 2026-11-08, Fram script)
+
+Write the film as one chain and check that each sentence follows from the one before with "so", "but" or "then": goal -> plan -> problem -> solution -> big moment -> why -> result -> payoff. A sentence that fits none of these links is a detour: cut it or turn it into a link.
+- Give the conclusion, not the evidence for it. A proof the viewer has to decode (the Fram draft: trousers from a wreck found on the far side of the Arctic, to show that the ice drifts) is cut, and the conclusion is said plainly ("The Arctic ice slowly drifts across the top of the world.").
+- At most one flashback in the setup. Two in a row (an 1881 wreck, then what was found in 1884) bury the plan.
+- The goal and the plan are said by about 10 s, before any backstory.
+- One doubter is enough. Cut a quotation that needs a condition or an explanation to be understood.
+- A character who arrives late is introduced with their role in the same sentence ("explorer Roald Amundsen").
+- Before the voice, ask Codex to read the script as a first-time viewer and point out every sentence that slows the thread.
+
 ## Comedy plan (fill in SCRIPT.md before writing the script)
 
 Copy this block into `SCRIPT.md`:

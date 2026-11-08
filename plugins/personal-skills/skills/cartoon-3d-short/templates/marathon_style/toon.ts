@@ -477,12 +477,14 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
   kid: { a: 112, torso: 0.85, legs: 1.0, tw: 0.72 },
 };
 
-export type Pose = "armsUp" | "shrug" | "crossed" | "point" | "hips" | "nose" | "cheer" | "offer" | "grip" | "lift";
+export type Pose = "armsUp" | "shrug" | "crossed" | "point" | "hips" | "nose" | "cheer" | "offer" | "grip" | "lift" | "cheek" | "temple" | "thumb" | "belly";
 export type FrontOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall"; look?: number; blink?: boolean | number; lift?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
   /** body acting (V4): pose blended in by poseK 0..1 from the hanging arms; gaze = vertical eye direction */
   pose?: Pose; poseK?: number; gaze?: number;
+  /** pose "temple": phase of the cuckoo swirl, in radians (e.g. f * 0.3) */
+  swirl?: number;
   /** knees giving way 0..1 */
   sag?: number;
   /** pose "grip": how far below shoulder level the hand lands, in head heights */
@@ -571,7 +573,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // rifle at the order: butt by the right hip, held by the hanging right hand, muzzle past the crown
   const R0: P2 = [300 + 47 * u, torsoBot + 0.12 * HH], R1: P2 = [300 + 64 * u, crown - 0.32 * HH];
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
-  type Arm = { pts: [P2, P2, P2]; front: boolean };
+  type Arm = { pts: [P2, P2, P2]; front: boolean; finger?: boolean; thumb?: boolean; swirl?: boolean };
   const arms: Arm[] = [];
   if (mode === "sit" && reachK > 0) { const S = sh(1), Hn: [P2, P2, P2] = [S, [tcx + 1.1 * T.a + 6 * u, S[1] + 0.4 * HH], [tcx + 1.2 * T.a + 10 * u, torsoBot + 0.04 * HH]]; arms.push({ pts: [sh(-1), [tcx - (1.1 * T.a + 6 * u), sh(-1)[1] + 0.4 * HH], [tcx - (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false }); arms.push({ pts: [S, lerp2(Hn[1], [tcx + 1.15 * T.a + 14 * u, S[1] + 0.08 * HH], reachK), lerp2(Hn[2], [tcx + 1.3 * T.a + 30 * u, S[1] + 0.05 * HH], reachK)], front: false }); }
   else if (mode === "sit" && wave !== undefined) { const S = sh(1); arms.push({ pts: [sh(-1), [tcx - (1.1 * T.a + 6 * u), sh(-1)[1] + 0.4 * HH], [tcx - (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false }); arms.push({ pts: [S, [tcx + 1.1 * T.a + 10 * u + 3 * u * wave, S[1] - 0.22 * HH], [tcx + 1.18 * T.a + 16 * u + 12 * u * wave, S[1] - 0.6 * HH]], front: false }); }
@@ -594,8 +596,14 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         case "grip": if (side > 0) { E = [tcx + 1.15 * T.a + 14 * u, S[1] + 0.22 * HH + gripY * HH * 0.5]; Hd = [tcx + 1.5 * T.a + 44 * u, S[1] + 0.03 * HH + gripY * HH]; } else { E = Hn[1]; Hd = Hn[2]; } break; // a hand on someone's shoulder
         case "offer": if (side > 0) { E = [tcx + 1.2 * T.a + 10 * u, S[1] + 0.35 * HH]; Hd = [tcx + 1.25 * T.a + 34 * u, S[1] + 0.62 * HH]; } else { E = Hn[1]; Hd = Hn[2]; } break; // holding something out, low
         case "nose": if (side > 0) { E = [tcx + 1.05 * T.a + 6 * u, S[1] - 0.05 * HH]; Hd = [tcx + 0.1 * T.a, chin - 0.32 * HH]; front = true; } else { E = Hn[1]; Hd = Hn[2]; } break; // pinching his nose
+        // one-handed gestures (right arm), the left arm hangs
+        case "cheek": if (side > 0) { E = [tcx + 1.1 * T.a + 16 * u, S[1] + 0.05 * HH]; Hd = [300 + H.a + 2 * u, hc + 0.25 * H.b]; } else { E = Hn[1]; Hd = Hn[2]; } break; // hand on the cheek: embarrassed, dreamy, "oh no"
+        case "temple": if (side > 0) { E = [tcx + 1.1 * T.a + 26 * u, S[1] + 0.05 * HH]; Hd = [300 + H.a + 16 * u, hc - 0.1 * HH]; } else { E = Hn[1]; Hd = Hn[2]; } break; // finger at the temple: "he's crazy" (+ swirl)
+        case "thumb": if (side > 0) { E = [tcx + 1.1 * T.a + 20 * u, S[1] + 0.12 * HH]; Hd = [tcx + 1.1 * T.a + 44 * u, S[1] - 0.12 * HH]; } else { E = Hn[1]; Hd = Hn[2]; } break; // thumbs up
+        case "belly": E = [tcx + sd * (1.1 * T.a + 8 * u), S[1] + 0.45 * HH]; Hd = [tcx + sd * 0.25 * T.a, torsoBot - 0.35 * HH]; front = true; break; // both hands on the belly: sick, full, laughing
       }
-      arms.push({ pts: [S, lerp2(Hn[1], E!, k), lerp2(Hn[2], Hd!, k)], front: front && k > 0.5 });
+      const g = side > 0 && k > 0.6;
+      arms.push({ pts: [S, lerp2(Hn[1], E!, k), lerp2(Hn[2], Hd!, k)], front: front && k > 0.5, finger: g && (pose === "point" || pose === "temple"), thumb: g && pose === "thumb", swirl: g && pose === "temple" });
     }
   } else {
     arms.push({ pts: prop === "shako" ? hang(-1, 0) : hang(-1, -sw), front: false });
@@ -627,7 +635,13 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       arms.push({ pts: [S, [tcx + 1.1 * T.a + 8 * u, S[1] - 0.2 * HH], [tcx + 1.1 * T.a + 12 * u, S[1] - 0.62 * HH]], front: true });
     } else arms.push({ pts: hang(1, sw), front: false });
   }
-  const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], 5.5 * u); };
+  const drawArm = (a: Arm) => {
+    p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol);
+    const [hx, hy] = a.pts[2];
+    p.dot(hx, hy, 5.5 * u);
+    if (a.finger) { const dx = hx - a.pts[1][0], dy = hy - a.pts[1][1], l = Math.hypot(dx, dy) || 1; p.stroke([[hx, hy], [hx + dx / l * 14 * u, hy + dy / l * 14 * u]], 2.6 * u); } // index finger along the forearm
+    if (a.thumb) p.stroke([[hx, hy], [hx + Math.sign(hx - tcx) * 6 * u, hy - 12 * u]], 2.6 * u);
+  };
   // behind the body: rifle, sword, arms
   if (rifle) {
     p.band([R0, R1], "#7a4b2a", 5 * u, 1.5 * u, "round");
@@ -774,6 +788,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   } else faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
   p.rot = null;
+  const sa = arms.find((a) => a.swirl);
+  if (sa && !back) { // "cuckoo" swirl by the temple; animate it with opts.swirl (phase in radians)
+    const [hx, hy] = sa.pts[2], ph = opts.swirl ?? 0, pts: P2[] = [];
+    for (let i = 0; i < 40; i++) { const t = i / 40 * Math.PI * 4 + ph, r = (4 + i * 0.7) * u; pts.push([hx + Math.cos(t) * r, hy - 40 * u + Math.sin(t) * r]); }
+    p.stroke(pts, 3 * u, WHITE); p.stroke(pts, 1.4 * u, INK);
+  }
   if (opts.sip && !back) drawSip(p, opts.sip, 300 + 8 * u * facing, hc + 20 * u, u, opts.sipAng ?? 110, opts.sipK ?? 1, opts.sipOut ?? 0);
 };
 /** a held vial / bottle that pivots about the holder's hand B: upright at k 0, at k 1 tipped by ang degrees with its neck on the mouth (mx, my).

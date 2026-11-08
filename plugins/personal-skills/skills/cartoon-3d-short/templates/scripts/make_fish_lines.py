@@ -9,7 +9,7 @@ FADE = int(0.006 * F.SR)
 def one(i, speed, text, a):
     base = os.path.join(a.out, "lines", f"{i:02d}")
     if os.path.exists(base + ".pcm"): return open(base + ".pcm", "rb").read(), json.load(open(base + ".json"))
-    o = types.SimpleNamespace(voice=a.voice, model=a.model, speed=speed, temperature=a.temperature, top_p=0.7, language="en")
+    o = types.SimpleNamespace(voice=a.voice, model=a.model, speed=speed, temperature=a.temperature, top_p=a.top_p, language="en")
     for t in range(5):
         try:
             pcm, segs = F.synth(text, o)
@@ -20,7 +20,7 @@ def one(i, speed, text, a):
     else: sys.exit(f"line {i} failed")
     open(base + ".pcm", "wb").write(pcm); json.dump(segs, open(base + ".json", "w")); return pcm, segs
 if __name__ == "__main__":
-    p = argparse.ArgumentParser(); p.add_argument("lines"); p.add_argument("out"); p.add_argument("--voice", required=True); p.add_argument("--model", default="s2.1-pro-free"); p.add_argument("--temperature", type=float, default=0.85); p.add_argument("--tempo", type=float, default=1.0); p.add_argument("--gap-scale", type=float, default=1.0); p.add_argument("--dest", default=None)
+    p = argparse.ArgumentParser(); p.add_argument("lines"); p.add_argument("out"); p.add_argument("--voice", required=True); p.add_argument("--model", default="s2.1-pro-free"); p.add_argument("--temperature", type=float, default=0.85); p.add_argument("--top-p", dest="top_p", type=float, default=0.7); p.add_argument("--tempo", type=float, default=1.0); p.add_argument("--gap-scale", type=float, default=1.0); p.add_argument("--dest", default=None)
     a = p.parse_args(); os.makedirs(os.path.join(a.out, "lines"), exist_ok=True)
     L = [l.rstrip("\n").split("\t") for l in open(a.lines) if l.strip()]
     with cf.ThreadPoolExecutor(4) as ex: res = list(ex.map(lambda kv: one(kv[0], float(kv[1][0]), kv[1][2], a), enumerate(L)))
