@@ -357,22 +357,22 @@
       ],
       "source": {
         "url": "https://github.com/gaviash/gavri-plugins",
-        "ref": "7ce86a0ac17c6cc5433d14c6338a1e2a6fa95801",
+        "ref": "b3d8163fab35c0802ec67e56cec34d7a08be8787",
         "paths": [
           "plugins/personal-skills/skills/cartoon-3d-short"
         ],
-        "version": "1.8.0",
+        "version": "1.10.0",
         "license": "MIT"
       },
       "install": [
-        "python \"<SKILL_INSTALLER>\" --repo gaviash/gavri-plugins --ref 7ce86a0ac17c6cc5433d14c6338a1e2a6fa95801 --path plugins/personal-skills/skills/cartoon-3d-short --dest \"<CODEX_SKILLS>\""
+        "python \"<SKILL_INSTALLER>\" --repo gaviash/gavri-plugins --ref b3d8163fab35c0802ec67e56cec34d7a08be8787 --path plugins/personal-skills/skills/cartoon-3d-short --dest \"<CODEX_SKILLS>\""
       ],
       "verify": "Check the complete skill folder in <CODEX_SKILLS>/cartoon-3d-short, including references, templates and templates/scripts; then install what its DEPENDENCIES.md lists.",
       "requires": [
         "node",
         "python"
       ],
-      "note": "Personal fork of mromidev/claude-animated-shorts kept on the claude branch of this private repo (needs repo access). v1.7.0 aligns the style on 26 reference films (reveal camera, moving crossfades, local lights, templates/marathon_style). The Remotion project, Kenney models and Fish Audio key are not included."
+      "note": "Personal fork of mromidev/claude-animated-shorts kept on the claude branch of this private repo (needs repo access). v1.7.0 aligns the style on 26 reference films (reveal camera, moving crossfades, local lights, templates/marathon_style). v1.10.0 (2026-11-10) adds the rules of 2026-11-09/10 (dynamic storyteller voice, visual hook, coloured keywords, premium exteriors, short cut sentences, one Drive folder per film), references ERRORS.md and LEGACY.md, review templates and the scripts alive.py, check_film.py, film_manifest.py, key_frames.py. The Remotion project, Kenney models and Fish Audio key are not included."
     },
     {
       "id": "rea",
@@ -734,5 +734,5 @@
     "Humanizer is exposed from both personal skills and a workspace plugin in this session; install one copy.",
     "Watch is exposed from both its Git marketplace and a workspace plugin; install one copy."
   ],
-  "updated_at": "2026-11-08"
+  "updated_at": "2026-11-10"
 }
