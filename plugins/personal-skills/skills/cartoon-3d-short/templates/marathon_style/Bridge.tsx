@@ -18,7 +18,7 @@ import { InkPass, noInkFallback } from "./ink";
 import { LensBlur, GrainEffect } from "./lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { Kit } from "./build";
-import { OUT_TOTAL, SHOTS, layersAt, dofAt } from "./story";
+import { OUT_TOTAL, SHOTS, layersAt, dofAt, flashAt } from "./story";
 
 export const BRIDGE_FRAMES = OUT_TOTAL;
 
@@ -110,6 +110,7 @@ export const BridgeShort: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#cfe3f2" }}>
       {layers.map((l, i) => <ShotView key={i ? "over" : "base"} id={l.id} kit={kit} alpha={l.alpha} lf={l.lf} />)}
+      {(SHOTS[layers[0].id - 1].light as string) === "storm" && flashAt(f) > 0 ? <AbsoluteFill style={{ background: "#dfe8ff", opacity: 0.45 * flashAt(f), mixBlendMode: "screen" }} /> : null /* lightning */}
     </AbsoluteFill>
   );
 };

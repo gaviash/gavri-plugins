@@ -95,7 +95,7 @@ const off = (p: V3, x: number, y: number, z: number): V3 => [p[0] + x, p[1] + y,
 const chain = (P: [V3, V3, number][], S: [number, number][], push = 0.0012) => (u: number): Cam => {
   let pos = P[0][0], look = P[0][1], fov = P[0][2];
   S.forEach(([s, d], j) => { const k = glide((u - s) / d); if (k > 0) { pos = mx(pos, P[j + 1][0], k); look = mx(look, P[j + 1][1], k); fov = fov + (P[j + 1][2] - fov) * k; } });
-  const ls = S[S.length - 1], a = Math.max(0, u - ls[0] - ls[1]) * push;
+  const ls = S[S.length - 1], a = Math.max(0, u - ls[0] - ls[1]) * push + Math.min(Math.max(0, u), S[0][0]) * push * 0.8; // never still: also push while waiting for the first move
   return { pos: mx(pos, look, a), look, fov, roll: 0 };
 };
 // the punch-in on the vial lands one word after the shot's start
@@ -152,8 +152,16 @@ export const kickAt = (id: number, u: number) => {
 };
 // the reference keeps people smaller in the frame, with the place around them: most shots sit this much further back
 const BACK = 1.42, CLOSE = new Set([53, 4, 5, 6, 20, 21, 24, 25, 27, 47, 48, 23, 26, 31, 51, 52, 39, 41, 49, 70, 71, 72, 37, 50]); // inserts and the close-ups that carry a gag stay where they are
+/** full-frame card inserts (no orbit: they push and drift instead) */
+const CARDS = new Set<number>([]);
+/** never still: every 3D shot slowly orbits its subject, about 7 degrees over the shot (centred on mid-shot), alternating direction */
+const orbit = (c: Cam, base: number, u: number, d: number, amt = 0.12): Cam => {
+  if (CARDS.has(base)) return c;
+  const ang = (base % 2 ? 1 : -1) * amt * (u / Math.max(30, d) - 0.5), dx = c.pos[0] - c.look[0], dz = c.pos[2] - c.look[2];
+  return { ...c, pos: [c.look[0] + dx * Math.cos(ang) - dz * Math.sin(ang), c.pos[1], c.look[2] + dx * Math.sin(ang) + dz * Math.cos(ang)] };
+};
 export const camAt = (id: number, f: number): Cam => {
-  const s = S(id), u = f - s.a, c0 = CAMS[s.base](u, Math.max(1, s.b - s.a)), a = kickAt(id, u);
+  const s = S(id), u = f - s.a, c0 = orbit(CAMS[s.base](u, Math.max(1, s.b - s.a)), s.base, u, s.b - s.a), a = kickAt(id, u);
   const k = CLOSE.has(s.base) ? 1 : BACK, c = { ...c0, pos: [c0.look[0] + (c0.pos[0] - c0.look[0]) * k, c0.look[1] + (c0.pos[1] - c0.look[1]) * k, c0.look[2] + (c0.pos[2] - c0.look[2]) * k] as V3 };
   if (!a) return c;
   return { ...c, look: [c.look[0], c.look[1] + 0.02 * a, c.look[2]], roll: c.roll + a * 0.005 };
@@ -175,6 +183,26 @@ export const dofAt = (id: number) => { const s = S(id), fn = FOCUS[s.base]; retu
 export type Loc = { p: V3; c: V3; r: number };
 const DESK_LAMP: Loc = { p: [DESK[0] + 0.72, 1.34, DESK[2] - 0.15], c: [3.6, 2.0, 0.78], r: 7.5 };
 const DESK_WINDOW: Loc = { p: [DESK[0], 2.3, DESK[2] + 2.4], c: [0.32, 0.55, 1.35], r: 4.5 };
-export const localsAt = (base: number): Loc[] => (base === 38 || base === 39 || base === 40 || base === 41 ? [DESK_LAMP, DESK_WINDOW] : []);
+/** storm lightning: 1 on the flash frame, .5 on the next, 0 otherwise; about one flash every 34 frames, jittered.
+ *  Bridge.tsx lays a brief blue-white screen veil on storm shots (the toon shader ignores the hemisphere light). */
+export const flashAt = (f: number) => { const k = Math.floor(f / 34), st = Math.floor((Math.sin(k * 91.7) * 0.5 + 0.5) * 24), p = f % 34; return p === st ? 1 : p === st + 1 ? 0.5 : 0; };
+/** a living flame or bulb: multiply a light colour by flick(u, i, 0.04-0.08); lights on a moving object add its offset to p */
+export const flick = (u: number, i: number, k: number) => 1 + k * (0.6 * Math.sin(u * 0.9 + i * 2.1) + 0.4 * Math.sin(u * 2.7 + i));
+export const localsAt = (base: number, u = 0): Loc[] => (base === 38 || base === 39 || base === 40 || base === 41 ? [{ ...DESK_LAMP, c: DESK_LAMP.c.map((v) => v * flick(u, 0, 0.04)) as V3 }, DESK_WINDOW] : []);
+
+/** items appearing in a cascade (numbers lighting up, coins popping on a map): appearance 0..1 of item i of a cascade
+ *  starting at frame u0, one item every `gap` frames (2-3), each popping in over `dur` frames */
+export const cascade = (u: number, u0: number, i: number, gap = 2.5, dur = 5) => Math.min(1, Math.max(0, (u - u0 - i * gap) / dur));
+
+/** camera on the words: path position 0..1 at time t, reaching key i of the path exactly at beat time T[i]
+ *  (T from words.json: the word that names the subject). Monotone cubic, zero speed at the first and last key. */
+export const warpU = (T: number[], t: number) => {
+  const n = T.length; if (t <= T[0]) return 0; if (t >= T[n - 1]) return 1;
+  const sec: number[] = []; for (let i = 0; i < n - 1; i++) sec.push((1 / (n - 1)) / (T[i + 1] - T[i]));
+  const m = [0]; for (let i = 1; i < n - 1; i++) m.push((2 * sec[i - 1] * sec[i]) / (sec[i - 1] + sec[i])); m.push(0);
+  let i = 0; while (t > T[i + 1]) i++;
+  const h = T[i + 1] - T[i], x = (t - T[i]) / h, x2 = x * x, x3 = x2 * x;
+  return (2 * x3 - 3 * x2 + 1) * (i / (n - 1)) + (x3 - 2 * x2 + x) * h * m[i] + (-2 * x3 + 3 * x2) * ((i + 1) / (n - 1)) + (x3 - x2) * h * m[i + 1];
+};
 export const charAmb = (light: Light) => (light === "lamp" ? 0.5 : 1);
 

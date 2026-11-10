@@ -1428,3 +1428,47 @@ export const fxXray = (p: Pen, brake: number, nerve: number, pulse: number, lock
   else tag("MUSCLES: ALL ON", 150, 186, RED, 50, lock);
   if (lungs > 0) tag("BREATHING: BLOCKED", 100, 1160, HOT, 50, lungs);
 };
+
+/** soft radial halo for a verdict or a light (300 x 300 card, place it with soft: true): rgb 0-255, alpha a at the centre */
+export const fxHalo = (p: Pen, rgb: [number, number, number], a: number) => {
+  const g = p.g, c = `${rgb[0]},${rgb[1]},${rgb[2]}`, r = g.createRadialGradient(150, 150, 0, 150, 150, 150);
+  r.addColorStop(0, `rgba(${c},${a})`); r.addColorStop(0.45, `rgba(${c},${a * 0.45})`); r.addColorStop(1, `rgba(${c},0)`);
+  g.fillStyle = r; g.fillRect(0, 0, 300, 300);
+};
+
+/** a light running along a path ("highlight inside the matter"): pts in card units, k 0..1 = how far the light has run.
+ *  Soft wide glow + bright core, with a hot head at the front. Draw it on the object's own card or an fx card above it. */
+/** a key line that stays alive once drawn (the yellow sides of Fram's cross-section): a glow pulsing under it and a white glint
+ *  running along it about once a second. pts in card units, already cut to how far the line is drawn; t = frame * 0.05.
+ *  The card must redraw every frame: put t in its cache key. */
+export const fxShine = (p: Pen, pts: [number, number][], t: number, col = "#ffd23f", rgb: [number, number, number] = [255, 214, 90], w = 12) => {
+  if (pts.length < 2) return;
+  const g = p.g, c = `${rgb[0]},${rgb[1]},${rgb[2]}`, pu = 0.8 + 0.2 * Math.sin(t * 9);
+  g.save(); g.lineCap = "round"; g.lineJoin = "round";
+  for (const [k, a] of [[5.3, 0.22], [3.3, 0.4], [2, 0.7]]) { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.strokeStyle = `rgba(${c},${a * pu})`; g.lineWidth = w * k; g.stroke(); }
+  g.restore(); p.line(pts, col, w);
+  const L: number[] = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const T = L[L.length - 1] * ((t * 0.6) % 1); let i = 1; while (i < pts.length - 1 && L[i] < T) i++;
+  const f = (T - L[i - 1]) / (L[i] - L[i - 1] || 1), gx = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, gy = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f, R = w * 4;
+  const r = g.createRadialGradient(gx, gy, 0, gx, gy, R); r.addColorStop(0, "rgba(255,255,240,0.95)"); r.addColorStop(1, `rgba(${c},0)`); g.fillStyle = r; g.fillRect(gx - R, gy - R, 2 * R, 2 * R);
+};
+
+export const fxTrail = (p: Pen, pts: [number, number][], k: number, rgb: [number, number, number] = [255, 214, 120]) => {
+  if (k <= 0 || pts.length < 2) return;
+  const g = p.g, c = `${rgb[0]},${rgb[1]},${rgb[2]}`, L: number[] = [0];
+  for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const end = L[L.length - 1] * Math.min(1, k); let hx = pts[0][0], hy = pts[0][1];
+  const path = () => { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) { if (L[i] <= end) { g.lineTo(pts[i][0], pts[i][1]); hx = pts[i][0]; hy = pts[i][1]; } else { const f = (end - L[i - 1]) / (L[i] - L[i - 1]); hx = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f; hy = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f; g.lineTo(hx, hy); break; } } };
+  g.save(); g.lineCap = "round"; g.lineJoin = "round";
+  for (const [w, a] of [[34, 0.18], [18, 0.35], [7, 0.95]] as [number, number][]) { path(); g.strokeStyle = `rgba(${c},${a})`; g.lineWidth = w; g.stroke(); }
+  const r = g.createRadialGradient(hx, hy, 0, hx, hy, 40); r.addColorStop(0, "rgba(255,255,240,0.95)"); r.addColorStop(1, `rgba(${c},0)`);
+  g.fillStyle = r; g.fillRect(hx - 40, hy - 40, 80, 80); g.restore();
+};
+
+/** a pencil that enters a map or a page (120 x 420 card, tip at the bottom centre). Move its card every frame along
+ *  key points timed on the words (tap: a small dip of the tip on each key); a camera looking +z flips screen x. */
+export const fxPencil = (p: Pen) => {
+  p.poly([[40, 20], [80, 20], [80, 330], [60, 405], [40, 330]], "#f2c23a", 7);
+  p.poly([[40, 330], [80, 330], [60, 405]], "#f3dcb0", 6); p.poly([[52, 375], [68, 375], [60, 405]], "#2a2230", 4);
+  p.poly([[40, 20], [80, 20], [80, 60], [40, 60]], "#d98c9a", 6); p.poly([[40, 60], [80, 60], [80, 78], [40, 78]], "#b8b8c0", 5);
+};

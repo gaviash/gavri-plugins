@@ -1,14 +1,26 @@
 #!/usr/bin/env python3
 """Voice built sentence by sentence: lines.tsv (speed <tab> silence after, in s <tab> text with cues) -> out/voice.wav + out/words.json + out/lines.json.
-Each sentence gets its own speed and silence; each is cached in out/lines/ so one bad sentence can be redone by deleting its files.
+Each sentence gets its own speed and silence; each is cached in out/lines/ with a signature of its text and settings: a changed line is generated again (the old take moves to lines/old/), and one bad sentence can be redone by deleting its files.
 Usage: make_fish_lines.py lines.tsv out --voice <id> [--temperature 0.85] [--tempo 1.09] [--gap-scale 0.78]
 --tempo and --gap-scale reshape a take you like without generating again: ffmpeg atempo keeps the pitch, and each generation differs, so a new take would lose it."""
-import argparse, array, concurrent.futures as cf, json, os, subprocess, sys, time, types, wave
+import argparse, array, concurrent.futures as cf, hashlib, json, os, subprocess, sys, time, types, wave
 import make_fish_voice as F
 FADE = int(0.006 * F.SR)
+def sig(text, speed, a):
+    """What a cached line was made from. A line is reused only when all of it is unchanged."""
+    k = json.dumps([text, speed, a.voice, a.model, a.temperature, a.top_p], ensure_ascii=False)
+    return hashlib.sha1(k.encode()).hexdigest()[:16]
 def one(i, speed, text, a):
-    base = os.path.join(a.out, "lines", f"{i:02d}")
-    if os.path.exists(base + ".pcm"): return open(base + ".pcm", "rb").read(), json.load(open(base + ".json"))
+    base = os.path.join(a.out, "lines", f"{i:02d}"); want = sig(text, speed, a)
+    if os.path.exists(base + ".pcm"):
+        have = open(base + ".sig").read().strip() if os.path.exists(base + ".sig") else None
+        if have in (want, None):
+            if have is None: print(f"line {i}: unsigned cache from an older run, reused as is (delete lines/{i:02d}.* to regenerate)", file=sys.stderr)
+            return open(base + ".pcm", "rb").read(), json.load(open(base + ".json"))
+        old = os.path.join(a.out, "lines", "old"); os.makedirs(old, exist_ok=True)  # keep the previous take, never delete a take
+        for ext in (".pcm", ".json", ".sig"):
+            if os.path.exists(base + ext): os.replace(base + ext, os.path.join(old, f"{i:02d}_{have}{ext}"))
+        print(f"line {i}: text or settings changed, generating again (old take kept in lines/old/)", file=sys.stderr)
     o = types.SimpleNamespace(voice=a.voice, model=a.model, speed=speed, temperature=a.temperature, top_p=a.top_p, language="en")
     for t in range(5):
         try:
@@ -18,7 +30,7 @@ def one(i, speed, text, a):
             print(f"line {i}: {e}", file=sys.stderr)
         time.sleep(4 * (t + 1))
     else: sys.exit(f"line {i} failed")
-    open(base + ".pcm", "wb").write(pcm); json.dump(segs, open(base + ".json", "w")); return pcm, segs
+    open(base + ".pcm", "wb").write(pcm); json.dump(segs, open(base + ".json", "w")); open(base + ".sig", "w").write(want); return pcm, segs
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("lines"); p.add_argument("out"); p.add_argument("--voice", required=True); p.add_argument("--model", default="s2.1-pro-free"); p.add_argument("--temperature", type=float, default=0.85); p.add_argument("--top-p", dest="top_p", type=float, default=0.7); p.add_argument("--tempo", type=float, default=1.0); p.add_argument("--gap-scale", type=float, default=1.0); p.add_argument("--dest", default=None)
     a = p.parse_args(); os.makedirs(os.path.join(a.out, "lines"), exist_ok=True)

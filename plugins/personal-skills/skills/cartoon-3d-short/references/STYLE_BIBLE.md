@@ -2,7 +2,7 @@
 Private study only. Videos: vids/ (720p, original EN audio), transcripts: tx/, per-video measurements: measure/summary.json,
 30 fps contact sheets: measure/<video>_sheets/ (each sheet = 2 s, 60 frames).
 
-These are observations of a private reference sample. Since 2026-11-07 the goal is to come as close as possible to this style with our own stories and characters: after the current user choices, this file wins over the other files of the skill. The later [motion report](reports/motion.md) corrects the early camera measurements below.
+These are measurements of a private reference sample, used to calibrate. Gavri's rules and the rules of the skill win over them (SKILL.md, "Which rule wins"). The [motion report](reports/motion.md) corrects the early camera measurements below.
 
 ## Update: 26 narrated films (2026-11-07)
 Measured against our marathon film; Codex and Claude looked at the sheets separately.
@@ -15,15 +15,15 @@ Measured against our marathon film; Codex and Claude looked at the sheets separa
 
 ## Format
 - Vertical 1080x1920, 30 fps, 31-78 s (median ~60 s), voice starts at frame 1-4 (no intro, no logo, no outro, no CTA).
-- Voice: one male narrator, fast and steady: 3.5-4.1 words/s (median 3.7), almost no pauses (word gaps >0.25 s total <1 s per video).
-- Loudness -14 LUFS integrated, LRA ~2.4 LU (heavily compressed). Music/SFX bed under voice only ~5-10 dB below speech.
+- Voice: one male narrator, fast: 3.5-4.1 words/s (median 3.7), almost no pauses (word gaps >0.25 s total <1 s per video).
+- Loudness -14 LUFS integrated, LRA ~2.4 LU (heavily compressed). Music/SFX bed under voice only ~5-10 dB below speech (our rule is quieter: music at least 24 LU under the voice).
 - Captions: one word (sometimes 2-3) at a time, white bold sans, thin black outline, lower-middle, hard swaps on each word.
   Production captions follow the current user brief; the reference format does not override it.
 
 ## Script formula (20/20 follow it)
 1. **Hook = paradox stated as fact, sentence 1, no setup.** Our rule (Gavri, 2026-11-08) is stricter: one punch under 3 s, one clause, never in two parts (see SKILL.md step 2). A person did something that sounds dumb/impossible with stakes,
    or "If you X, you'd Y", or "X is illegal, yet ...". ~10-16 words.
-2. **Setting in 1-2 lines**, present tense, concrete details (time of day, a named everyman, numbers).
+2. **Setting in 1-2 lines**, present tense, concrete details (time of day, numbers). The 7 latest films (2026-11-09) almost never name the hero: "he", "his rival".
 3. **Escalation, 3-6 beats**: others laugh / doubt / mock (short in-character dialogue lines), stakes climb.
    1-2 exaggeration jokes per video (claim vs reality, "so slow X, and X was ...").
 4. **Mystery beat**: a question or "Wait, ...?" (~1 per video).
@@ -40,7 +40,7 @@ Measured against our marathon film; Codex and Claude looked at the sheets separa
 - Characters receive scene light/shadow (they are lit, not pure emission), cast ground shadows.
 - Color stats (per video median): lum mean 0.43-0.54, lum std 0.21-0.29, p2 0.03-0.11 (deep darks), p98 0.9-1.0,
   saturation 0.38-0.65 (very saturated). Lighting changes with story beats (noon -> sunset -> night-blue for the explanation).
-- Every sentence is illustrated literally; props carry the joke (beers, frogs, milk cart).
+- Every sentence gets an image, and the best ones add what the voice does not say; props carry the joke (beers, frogs, milk cart).
 
 ## Camera / editing (measured)
 - **Hard cuts almost never**: 0-1 per video in 12/20 videos; most "cuts" detected are 4-frame flash effects.

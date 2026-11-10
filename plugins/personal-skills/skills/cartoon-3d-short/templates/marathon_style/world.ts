@@ -403,7 +403,7 @@ export class World {
     const sc = this.sun.shadow.camera;
     sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 20; sc.far = 480; sc.updateProjectionMatrix();
     this.sun.shadow.bias = L.bias; this.sun.shadow.normalBias = L.normalBias * (Rr / 12);
-    { const loc = localsAt(s.base); for (let i = 0; i < 3; i++) { const l = loc[i]; LOC.uLocR.value[i] = l ? l.r : 0; if (l) { LOC.uLocPos.value[i].set(...l.p).applyMatrix4(cam.matrixWorldInverse); LOC.uLocCol.value[i].set(...l.c); } } LOC.uCharAmb.value = charAmb(s.light); }
+    { const loc = localsAt(s.base, u); for (let i = 0; i < 3; i++) { const l = loc[i]; LOC.uLocR.value[i] = l ? l.r : 0; if (l) { LOC.uLocPos.value[i].set(...l.p).applyMatrix4(cam.matrixWorldInverse); LOC.uLocCol.value[i].set(...l.c); } } LOC.uCharAmb.value = charAmb(s.light); }
     TONE.uLitCol.value.set(...L.lit); TONE.uShadeCol.value.set(...L.shade); TONE.uShadeLift.value.set(...L.lift);
     TONE.uLambert.value = L.lambert; TONE.uSideK.value = L.sideK; TONE.uTerm.value = L.term; TONE.uBounce.value.set(...K.bounce); TONE.uSat.value = K.sat;
     CHAR.uCharTint.value.set(...L.charTint); CHAR.uCharShade.value = L.charShade; CHAR.uGrad.value = L.charGrad;
@@ -455,6 +455,7 @@ export class World {
       a.mesh.rotation.set(0, p.yaw ?? Math.atan2(cam.position.x - p.x, cam.position.z - p.z), p.roll ?? 0);
       a.mesh.scale.set(p.mirror ? -sc2 : sc2, sc2, sc2);
       a.mesh.castShadow = L.actorShadow;
+      (a.mat.userData.fx as { value: THREE.Vector4 }).value.set(...(p.tint ?? [1, 1, 1, 0]));
       used.push(a);
     }
     for (let i = ai; i < this.actors.length; i++) this.actors[i].mesh.visible = false;

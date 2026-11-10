@@ -1,14 +1,14 @@
-# Story, comedy and visual staging
+# Story, comedy and acting
 
-Read before scripting, blocking shots, and reviewing animation, with [DENSITY.md](DENSITY.md) for shot count, action, sets and light. These are decision criteria for new stories, derived from reviewing actual renders. The bridge and whale are examples, not required plots, props, durations or camera paths. Current user choices govern captions, voice, output size and audio levels.
+Read before writing the script and when staging the acting. Picture, camera, effects and review are in [DENSITY.md](DENSITY.md). Past films (bridge, whale, marathon, Fram) are examples, not plots to copy.
 
 ## Story and pacing
 
 - Establish the surprising problem and what the viewer wants to discover. Keep context that makes a later decision, consequence or joke understandable; condense information that merely postpones it.
 - Track the human thread: whose goal or warning matters, what they expect, and how the consequence affects them. Make the identity link explicit when a person returns after several shots.
 - Mark each beat's new information and payoff before choosing its length. A setup should lead to a visible change. A diagram, analogy and replay should each add something; combine or shorten repeated explanations.
-- Every film runs about 65 s, about 220 to 250 words, in almost continuous speech. Check clarity by ear. A fixed time for the final payoff or a mandatory catchphrase would overfit one film.
-- Hold one question from the first sentence to the last: at any sentence, the viewer can say what they want to find out. A list of events after the result has been announced does not hold it, so add a contradiction, a choice or an explanation.
+- Length and word count: SKILL.md step 2. No fixed time for the payoff, no mandatory catchphrase.
+- Hold one question from the first sentence to the last: at any sentence, the viewer can say what they want to find out. A list of events after the result has been announced does not hold it, so add a contradiction, a choice or an explanation. An answer may hand over to a new question only when that question is its direct consequence, with the same hero and object ("he cracked the code; what will he do with it?").
 - Build towards one payoff in the last section. It answers the question or re-reads something planted earlier, and it can be quiet. A factual epilogue should support it. Avoid repeatedly restarting the conclusion: one film, one ending.
 - Plant the end from the start. A last surprise that arrives as new information reconfigures less than one the viewer has already seen without understanding it.
 - Let the image add what the voice cannot: a clue, a proof, a contradiction or a consequence. Illustrating the noun on the word is only the minimum.
@@ -41,16 +41,27 @@ Copy this block into `SCRIPT.md`:
 
 ```
 Mode (true story, invented story, "Imagine you're...", absurd science or lunar; for the last two, add the ABSURD.md block):
+Visual hook (frame 1: who does what in close-up / the effect on the hook's strong word / the witness's astonishment and when):
 Contradiction:
 The question the viewer keeps until the end:
 What the viewer sees early without understanding it, and when it is understood:
 Who doubts, mocks or misreads the plan, and how they are proved wrong:
+The doubter's direct line(s), 1 or 2, short, in quotes (true story: anonymous-line rule below):
+The moment the doubters seem right (first try fails, hero thrown out, nothing happens), before the reversal:
 Everyday analogy for the explanation (something the viewer has lived):
+What is still unresolved while the explanation plays (a danger, a race, a bet still open):
 Where the viewer is spoken to directly ("you", "imagine", "think about the last time"):
 Progression (one problem): first anomaly / attempted fix / more embarrassing consequence / reversal
+One story check: after the first resolution, no new hero, goal or episode starts (if the facts have two, pick one or plant the second from the start):
 Payoff in the last section (answers the question or re-reads something planted; it can be quiet):
+What the ending re-reads (something the viewer has seen, now with another meaning: the flaw becomes the solution):
+Last line people will argue about in the comments (an obvious word left unsaid, or a claim they want to complete or correct; never an invented fact):
+Concrete exaggeration (at least one, specific to this story):
+Hero named or anonymous (name only if it carries the payoff):
 Comic moments: one line each, with the device used
 ```
+
+Every field gets an answer. "None" is an answer only for the doubter's line, the direct address and the "seem right" moment, with the reason.
 
 ## Comic progression
 
@@ -71,13 +82,42 @@ Useful devices (examples from our scripts where one exists):
 
 How to write them:
 - Use concrete details. Short sentences for a punch, longer ones when they link a cause to its effect.
-- The narrator speaks to the viewer several times a film: the median reference film says "you" or "your" 4 times.
+- The narrator may speak to the viewer ("you", "imagine"): it helps, but it is not a quota.
 - Put the word that flips the meaning last: "They picked Exploding Whale Memorial Park."
 - After the punchline, move on to new information. The next line never explains the joke.
 
+## Script recipes (2026-11-09, from the reference's 7 latest films and two competing kits)
+
+One recipe among others, useful for a true story where someone was doubted:
+
+| Beat | What happens |
+|---|---|
+| 1. Strange action | The hook: the action, no context |
+| 2. Stakes | Why it matters, with one number |
+| 3. Clue | What the hero noticed that others did not |
+| 4. Doubt | People laugh, are insulted, ban or ignore it; one short direct line |
+| 5. They seem right | The first try fails or nothing happens; the hero loses something |
+| 6. Proof | The result or disaster that shows the hero was right |
+| 7. Why | "You see..." plus an everyday analogy, while a consequence is still pending |
+| 8. Last line | Re-reads something seen earlier, or leaves people arguing in the comments |
+
+Beat 5 makes the reversal land: give the doubters a real point first. Check that the doubt really happened: many "everyone laughed" stories are myths; write "doubted" or "ignored" when it was milder. Other constructions stay valid (a mystery the ending solves, an early disaster and its absurd consequences). No beat is tied to a shot number or a fixed second.
+
+Reusable sentence patterns (fill them with the story's own facts; never copy a reference line):
+- Strange action: "He [did the opposite of what the object is for]."
+- Constraint before context: "[He needs X], but [the only way] does [Y]."
+- Cause and effect in one sentence: "So [he tries A], which [solves B] and [creates C]."
+- Confidence contradicted: "[The expert approves it] while [the picture shows it failing]."
+- A rule with its limit: "It works every time, as long as [the condition nobody watches]."
+- Familiar analogy: "Ever [familiar action]? Now make [one thing] much worse."
+- Explanation inside the action: "That [small detail] is why [the pending consequence] hasn't happened yet."
+- Curiosity relay: "He had solved [the first problem]. Using the answer would be harder."
+- Ending that re-reads: "By morning, [the supposed flaw] was the only thing that had worked."
+- Concrete exaggeration: "[It lost a race to X], and [X was the slow one]."
+
 ## Story modes and truth
 
-- **True story:** events, dates, numbers, mechanisms and what real people said or did are documented and sourced in `SCRIPT.md`. Humour comes from the wording, comparisons and visual play. Never invent an event or a historical quotation to make a joke.
+- **True story:** events, dates, numbers, mechanisms and what real people said or did are documented and sourced in `SCRIPT.md`. Humour comes from the wording, comparisons and visual play. Never invent an event or a historical quotation to make a joke. Good shapes: someone doubted then proved right; an old practice that looks silly but works; a famous person's strange habit and the science behind it.
 - **Invented story:** characters and events are free. Keep it recognisable as a tale: no real person, no precise date or place that presents it as history, and no "this really happened".
 - **"Imagine you're...":** the viewer is the protagonist, and the opening line announces the hypothetical. Characters and events are free.
 - In invented and "Imagine you're..." films, characters may speak freely, and any mechanism the film claims is how things work is real and sourced.
@@ -104,23 +144,18 @@ Rewrite or cut a moment whose answers are unclear. Then check the whole script: 
 
 ## Comedy and acting
 
-- Give a gag a readable expectation, change, reaction and aftermath. A character's goal, gaze and pose establish the expectation; the consequence supplies the change. Leave enough time for recognition without imposing the same pause on every gag.
-- Stage acting through gaze, head, shoulders, hands and weight shifts. Expression swaps and blinks support the performance. Give observers different reactions according to what they see and understand; constant crowd bouncing dilutes the important action.
-- For physical actions, show preparation, contact, result and reaction in causal order. Compression may be stylized, but the contact must remain legible. Example: show a foot lifting and pressing a packet before the liquid travels upward.
-- For contrasts of quantity or scale, establish the baseline before revealing the excess. Use accumulation, a shared scale or a wider reveal so the image makes the comparison clear.
-- Set the impact, trajectory and reaction against the relevant words and sound cues. Anticipation may lead a spoken cue; a reaction follows the event the character perceives. Do not apply one frame offset to every action.
-- Review gags muted for visible causality, then with narration for timing. Voice-dependent wordplay still needs a visible setup and aftermath; it need not become understandable entirely without speech.
-
-## Camera and composition
-
-- Choose the framing from the information needed at that instant: location and scale, gesture and contact, or facial reaction. Check the subject's silhouette and the decisive action at phone size before adding a camera move.
-- Keep the acting hands, contact point and target readable. Leave space along a gaze or incoming trajectory. Crop empty sky or ground when it has no staging purpose; foreground props and depth blur must not conceal the action.
-- For a long prop in portrait, consider a three-quarter or lengthwise view. Use a broadside view when its comparison or silhouette remains readable; moving far away solely to fit everything can make the action too small.
-- Move the camera to reveal information, transfer attention, follow a trajectory or emphasize a consequence. A move starts on one meaningful image and lands on a different one: a change of size alone of the same subject in the same composition is not a reveal. Then ease to a very slow push-in while the viewer reads the gesture, diagram or reaction. A purposeful hold is valid when something small keeps moving.
-- Compose in depth: vanishing lines, a recognisable object in the foreground, people at different distances. Avoid stacking actor, fence, hill and sky parallel to the screen, and avoid lining characters up facing the lens.
-- Calibrate travel, easing and shake to the distance and the event. Reference speeds are calibration examples. Camera movement cannot replace an absent gesture or a missing physical cause.
-- Preserve screen direction and spatial relationships across shots. Use a cut, object-following move or transition appropriate to the relationship; a dissolve must not hide the contact or merge two incompatible actions.
-- Reserve space for the actual subtitle style and destination interface. Check the exported frame with captions: they must not cover the key gesture, prop or diagram. A template y coordinate is only a starting point.
+- A gag needs a readable expectation, a change, a reaction and an aftermath. The goal, gaze and pose set the expectation; the consequence brings the change.
+- Physical actions in causal order: preparation, contact, result, reaction. Example: the foot lifts (11 f), stomps (4 f), the packet flattens, the jet shoots, he looks at his leg; only then the arrows.
+- Body acting on the 2D cards (`FrontOpts.pose` + `poseK` blend + `gaze` in `templates/whale/toon.ts`): armsUp, shrug, crossed, hips, point, nose, cheer; one-hand gestures in `templates/marathon_style/toon.ts`: `cheek`, `temple` (+ swirl), `thumb`, `belly`. Always: anticipation (4-6 f, lean back with `tilt`), action, hold, reaction (look at the damage with `look`, then the lens). Eyes follow what matters.
+- Observers react differently according to what they see. Constant crowd bouncing dilutes the action.
+- For a contrast of quantity or scale, show the normal amount first, then the excess.
+- Play every joke in the picture, not only in the narration: a gesture, a reveal (cases popping in one by one), a callback, an insert, then back to the deadpan face.
+- Make the personal thread explicit ("The man who warned them? A piece of whale landed on his brand-new Oldsmobile.").
+- One impact treatment per kind: blast = star + flat shock ring + smoke; metal = jagged star + bolts (`fxCrash`) + a 3-beat crush (cave 3 f, bounce to 9 f, settle); flesh = soft lumps that wobble and squash 6 f on landing, plus drops (`fxDrops`).
+- Peak the big motion on its word (`liftAt` in the whale: the lift peaks on "up"). Anticipation may lead the word; a reaction follows the event the character sees.
+- Period: dress the cast and the town for the year.
+- Aged surfaces only where age is a story beat: `mossOver(tex, 0.3-0.5)`, `rottenHD()`, `carvedHD()` in `templates/marathon_style/paint.ts`.
+- Review gags muted for causality, then with the narration for timing.
 
 ## Contacts, groups and repeated scenes (marathon full pass, 2026-11-08)
 
@@ -140,18 +175,3 @@ These moved the marathon from 6.5 to above 7.4 in Codex's grading. The scores st
 - A gesture toward an object must land on it: move the object under the hand, then bring the hand down to it (`grip` with a large `gripY`), and hold the contact.
 - A global camera distance factor (`BACK`) helps the first pass. Then frame each shot for its own information, and add the shot to `CLOSE`.
 
-## Motion design and graphic identity
-
-- Give graphic motion a narrative job: show quantity, direction, distance, a comparison, or a change of state. Distribute it where the story needs it, including setups and payoffs.
-- In explanations, establish the relevant physical action before overlaying its abstraction. Make every arrow's origin, direction and meaning clear; blocked and successful directions should be visually distinguishable. Reveal the information in a readable order.
-- Use the project's colour code consistently, with shape and motion supporting meaning. Keep the graphic subject large enough to read and avoid competing highlights, excessive pulses or effects that obscure the result.
-- Match impacts to material and scale: a metallic crush, soft splatter and large blast should have distinct shape, deformation and timing. Keep the essential silhouette, historical period and narrative identity of reused props and costumes.
-- Preserve the chosen toon/ink style while adapting the template to the new subject. Reusing an old scene's camera paths, outfits and props unchanged can import the wrong story cues.
-
-## Review before the expensive render
-
-- Preview a rough full-story animatic with the intended narration and planned pauses. Check the time to the first payoff, the continuity of people and goals, repeated exposition and the ending. Render only the shots needed to resolve remaining uncertainty.
-- Use stills for colour, texture, silhouette and framing. Review moving shots at playback speed for timing, plus consecutive frames around preparation, contact, result and reaction. If playback is unavailable, use dense timestamped samples, up to the source frame rate for fast events, and disclose the limitation.
-- A beat passes when the viewer can locate the cause, follow the change and read the intended reaction at phone size. Include legibility of comparisons and diagrams in the verdict, not just visual style scores. Give timecodes and the smallest specific fix for failures.
-- Treat black/white/freeze/pop detector results as candidates for inspection. An intentional hold is not automatically a frozen-render bug. Check the picture without subtitles to diagnose caption-driven alerts, then check the final captioned export for occlusion and timing. Do not add camera drift merely to evade a detector.
-- Judge narration, music and sound-effect balance by listening when available. Loudness measurements and a transcript alone cannot establish delivery or perceived balance. Report the evidence used, checks not performed, and whether a requested independent reviewer actually ran.

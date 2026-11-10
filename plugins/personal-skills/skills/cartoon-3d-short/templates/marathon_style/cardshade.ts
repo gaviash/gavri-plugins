@@ -63,24 +63,27 @@ vec3 outgoingLight = diffuseColor.rgb * tintK;
   #endif
 }
 #endif
+// verdict tint (per card): the character takes the colour of the event (gold win, sick green, red anger)
+outgoingLight = mix( outgoingLight, outgoingLight * uFx.rgb * 1.3 + uFx.rgb * 0.18, uFx.a );
 `;
 
 const DECL = "#include <common>\nuniform vec3 uCharTint; uniform float uCharShade; uniform float uGrad; uniform float uBodyGrad; uniform vec3 uSideTint; uniform vec3 uLocPos[3]; uniform vec3 uLocCol[3]; uniform float uLocR[3]; uniform float uCharAmb;"
-  + " uniform float uGradK; uniform float uGradKB; uniform float uTintK; uniform float uNorm; uniform float uGain; uniform float uPx;";
+  + " uniform float uGradK; uniform float uGradKB; uniform float uTintK; uniform float uNorm; uniform float uGain; uniform float uPx; uniform vec4 uFx;";
 /** card-only constants (not per light): gradient share, tint share, overall gain (calibrated: faces ~.93 V) */
 export const CARD_K = { uGradK: { value: GRAD_K }, uGradKB: { value: GRAD_KB }, uTintK: { value: TINT_K }, uNorm: { value: 0.7 }, uGain: { value: 1.03 }, uPx: { value: 0.5 } }; // uPx = render height / 1920 (set per draw in cast.ts)
 
 /** MeshLambertMaterial -> lit card: no emissive, scene tint, bright floor, side gradient toward the sun. */
 export function cardShade(m: THREE.MeshLambertMaterial) {
   m.emissive.set(0x000000); m.emissiveIntensity = 0; m.emissiveMap = null;
+  const fx = { value: new THREE.Vector4(1, 1, 1, 0) }; m.userData.fx = fx; // per-card verdict tint: rgb + amount
   m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, CHAR, CARD_K, LOC);
+    Object.assign(sh.uniforms, CHAR, CARD_K, LOC, { uFx: fx });
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", DECL)
       .replace("#include <lights_fragment_begin>", "float sunVis = 1.0;\n" + LFB)
       .replace("vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;", CARD);
   };
-  m.customProgramCacheKey = () => "card10";
+  m.customProgramCacheKey = () => "card11";
   return m;
 }
 
