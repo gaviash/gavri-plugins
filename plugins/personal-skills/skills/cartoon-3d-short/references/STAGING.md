@@ -115,6 +115,16 @@ Reusable sentence patterns (fill them with the story's own facts; never copy a r
 - Ending that re-reads: "By morning, [the supposed flaw] was the only thing that had worked."
 - Concrete exaggeration: "[It lost a race to X], and [X was the slow one]."
 
+## Ideas that worked (optional, from the fridge film, 2026-11-11)
+
+The fridge film (invented story with a bit of real science, `~/claude-server/fridge-short/SCRIPT.md`) had excellent retention, hook and story. These are ideas to propose and try when they fit, not rules: many very good scripts use none of them, and none is required by a check.
+- **A problem that earns the science.** Before any explanation, the story has built a problem the viewer wants solved, and asks the question the science answers, often the hook turned into a question ("How can a cold machine make a kitchen hotter?"). The science then plays as the answer, not as a lesson.
+- **A mute doubter.** An object or instrument can contradict the hero instead of a line of dialogue: the thermometer that goes up ("Not down."), the butter that melts inside the fridge.
+- **Every line a visible action** with a strong verb (yanks, drags, climbs, shoves, seals): the shot plan follows from the text.
+- **Explanation shape.** One reframe sentence people remember ("A fridge doesn't make cold. It moves heat!"), then each line brought back to the hero's own place ("dumps it right back in"), one lived analogy (crumbs swept to the other side of your kitchen), and the hidden cost if there is one (the electricity). Each explanatory line removes a different obstacle; don't cut a needed one just to save time (the fridge's science ran about 20 s).
+- **An ending that names the real thing.** Flexible, one idea among others: "He just reinvented the air conditioner. The ugliest one ever." / "That's called [the real thing]." / "That's exactly how [a real object] works." / a dry judgement, or anything else that fits.
+- **Props that serve twice, and a hook that plants the ending.** The butter is a gag, then the proof; the hot back of the fridge and the window are in the first shots and become the solution. See also DENSITY "Visual hook".
+
 ## Story modes and truth
 
 - **True story:** events, dates, numbers, mechanisms and what real people said or did are documented and sourced in `SCRIPT.md`. Humour comes from the wording, comparisons and visual play. Never invent an event or a historical quotation to make a joke. Good shapes: someone doubted then proved right; an old practice that looks silly but works; a famous person's strange habit and the science behind it.
