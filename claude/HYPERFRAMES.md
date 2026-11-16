@@ -1,0 +1,95 @@
+# HyperFrames : installation, transcription et sons gratuits
+
+Ce guide complète [INSTALL.md](INSTALL.md) pour le plugin `hyperframes@hyperframes` (version 0.9.56).
+
+## 1. Installer
+
+```bash
+winget install Gyan.FFmpeg          # Node >= 22 et Chrome sont aussi requis
+claude plugin marketplace add "heygen-com/hyperframes#v0.9.56"
+claude plugin install hyperframes@hyperframes --scope user
+```
+
+La marketplace est fixée sur un tag publié sur npm. Le lanceur du plugin exécute la CLI `hyperframes@<version du plugin>`. Or la branche `main` de HeyGen peut être en avance sur npm : la CLI échoue alors avec `No matching version found`. Pour mettre à jour, prendre la version `latest` de `npm view hyperframes dist-tags`, changer le tag ci-dessus, puis réappliquer la section 4.
+
+Vérification, depuis un dossier de projet :
+
+```bash
+node ~/.claude/plugins/cache/hyperframes/hyperframes/<version>/skills/hyperframes/scripts/plugin-cli.mjs doctor
+```
+
+## 2. whisper.cpp (transcription)
+
+Pas de compilation sous Windows : prendre le binaire officiel.
+
+1. Télécharger `whisper-bin-x64.zip` depuis la release la plus récente de [ggml-org/whisper.cpp](https://github.com/ggml-org/whisper.cpp/releases) qui contient des binaires Windows (build `b5454` le 16 novembre 2026 ; les tags `v1.9.x` récents n'en ont pas).
+   ```bash
+   gh release download b5454 -R ggml-org/whisper.cpp -p whisper-bin-x64.zip
+   ```
+2. Extraire dans `%LOCALAPPDATA%\whisper.cpp`.
+3. Déclarer le binaire pour HyperFrames (variable utilisateur), puis redémarrer le terminal ou VS Code :
+   ```powershell
+   [Environment]::SetEnvironmentVariable('HYPERFRAMES_WHISPER_PATH', "$env:LOCALAPPDATA\whisper.cpp\Release\whisper-cli.exe", 'User')
+   ```
+4. Utiliser un modèle **multilingue**. Le défaut de la CLI est `small.en`, qui ne comprend que l'anglais, et aucune variable ne permet de le changer. Il faut donc passer `--model small` à chaque appel (`medium` ou `large-v3` pour un audio difficile).
+   ```bash
+   hyperframes transcribe assets/voix.wav --engine whisper --model small --language fr
+   ```
+   Le modèle se télécharge au premier appel dans le cache HyperFrames (environ 470 Mo pour `small`).
+
+Test du 16 novembre 2026 (i5-1145G7, sans GPU dédié) : phrase française de 6,5 s générée par la voix Windows Hortense, transcription exacte en 25 s, téléchargement du modèle compris.
+
+## 3. Sons et musiques gratuits
+
+Ordre de recherche :
+
+1. **Sons composés par script** pour l'interface et le mouvement (whoosh, clic, pop, montée, impact, nappe simple). Le script est gardé dans le projet (`assets/sfx/make_sfx.py` ou commandes FFmpeg) pour pouvoir regénérer le son. Pas de crédit à mettre. Recettes testées :
+   ```bash
+   ffmpeg -f lavfi -i "anoisesrc=d=0.6:c=pink:a=0.5" -af "highpass=f=300,lowpass=f=3000,afade=t=in:d=0.25,afade=t=out:st=0.3:d=0.3" whoosh.wav
+   ffmpeg -f lavfi -i "sine=f=2000:d=0.04" -af "afade=t=out:st=0:d=0.04" click.wav
+   ffmpeg -f lavfi -i "aevalsrc='0.5*sin(2*PI*(200+800*t)*t)':d=1.5" -af "afade=t=in:d=1.2,afade=t=out:st=1.4:d=0.1" riser.wav
+   ```
+2. **Openverse**, sans compte ni clé. Il indexe Freesound pour les bruitages et les morceaux Jamendo sous CC BY pour la musique.
+   ```bash
+   curl "https://api.openverse.org/v1/audio/?q=whoosh&license=cc0,by&source=freesound"   # bruitages
+   curl "https://api.openverse.org/v1/audio/?q=calm&license=cc0,by&source=jamendo"       # musique
+   ```
+   Télécharger le champ `url` et reprendre le champ `attribution` dans les crédits. Ne pas filtrer avec `category=` : il ne renvoie aucun résultat.
+3. **Freesound** en direct, quand Openverse ne trouve rien de bon.
+   - Compte gratuit sur [freesound.org](https://freesound.org), puis clé API sur [freesound.org/apiv2/apply](https://freesound.org/apiv2/apply).
+   - Mettre la clé dans la variable utilisateur `FREESOUND_API_KEY`.
+   - Requête : `https://freesound.org/apiv2/search/text/?query=whoosh&filter=license:"Creative Commons 0"&fields=id,name,username,license,previews&token=$FREESOUND_API_KEY`
+   - Télécharger `previews["preview-hq-mp3"]`. Le fichier original exige OAuth2.
+4. **Jamendo** en direct, pour plus de musiques que celles indexées par Openverse.
+   - Compte gratuit sur [devportal.jamendo.com](https://devportal.jamendo.com), puis créer une application pour obtenir un `client_id`.
+   - Mettre le `client_id` dans la variable utilisateur `JAMENDO_CLIENT_ID`.
+   - Requête : `https://api.jamendo.com/v3.0/tracks/?client_id=$JAMENDO_CLIENT_ID&format=json&limit=10&tags=chill&include=licenses&audioformat=mp32`
+   - Lire `license_ccurl`. Télécharger `audiodownload` si `audiodownload_allowed` vaut `true`, sinon `audio`.
+   - L'API Jamendo est gratuite pour un usage non commercial.
+
+Licences : CC0 et CC BY de préférence. La plupart des morceaux Jamendo sont CC BY-NC (pas d'usage commercial) : à réserver aux vidéos non commerciales, avec accord. Chaque fichier qui n'est pas CC0 est crédité dans `CREDITS.md` (titre, auteur, licence, lien) ; ces crédits accompagnent la vidéo publiée.
+
+Le catalogue HeyGen et MusicGen ne servent que sur demande.
+
+## 4. Modifications locales des skills du plugin
+
+Le plugin est installé tel quel depuis HeyGen. Les modifications ci-dessous sont faites à la main dans `~/.claude/plugins/cache/hyperframes/hyperframes/<version>/skills/` et **disparaissent à chaque mise à jour du plugin**. Les réappliquer après chaque changement de version.
+
+1. `media-use/SKILL.md`, ligne `| Transcripts |` du tableau : remplacer la commande par
+   `` `npx hyperframes transcribe --model small` (Parakeet or whisper; always pass a multilingual model: `small` by default, `medium` or `large-v3` for hard audio; never `*.en`) ``
+2. `hyperframes-cli/SKILL.md` : remplacer `` run `transcribe`, then `` par `` run `transcribe --model small` (multilingual; never a `*.en` model), then ``.
+3. `media-use/SKILL.md` : insérer la section suivante juste avant `## Looks on real footage`.
+
+````markdown
+## The person's audio sources (their standing request; overrides the table and sign-in step for music and SFX)
+
+Get music and sound effects from these sources, in this order. Use the HeyGen catalog or MusicGen only when the person asks for them.
+
+1. **Sounds we compose ourselves.** For UI and motion sounds (whoosh, click, pop, riser, impact, drone, simple tonal bed), write a script in the project, such as `assets/sfx/make_sfx.py` (numpy, written to WAV) or ffmpeg `aevalsrc`, `sine` and `anoisesrc` filters. Keep the script so the sound can be regenerated. These sounds need no credit.
+   Tested recipes: whoosh `ffmpeg -f lavfi -i "anoisesrc=d=0.6:c=pink:a=0.5" -af "highpass=f=300,lowpass=f=3000,afade=t=in:d=0.25,afade=t=out:st=0.3:d=0.3" whoosh.wav`; click `ffmpeg -f lavfi -i "sine=f=2000:d=0.04" -af "afade=t=out:st=0:d=0.04" click.wav`; riser `ffmpeg -f lavfi -i "aevalsrc='0.5*sin(2*PI*(200+800*t)*t)':d=1.5" -af "afade=t=in:d=1.2,afade=t=out:st=1.4:d=0.1" riser.wav`.
+2. **Openverse** for sound effects and music. No key is needed. Sound effects: `https://api.openverse.org/v1/audio/?q=<word>&license=cc0,by&source=freesound`. Music: the same with `source=jamendo` (CC BY Jamendo tracks only). Download the result's `url` and credit it with its `attribution` field. Do not use `category=`: it returns nothing.
+3. **Freesound** directly (`https://freesound.org/apiv2/search/text/?query=<word>&filter=license:"Creative Commons 0"&fields=id,name,username,license,previews&token=$FREESOUND_API_KEY`) when Openverse has no good match. It needs a free API key in `FREESOUND_API_KEY`. Download `previews["preview-hq-mp3"]`; the original file needs OAuth2.
+4. **Jamendo** directly (`https://api.jamendo.com/v3.0/tracks/?client_id=$JAMENDO_CLIENT_ID&format=json&limit=10&tags=<mood>&include=licenses&audioformat=mp32`) for more music than Openverse indexes. It needs a free `client_id` in `JAMENDO_CLIENT_ID`. Check `license_ccurl`, and download `audiodownload` when `audiodownload_allowed` is true, otherwise `audio`.
+
+Licences: prefer CC0 and CC BY. Most Jamendo tracks are NonCommercial (BY-NC). Use one only when the video is non-commercial and the person agrees. Credit every non-CC0 file in `CREDITS.md`, as the SFX rules require. When a key is missing, ask the person for it once, then fall back to the next source.
+````
