@@ -71,5 +71,17 @@
   "attribution": {
     "commit": "",
     "pr": ""
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"$HOME/.claude/skills/i-have-adhd/SKILL.md\""
+          }
+        ]
+      }
+    ]
   }
 }

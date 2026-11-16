@@ -10,6 +10,8 @@ Ajout Claude Code du **23 octobre 2026** : le mod fait maison [handoff](plugins/
 
 Ajout Claude Code du **29 octobre 2026** : le mod fait maison [cache-warm](plugins/cache-warm/README.md) (`/warm 3h` garde le prompt cache chaud pendant une pause, `/warm off` l'arrête).
 
+Ajout Claude Code du **16 novembre 2026** : le skill [i-have-adhd](https://github.com/ayghri/i-have-adhd) (réponses adaptées à un lecteur TDAH), chargé dans chaque session par un hook `SessionStart`, et le [guide HyperFrames](claude/HYPERFRAMES.md) (version 0.9.56, whisper.cpp multilingue, sources de sons gratuites).
+
 Mise à jour Claude Code du **3 novembre 2026** : le skill [cartoon-3d-short](plugins/personal-skills/skills/cartoon-3d-short/SKILL.md) utilise ANGLE EGL par défaut sous Linux et réutilise Chrome entre les captures. Son [guide des dépendances](plugins/personal-skills/skills/cartoon-3d-short/DEPENDENCIES.md) décrit l'accès au GPU Intel. Sur deux captures de test à 25 %, le déblocage du GPU et le script optimisé ont ramené le temps total de 58,6 s à 16,9 s ; ce résultat ne prédit pas la durée d'un film complet.
 
 La version **1.5.1** ajoute un [guide de mise en scène](plugins/personal-skills/skills/cartoon-3d-short/references/STAGING.md) : progression du récit, jeu comique, cadrage vertical, motion design explicatif et vérification temporelle. Elle corrige les prescriptions de mouvement permanent de caméra et distingue les mesures de référence des règles applicables à un nouveau film.
