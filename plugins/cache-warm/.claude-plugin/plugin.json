@@ -1,1 +1,1 @@
-{ "name": "cache-warm", "version": "0.1.0", "description": "/warm <durée> : garde le prompt cache de la conversation chaud pendant l'inactivité, sans rien ajouter au transcript", "author": { "name": "Gavriel Myara" } }
+{ "name": "cache-warm", "version": "0.1.4", "description": "/warm <durée> : garde le prompt cache de la conversation chaud pendant l'inactivité, sans rien ajouter au transcript", "author": { "name": "Gavriel Myara" }, "types": "./types/index.d.ts" }

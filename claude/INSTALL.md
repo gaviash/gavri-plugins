@@ -21,6 +21,14 @@ Instructions pour un agent Claude Code qui doit reproduire cette config sur une 
 7. **Extension VS Code** : fusionner [vscode-settings.json](vscode-settings.json) dans les réglages utilisateur de VS Code (`%APPDATA%\Code\User\settings.json` sous Windows), sans toucher aux autres clés. Ces réglages ne concernent que l'extension Claude Code ; le reste de la config est partagé avec la CLI.
 8. Redémarrer Claude Code, puis vérifier avec `claude plugin list` et `claude mcp list`. Vérifier séparément les skills personnels : `/security-audit` doit être disponible, ainsi que `/handoff` et `/warm`. Dans `~/.claude/skills/security-audit`, lancer `node --test validate-findings.test.cjs validate-coverage-ledger.test.cjs`.
 
+## Adaptation locale du bandeau au cache partagé
+
+`cache-warm` 0.1.4 publie l'échéance dans `cache-warm.expiresAt` et le résultat horodaté du ping dans `cache-warm.status`. L'adaptation de `session-band` 0.2.0 est conservée dans [patches/session-band-cache-warm.patch](patches/session-band-cache-warm.patch), avec neuf tests dont quatre de rendu sur terminal et VS Code à 40 et 80 colonnes. Elle est appliquée à la copie installée et à la marketplace locale de cette machine ; une mise à jour amont peut la remplacer.
+
+Pour la réappliquer sur une copie propre de la marketplace `claude-kit` correspondant à la version 0.2.0 : `git -C <dossier-claude-kit> apply --check <chemin-absolu-du-patch>`, puis `git -C <dossier-claude-kit> apply <chemin-absolu-du-patch>`. Copier ensuite les fichiers modifiés de `plugins/session-band` dans le dossier installé indiqué par `claude plugin list --json`, lancer `claude plugin test <dossier-installé-session-band>` et redémarrer Claude Code. Si `apply --check` échoue après une mise à jour, examiner les différences avant d'adapter le correctif.
+
+Pour VS Code, utiliser **Developer: Reload Window** après la mise à jour, puis relancer `/warm 3h`. Le bandeau doit afficher `warm 0.1.4`, puis le résultat horodaté et les tokens de cache relus après un ping. Ce résultat est indépendant du compteur natif de l'extension. `/session_data` réaffiche un bandeau fermé avec `×`.
+
 ## Règles
 
 - Ne pas appliquer `settings.local.json` ni d'autorisations venant d'une autre machine.

@@ -8,7 +8,7 @@ Ajout Claude Code du **20 octobre 2026** : [Security Audit de Cloudflare](https:
 
 Ajout Claude Code du **23 octobre 2026** : le mod fait maison [handoff](plugins/handoff/README.md) (`/handoff` rédige le contexte de la conversation à coller dans une nouvelle session), le mod [session-band](https://github.com/johnnyvizz/claude-kit), le mod intégré d'Anthropic **You Should Know** (activé avec `claude plugin enable cc-plugin-you-should-know@builtin`) et le skill [Excalidraw Diagram Generator](https://github.com/github/awesome-copilot/tree/main/skills/excalidraw-diagram-generator). Sources et commandes d'installation dans [l’inventaire Claude](claude/inventory.json).
 
-Ajout Claude Code du **29 octobre 2026** : le mod fait maison [cache-warm](plugins/cache-warm/README.md) (`/warm 3h` garde le prompt cache chaud pendant une pause, `/warm off` l'arrête).
+Ajout Claude Code du **29 octobre 2026** : le mod fait maison [cache-warm](plugins/cache-warm/README.md) (`/warm 3h` garde le prompt cache chaud pendant une pause, `/warm off` l'arrête). La version 0.1.4 programme le ping une minute avant l'expiration estimée du cache, affiche le temps restant et le dernier résultat, partage son échéance avec le bandeau, y affiche le résultat horodaté du ping et ses tokens de cache, et attend une mesure si le cache est inconnu. Il se met en pause lorsqu'un quota épuisé est connu.
 
 Ajout Claude Code du **16 novembre 2026** : le skill [i-have-adhd](https://github.com/ayghri/i-have-adhd) (réponses adaptées à un lecteur TDAH), chargé dans chaque session par un hook `SessionStart`, et le [guide HyperFrames](claude/HYPERFRAMES.md) (version 0.9.56, whisper.cpp multilingue, sources de sons gratuites).
 
