@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"process.stdout.write(require('fs').readFileSync(require('path').join(process.env.CODEX_HOME || require('path').join(require('os').homedir(), '.codex'), 'skills', 'i-have-adhd', 'SKILL.md'), 'utf8'))\"",
+            "timeout": 10,
+            "statusMessage": "Loading i-have-adhd"
+          }
+        ]
+      }
+    ]
+  }
+}

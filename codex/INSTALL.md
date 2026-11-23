@@ -61,6 +61,8 @@ Pour Security Audit, utiliser `<CODEX_SKILLS>` et conserver le dossier entier ai
 
 Pour Cartoon 3D Short, installer le dossier complet depuis la branche `claude` de ce dépôt dans `<CODEX_SKILLS>`, puis installer ce que liste son `DEPENDENCIES.md`. La clé Fish Audio n'est pas fournie.
 
+Pour I Have ADHD, installer le dossier depuis le commit indiqué dans l'inventaire dans `<CODEX_SKILLS>/i-have-adhd`, et y conserver la licence MIT de ce même commit. Fusionner [i-have-adhd-hook.json](i-have-adhd-hook.json) dans `$CODEX_HOME/hooks.json` (ou `~/.codex/hooks.json` si `CODEX_HOME` n'est pas défini), en conservant les autres hooks et sans dupliquer cette entrée. Le hook lit le skill à chaque `SessionStart`, y compris après compaction. Il faut ensuite l'examiner et l'approuver dans `/hooks` avant qu'il s'exécute ; ne jamais recopier une validation de confiance d'une autre machine. Une fois chargé, dire « stop adhd mode » ou « normal mode » pour le désactiver dans la session courante ; une nouvelle session, reprise ou compaction le recharge.
+
 Pour Frontend, vérifier le SHA-256 de `local-skills/frontend/SKILL.md`, puis copier le dossier dans `<AGENT_SKILLS>/frontend`. C'est la seule copie de skill fournie directement sur cette branche, faute de source amont connue.
 
 ## 6. Configurer REA une seule fois

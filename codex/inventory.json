@@ -523,6 +523,31 @@
       "fallback": "Open /plugins or the ChatGPT desktop plugin directory, find this title and install it. Respect workspace availability; report unavailable rather than marking installed.",
       "verify": "codex plugin list --json",
       "requires": []
+    },
+    {
+      "id": "i-have-adhd",
+      "title": "I Have ADHD",
+      "kind": "skill_bundle",
+      "covers_skills": [
+        "i-have-adhd"
+      ],
+      "source": {
+        "url": "https://github.com/ayghri/i-have-adhd",
+        "ref": "1ecea1993b7fce257ffbd686c070948b5e07eda6",
+        "paths": [
+          "skills/i-have-adhd"
+        ],
+        "license": "MIT"
+      },
+      "install": [
+        "python \"<SKILL_INSTALLER>\" --repo ayghri/i-have-adhd --ref 1ecea1993b7fce257ffbd686c070948b5e07eda6 --path skills/i-have-adhd --dest \"<CODEX_SKILLS>\"",
+        "Copy LICENSE from the same repository and commit into the installed skill; merge codex/i-have-adhd-hook.json into $CODEX_HOME/hooks.json."
+      ],
+      "verify": "Review and trust the SessionStart hook in Codex /hooks, restart the session, and verify its output.",
+      "requires": [
+        "node"
+      ],
+      "note": "SessionStart reads the installed skill on startup, resume, clear, compact and fork; say stop adhd mode or normal mode to turn it off until the next SessionStart event (including resume or compaction)."
     }
   ],
   "system_dependencies": [
@@ -670,6 +695,7 @@
     "hyperframes-keyframes",
     "hyperframes-registry",
     "hyperframes-studio",
+    "i-have-adhd",
     "impeccable",
     "media-use",
     "motion-graphics",

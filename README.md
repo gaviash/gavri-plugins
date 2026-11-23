@@ -14,7 +14,7 @@ L'accès au dépôt privé doit être autorisé dans Git ou GitHub CLI. Cette br
 
 ## Ensembles inclus
 
-Inventaire du **18 octobre 2026**, complété le **20 octobre** avec Security Audit, le **26 octobre** avec Excalidraw, le **27 octobre** avec Impeccable et le **4 novembre** avec Superpowers et le **8 novembre** avec Cartoon 3D Short : **20 composants**, couvrant les **31 skills personnels** retenus, les plugins supplémentaires et les connexions de compte disponibles.
+Inventaire du **18 octobre 2026**, complété avec Security Audit, Excalidraw, Impeccable, Superpowers, Cartoon 3D Short et I Have ADHD : **21 composants**, couvrant les **32 skills personnels** retenus, les plugins supplémentaires et les connexions de compte disponibles.
 
 | Ensemble | Source et méthode |
 | --- | --- |
@@ -30,6 +30,7 @@ Inventaire du **18 octobre 2026**, complété le **20 octobre** avec Security Au
 | Impeccable | [pbakaus/impeccable](https://github.com/pbakaus/impeccable/tree/d34c87e1a00989ae8dbdd7f6b30b70f23319e860/.agents/skills/impeccable) : skill de design d'interfaces 4.8.0, moteur téléchargé au premier lancement et vérifié par SHA-256 |
 | Frontend personnel | [Contenu local](codex/local-skills/frontend/SKILL.md), sans source amont connue |
 | Cartoon 3D Short | [Branche `claude` de ce dépôt](https://github.com/gaviash/gavri-plugins/tree/claude/plugins/personal-skills/skills/cartoon-3d-short) : skill personnel 1.11.0, source fixée par commit, modèles et scripts inclus |
+| I Have ADHD | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) : skill et hook Codex `SessionStart` pour charger ses règles automatiquement |
 | PDF | [openai/skills](https://github.com/openai/skills/tree/main/skills/.curated/pdf) : skill personnel, à ignorer si une copie équivalente est déjà disponible |
 | Playwright | [openai/skills](https://github.com/openai/skills/tree/main/skills/.curated/playwright) : skill et ressources CLI |
 | Gmail | Annuaire de plugins, identifiant exact et autorisation du compte dans l'inventaire |
