@@ -1,0 +1,54 @@
+[
+  {
+    "film": "our",
+    "file": "n_01.png",
+    "patch": "sky",
+    "box": [
+      170,
+      150,
+      340,
+      320
+    ],
+    "hp_sigma_codes": 0.3307374991826124,
+    "hp_mad_codes": 0.06185286668571969
+  },
+  {
+    "film": "ref",
+    "file": "n_01.png",
+    "patch": "skin",
+    "box": [
+      600,
+      1550,
+      750,
+      1650
+    ],
+    "hp_sigma_codes": 7.8165182768018315,
+    "hp_mad_codes": 0.005041757657775703
+  },
+  {
+    "film": "our",
+    "file": "n_01.png",
+    "patch": "skin",
+    "box": [
+      650,
+      980,
+      780,
+      1040
+    ],
+    "hp_sigma_codes": 10.481544963323536,
+    "hp_mad_codes": 0.22385806683980589
+  },
+  {
+    "film": "ref",
+    "file": "n_00.png",
+    "patch": "sky",
+    "box": [
+      200,
+      80,
+      380,
+      220
+    ],
+    "hp_sigma_codes": 0.17978524053007913,
+    "hp_mad_codes": 0.02635635910947592
+  }
+]

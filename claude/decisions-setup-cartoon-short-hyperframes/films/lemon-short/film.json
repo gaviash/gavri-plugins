@@ -1,0 +1,39 @@
+{
+ "files": {
+  "script": {
+   "path": "/home/gavriel/claude-server/lemon-short/SCRIPT.md",
+   "sha": "7e5668ba677f546f",
+   "at": "2026-11-11 18:44"
+  },
+  "lines": {
+   "path": "/home/gavriel/claude-server/lemon-short/lines.tsv",
+   "sha": "c947a32bd5611a16",
+   "at": "2026-11-11 18:44"
+  },
+  "take": {
+   "path": "/home/gavriel/claude-server/lemon-short/voice/voice.wav",
+   "sha": "4f6b2699edeb416d",
+   "at": "2026-11-11 18:44"
+  },
+  "words": {
+   "path": "/home/gavriel/claude-server/lemon-short/voice/words.json",
+   "sha": "3fa3fc568c1dccb4",
+   "at": "2026-11-11 18:44"
+  },
+  "mix": {
+   "path": "/home/gavriel/claude-server/lemon-short/audio/mix.wav",
+   "sha": "ef04446ac73d3aa1",
+   "at": "2026-11-11 18:44"
+  },
+  "video": {
+   "path": "/home/gavriel/remotion-shorts/out/lemon/seq2/video_v4.mp4",
+   "sha": "8f7c54416bd7b27a",
+   "at": "2026-11-11 18:44"
+  },
+  "final": {
+   "path": "/home/gavriel/remotion-shorts/out/lemon/seq2/lemon_v4_final.mp4",
+   "sha": "17176cba3e1dd831",
+   "at": "2026-11-11 18:44"
+  }
+ }
+}

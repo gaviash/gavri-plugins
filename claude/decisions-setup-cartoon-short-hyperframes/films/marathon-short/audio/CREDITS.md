@@ -1,0 +1,37 @@
+# Sound credits (all CC0, found through Openverse; attribution not required)
+
+- Background pub cafe saloon restaurant slapstick PIANO WildWest, het_HCKM_DS_huis, CC0: https://freesound.org/s/661683/
+- Ghosts On Record, Beetlemuse, CC0: https://freesound.org/s/652966/
+- S07-30 Model T Ford Car steady idle, craigsmith, CC0: https://freesound.org/s/675232/
+- S07-07 Model T starts and stalls, craigsmith, CC0: https://freesound.org/s/675231/
+- Honk! (Vintage Bicycle Horn), Breviceps, CC0: https://freesound.org/s/468441/
+- wind in the trees, deleted_user_22989, CC0: https://freesound.org/s/150174/
+- countryside birds insects, Martin.Sadoux, CC0: https://freesound.org/s/422583/
+- Running Dirt Tennis Shoes, worthahep88, CC0: https://freesound.org/s/319225/
+- Group running on dirt, dlanders, CC0: https://freesound.org/s/508410/
+- Cough, Fabrizio84, CC0: https://freesound.org/s/457972/
+- Man Coughing Cough, deleted_user_71460, CC0: https://freesound.org/s/383783/
+- Coughing Young Man, RutgerMuller, CC0: https://freesound.org/s/51136/
+- Crowd Cheering, SoundsExciting, CC0: https://freesound.org/s/365132/
+- Crowd Cheering and Applause, Ev-Dawg, CC0: https://freesound.org/s/360620/
+- crowd large cheer arena stadium, kyles, CC0: https://freesound.org/s/629884/
+- Steam/hiss, wubitog, CC0: https://freesound.org/s/234782/
+- Quill pen writing on hard paper, marcoman89, CC0: https://freesound.org/s/194905/
+- Cork pop 2, Andre_Desartistes, CC0: https://freesound.org/s/335358/
+- Apple Bite, phatcorns, CC0: https://freesound.org/s/250106/
+- Vintage Camera Flash Powder and Shutter, Werra, CC0: https://freesound.org/s/232130/
+- egg - crack 02, Anthousai, CC0: https://freesound.org/s/336612/
+- Wet Sponge Squeezed 03, MATRIXXX_, CC0: https://freesound.org/s/516156/
+- Crowd Murmuring, DigestContent, CC0: https://freesound.org/people/DigestContent/sounds/444900
+- R25-05 Crowd Murmurs and Gasps in Courtroom, craigsmith, CC0: https://freesound.org/people/craigsmith/sounds/480773
+- 22 magnum pistol shot, michorvath, CC0: https://freesound.org/people/michorvath/sounds/427594
+- Cork Bottle Open, KenRT, CC0: https://freesound.org/people/KenRT/sounds/319993
+- Single Water Drop, paespedro, CC0: https://freesound.org/people/paespedro/sounds/174718
+- Wine glass clink deeper, lmr9, CC0: https://freesound.org/people/lmr9/sounds/178178
+- Book slamming shut 1, zmobie, CC0: https://freesound.org/people/zmobie/sounds/319809
+- Kick Drum, Poligonstudio, CC0: https://freesound.org/people/Poligonstudio/sounds/410149
+- Low Piano Minor 2nd + Timpani hit, gabosen, CC0: https://freesound.org/people/gabosen/sounds/319143
+- Tada Fanfare A, plasterbrain, CC0: https://freesound.org/people/plasterbrain/sounds/397355
+- Dizzy, flood-mix, CC0: https://freesound.org/people/flood-mix/sounds/413390
+- Cartoony whooshes, BranRainey, CC0: https://freesound.org/people/BranRainey/sounds/142348
+- knock-wood-soft, stereostereo, CC0: https://freesound.org/people/stereostereo/sounds/124539

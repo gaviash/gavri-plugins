@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="fr" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>UACN · Signal · 56 s</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Fraunces"; src: url("assets/fonts/Fraunces-var.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter-var.woff2") format("woff2"); font-weight: 300 900; }
+      /* Tokens UACN, thème sombre (src/index.css .dark) */
+      :root {
+        --bg: #0e0e11; --surface: #16181d; --elevated: #1f2228; --line: #2b2e36; --line-strong: #474b55;
+        --ink: #f4f3f0; --muted: #a8abb3; --signal: #f0c000; --signal-ink: #14150f; --accent: #fbd641;
+        --info: #5591f1; --cam: #9671d6; --ok: #37be78; --warn: #f9941f; --danger: #e5484d;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Inter", sans-serif; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      .stage { position: absolute; inset: 0; perspective: 1600px; }
+      .cam { position: absolute; inset: 0; transform-style: preserve-3d; }
+      .center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+      .full { position: absolute; inset: 0; }
+      .photo { position: absolute; left: 0; top: -60px; width: 1920px; height: 1201px; }
+      .photo img { width: 100%; height: 100%; display: block; }
+
+      /* Typo */
+      .head { font-family: "Fraunces", serif; font-weight: 600; font-size: 104px; line-height: 1.04; letter-spacing: -0.01em; color: var(--ink); font-variation-settings: "opsz" 144; }
+      .head.sm { font-size: 76px; }
+      .kicker { font-family: "Inter"; font-weight: 600; font-size: 24px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+      .mono { font-family: ui-monospace, "DejaVu Sans Mono", monospace; }
+      .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.06em 0.14em; margin: 0 -0.06em -0.14em; }
+      .wi { display: inline-block; opacity: 0; }
+      #t8 .wi { opacity: 1; }
+      .bar { display: block; width: 56px; height: 3px; background: var(--signal); margin-top: 22px; }
+      .scrim-l { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,9,11,.9) 0%, rgba(8,9,11,.55) 45%, rgba(8,9,11,0) 75%); }
+      .scrim-b { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,9,11,.92) 0%, rgba(8,9,11,0) 55%); }
+
+      /* Nœud jaune (le personnage du film) */
+      .node { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 24px 6px rgba(240,192,0,.55), 0 0 80px 20px rgba(240,192,0,.18); }
+      .ring { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 2px solid var(--signal); opacity: 0; }
+
+      /* Téléphone */
+      .phone { position: absolute; left: 751px; top: 104px; width: 418px; height: 872px; border-radius: 60px; background: #050506; border: 2px solid #34373f; padding: 12px; box-shadow: 0 60px 120px rgba(0,0,0,.6), 0 0 0 1px #000 inset; }
+      .screen { position: relative; width: 390px; height: 844px; border-radius: 47px; overflow: hidden; background: var(--bg); }
+      .screen img { position: absolute; inset: 0; width: 390px; height: 844px; display: block; }
+      .screen img.hide { opacity: 0; }
+
+      /* UI recréée (tokens UACN) */
+      .chip { position: absolute; padding: 14px 24px; border-radius: 999px; background: rgba(31,34,40,.92); border: 1px solid var(--line-strong); font-size: 26px; font-weight: 600; color: var(--ink); white-space: nowrap; opacity: 0; }
+      .card { position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; color: var(--ink); }
+      .acard { width: 230px; height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; font-size: 19px; font-weight: 600; padding: 12px; backface-visibility: hidden; }
+      .acard .em { width: 62px; height: 62px; border-radius: 16px; background: rgba(240,192,0,.12); display: flex; align-items: center; justify-content: center; font-size: 34px; }
+      .label3d { position: absolute; font-size: 30px; font-weight: 700; letter-spacing: .02em; color: var(--ink); white-space: nowrap; opacity: 0; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+      .label3d small { display: block; margin-left: 54px; font-size: 21px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+      .label3d::before { content: ""; display: inline-block; width: 40px; height: 2px; background: var(--signal); vertical-align: middle; margin-right: 14px; }
+      .notif { position: absolute; left: 10px; top: 10px; width: 370px; padding: 16px 18px; border-radius: 26px; background: rgba(40,42,50,.94); border: 1px solid rgba(255,255,255,.08); display: flex; gap: 14px; align-items: center; opacity: 0; box-shadow: 0 20px 40px rgba(0,0,0,.5); }
+      .notif .t { font-size: 15px; color: var(--muted); display: flex; justify-content: space-between; width: 270px; }
+      .notif b { display: block; font-size: 18px; color: var(--ink); margin-top: 2px; }
+      .notif span.s { display: block; font-size: 16px; color: var(--ink); opacity: .85; }
+      .state { display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 600; color: var(--muted); padding: 16px 26px; border-radius: 18px; background: var(--elevated); border: 1px solid var(--line); margin-bottom: 16px; opacity: .25; width: 420px; }
+      .state i { width: 16px; height: 16px; border-radius: 50%; background: currentColor; display: block; }
+      .state.todo { border-style: dashed; background: transparent; }
+      .btn { display: inline-flex; align-items: center; gap: 16px; padding: 0 44px; height: 96px; border-radius: 22px; background: var(--signal); color: var(--signal-ink); font-size: 38px; font-weight: 700; white-space: nowrap; }
+      .marker { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; border: 9px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 58px; box-shadow: 0 10px 30px rgba(0,0,0,.4); opacity: 0; }
+      .zone { position: absolute; width: 1600px; height: 1600px; margin: -800px 0 0 -800px; border-radius: 50%; opacity: 0; }
+      .dot { position: absolute; border-radius: 50%; }
+      .counter { position: absolute; left: 0; right: 0; top: 380px; text-align: center; opacity: 0; }
+      .counter .n { font-size: 230px; font-weight: 800; letter-spacing: -0.04em; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1; }
+      .counter .l { font-size: 40px; font-weight: 600; color: var(--ink); margin-top: 18px; }
+      .badge { width: 150px; text-align: center; font-size: 22px; font-weight: 600; color: var(--muted); }
+      .badge .c { width: 128px; height: 128px; margin: 0 auto 18px; border-radius: 50%; background: var(--elevated); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; }
+      .rcard { position: absolute; left: 660px; top: 400px; width: 600px; height: 280px; border-radius: 30px; background: var(--surface); border: 1px solid var(--line); padding: 44px 50px; opacity: 0; }
+      .rcard .n { font-size: 96px; font-weight: 800; color: var(--accent); line-height: 1; }
+      .rcard .l { font-size: 34px; font-weight: 600; margin-top: 18px; }
+      .rcard .d { font-size: 22px; color: var(--muted); margin-top: 8px; }
+
+      /* Finitions globales */
+      #grain { position: absolute; inset: -50%; opacity: .07; mix-blend-mode: overlay; pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+      #vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-i657" id="root" data-composition-id="main" data-start="0" data-duration="56.25" data-width="1920" data-height="1080">
+
+      <!-- S1 · Le problème, en motion design (0 → 5,55) -->
+      <section data-hf-id="hf-s1v2" id="s1" class="clip" data-start="0" data-duration="9.4" data-track-index="0">
+        <div id="s1-cam" class="full" style="transform-origin:0 0">
+          <div id="s1-sky" class="full" style="background:linear-gradient(180deg,#07080c 0%,#0d1018 55%,#161a24 100%)"></div>
+          <div id="s1-dawn" class="full" style="opacity:0;background:linear-gradient(180deg,rgba(70,84,130,.55) 0%,rgba(110,86,130,.6) 52%,rgba(240,150,80,.75) 78%,rgba(255,190,110,.6) 100%)"></div>
+          <div id="s1-stars" class="full"></div>
+          <div id="s1-moon" style="position:absolute;left:1290px;top:210px;width:84px;height:84px;border-radius:50%;background:#f4f3f0;box-shadow:0 0 50px 10px rgba(244,243,240,.18), inset -18px -6px 0 0 #c9c7c0"></div>
+          <div id="s1-sun" style="position:absolute;left:1580px;top:760px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#ffd98a 0%,#ffb35c 45%,rgba(255,160,80,0) 70%);opacity:0"></div>
+          <div id="s1-skyline" class="full"></div>
+          <div id="s1-lamp" style="position:absolute;left:330px;top:300px;width:14px;height:560px;background:#1b1e25;border-radius:7px">
+            <div style="position:absolute;left:-10px;top:-6px;width:120px;height:14px;border-radius:7px;background:#1b1e25"></div>
+            <div style="position:absolute;left:84px;top:6px;width:34px;height:14px;border-radius:0 0 10px 10px;background:#ffe3a3;box-shadow:0 0 40px 12px rgba(255,214,140,.35)"></div>
+            <div style="position:absolute;left:-90px;top:20px;width:390px;height:540px;clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,220,150,.16),rgba(255,220,150,0) 90%)"></div>
+          </div>
+          <div id="s1-road" style="position:absolute;left:-200px;top:868px;width:2400px;height:420px;background:linear-gradient(180deg,#191c23 0%,#0f1116 60%)">
+            <div style="position:absolute;left:0;top:0;width:100%;height:6px;background:#2b2e36"></div>
+            <div id="s1-lane" style="position:absolute;left:0;top:120px;width:100%;height:8px;background:repeating-linear-gradient(90deg,rgba(168,171,179,.35) 0 90px,transparent 90px 190px)"></div>
+          </div>
+          <div id="s1-cone" style="position:absolute;left:-112px;top:629px;width:830px;height:300px;transform-origin:100% 34%;clip-path:polygon(100% 28%,100% 40%,0 100%,0 -20%);background:linear-gradient(270deg,rgba(255,240,200,.75) 0%,rgba(255,232,180,.28) 35%,rgba(255,226,170,0) 100%);mix-blend-mode:screen;opacity:0"></div>
+          <div id="s1-car" style="position:absolute;left:640px;top:548px;width:900px;height:340px">
+            <div id="s1-body" class="full" style="transform-origin:50% 100%">
+              <svg width="900" height="340" viewBox="0 0 900 340" style="position:absolute;inset:0;overflow:visible">
+                <defs>
+                  <linearGradient id="s1g-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f5b"/><stop offset=".45" stop-color="#373d47"/><stop offset="1" stop-color="#15171c"/></linearGradient>
+                  <linearGradient id="s1g-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3140"/><stop offset="1" stop-color="#0c0f15"/></linearGradient>
+                </defs>
+                <ellipse cx="460" cy="300" rx="440" ry="22" fill="rgba(0,0,0,.55)"/>
+                <path d="M58 252 Q58 206 112 196 L236 180 Q306 108 392 96 L606 92 Q688 96 748 166 L834 184 Q876 194 876 242 L876 262 Q876 280 856 280 L78 280 Q58 280 58 262 Z" fill="url(#s1g-body)" stroke="#5a5f6b" stroke-width="2.5"/>
+                <path d="M256 180 L396 108 L478 105 L478 180 Z" fill="url(#s1g-glass)" stroke="#474b55" stroke-width="2"/>
+                <path d="M494 180 L494 105 L598 104 Q648 108 698 166 L706 180 Z" fill="url(#s1g-glass)" stroke="#474b55" stroke-width="2"/>
+                <path d="M300 168 L392 120 L420 119 L330 170 Z" fill="rgba(255,255,255,.07)"/>
+                <path d="M486 186 L486 270 M260 196 Q480 186 720 196" stroke="#0b0c0f" stroke-width="2.5" fill="none" opacity=".8"/>
+                <rect x="420" y="206" width="38" height="7" rx="3.5" fill="#5a5f6b"/><rect x="640" y="206" width="38" height="7" rx="3.5" fill="#5a5f6b"/>
+                <path d="M845 200 L874 206 L874 232 L852 230 Z" fill="#7a1e22"/>
+                <path id="s1-hl" d="M60 214 L104 206 L112 224 L62 232 Z" fill="#3a3e48"/>
+                <g id="s1-w1"><circle cx="216" cy="278" r="60" fill="#08090b" stroke="#2b2e36" stroke-width="4"/><circle cx="216" cy="278" r="34" fill="#2b2e36"/><path d="M216 246 V310 M184 278 H248 M193 255 L239 301 M239 255 L193 301" stroke="#474b55" stroke-width="6"/><circle cx="216" cy="278" r="9" fill="#a8abb3"/></g>
+                <g id="s1-w2"><circle cx="716" cy="278" r="60" fill="#08090b" stroke="#2b2e36" stroke-width="4"/><circle cx="716" cy="278" r="34" fill="#2b2e36"/><path d="M716 246 V310 M684 278 H748 M693 255 L739 301 M739 255 L693 301" stroke="#474b55" stroke-width="6"/><circle cx="716" cy="278" r="9" fill="#a8abb3"/></g>
+              </svg>
+              <div id="s1-flare" style="position:absolute;left:28px;top:170px;width:110px;height:110px;opacity:0;background:radial-gradient(circle,rgba(255,250,230,1) 0%,rgba(255,236,190,.55) 22%,rgba(255,220,150,0) 60%);mix-blend-mode:screen"></div>
+              <div id="s1-sticker" style="position:absolute;left:280px;top:142px;width:30px;height:30px;transform-origin:50% 50%"></div>
+              <div id="s1-sr1" class="ring" style="left:295px;top:157px;border-width:3px"></div>
+            </div>
+            <div id="s1-dust" class="full"></div>
+          </div>
+          <div id="s1-walker" style="position:absolute;left:0;top:640px;transform:translateX(-200px);width:120px;height:240px;transform-origin:50% 100%">
+            <div id="s1-bob" class="full">
+              <div style="position:absolute;left:36px;top:0;width:52px;height:52px;border-radius:50%;background:#e9e6df"></div>
+              <div style="position:absolute;left:22px;top:58px;width:80px;height:104px;border-radius:34px 34px 14px 14px;background:#5591f1"></div>
+              <div id="s1-arm" style="position:absolute;left:54px;top:70px;width:18px;height:84px;border-radius:9px;background:#3f77d0;transform-origin:50% 8px;z-index:2"><div id="s1-phone" style="position:absolute;left:-8px;top:66px;width:34px;height:54px;border-radius:8px;background:#050506;border:3px solid #474b55;transform:rotate(90deg)"><div id="s1-pscreen" style="position:absolute;inset:3px;border-radius:4px;background:#2b2e36"></div></div></div>
+              <div id="s1-leg1" style="position:absolute;left:36px;top:150px;width:22px;height:90px;border-radius:11px;background:#2b2e36;transform-origin:50% 6px"></div>
+              <div id="s1-leg2" style="position:absolute;left:64px;top:150px;width:22px;height:90px;border-radius:11px;background:#1f2228;transform-origin:50% 6px"></div>
+            </div>
+            <div id="s1-bang" style="position:absolute;left:78px;top:-96px;width:76px;height:76px;border-radius:50%;background:var(--signal);color:var(--signal-ink);font:900 56px/76px Inter;text-align:center;opacity:0;box-shadow:0 0 30px rgba(240,192,0,.5)">!</div>
+          </div>
+          <svg id="s1-look" width="1920" height="1080" style="position:absolute;inset:0;overflow:visible"><path id="s1-lookp" d="M622 640 Q820 560 1018 645" fill="none" stroke="#f0c000" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16" opacity="0"/></svg>
+        </div>
+        <div id="s1-rwchip" style="position:absolute;left:885px;top:465px;width:150px;height:150px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,14,17,.82);border:3px solid var(--signal);opacity:0"><svg width="84" height="60" viewBox="0 0 28 20"><path d="M13 2 L2 10 L13 18 Z M26 2 L15 10 L26 18 Z" fill="#f0c000"/></svg></div>
+        <div id="s1-rew" class="full" style="opacity:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 2px,transparent 2px 9px)"></div>
+        <div id="s1-clock" style="position:absolute;left:1500px;top:88px;display:flex;align-items:center;gap:18px;padding:14px 28px;border-radius:999px;background:rgba(22,24,29,.85);border:1px solid var(--line-strong);opacity:0">
+          <div style="position:relative;width:34px;height:34px"><svg id="s1-moonic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f0c000" stroke-width="2.2" stroke-linecap="round" style="position:absolute;inset:0"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg id="s1-sunic" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f9941f" stroke-width="2.2" stroke-linecap="round" style="position:absolute;inset:0;opacity:0"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+          <span id="s1-time" class="mono" style="font-size:52px;font-weight:700;letter-spacing:.04em;color:var(--ink)">21:14</span>
+        </div>
+        <div id="s1-bat" style="position:absolute;left:1040px;top:250px;width:300px;height:150px;opacity:0;transform-origin:50% 100%">
+          <div style="position:absolute;inset:0;border-radius:26px;border:7px solid var(--ink);background:rgba(14,14,17,.7)"></div>
+          <div style="position:absolute;right:-26px;top:46px;width:20px;height:58px;border-radius:0 10px 10px 0;background:var(--ink)"></div>
+          <div id="s1-cells" style="position:absolute;left:20px;top:20px;right:20px;bottom:20px;display:flex;gap:9px"></div>
+          <div id="s1-pct" class="mono" style="position:absolute;left:0;right:0;top:172px;text-align:center;font-size:40px;font-weight:700;color:var(--ink)">100 %</div>
+        </div>
+        <div style="position:absolute;left:120px;top:110px;width:980px">
+          <div id="t1" class="head">Phares restés allumés.</div>
+        </div>
+        <div style="position:absolute;left:120px;top:110px;width:760px">
+          <div id="t2" class="head">Au matin, batterie à plat.</div>
+        </div>
+        <div style="position:absolute;left:120px;top:110px;width:1300px">
+          <div id="t3" class="head" style="font-size:84px">Et si un passant pouvait<br><span style="color:var(--signal)">prévenir le propriétaire</span> ?</div>
+        </div>
+      </section>
+
+      <!-- S2 · Le scan (5,4 → 9,45) -->
+      <section data-hf-id="hf-qpzc" id="s2" class="clip" data-start="9.15" data-duration="4.05" data-track-index="1">
+        <div data-hf-id="hf-xa86" class="stage"><div data-hf-id="hf-uzmy" id="s2-cam" class="cam">
+          <div data-hf-id="hf-8pdb" id="s2-glass" class="full" style="background:radial-gradient(ellipse at 50% 45%, #2a2d34 0%, #121318 55%, #08090b 100%)"></div>
+          <div data-hf-id="hf-0y6d" id="s2-refl" class="full" style="background:linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.05) 42%, rgba(255,255,255,0) 52%)"></div>
+          <div data-hf-id="hf-uhbt" id="s2-sticker-wrap" class="center"><div data-hf-id="hf-5x54" id="s2-sticker" style="width:380px;height:380px"></div></div>
+          <div data-hf-id="hf-l1nv" id="s2-parts" class="full"></div>
+          <div data-hf-id="hf-ovk4" id="s2-brackets" class="full"></div>
+          <div data-hf-id="hf-t8h2" id="s2-scan" style="position:absolute;left:740px;top:330px;width:440px;height:4px;background:linear-gradient(90deg, rgba(240,192,0,0), var(--signal), rgba(240,192,0,0));box-shadow:0 0 22px 4px rgba(240,192,0,.45);opacity:0"></div>
+          <div data-hf-id="hf-ajol" id="s2-flash" class="ring" style="left:960px;top:540px;width:400px;height:400px;margin:-200px 0 0 -200px;border-width:6px"></div>
+          <div data-hf-id="hf-bs1h" id="s2-phone"></div>
+          <div data-hf-id="hf-kmn7" id="s2-node" class="node" style="left:960px;top:540px;opacity:0"></div>
+        </div></div>
+        <div data-hf-id="hf-6d6k" id="s2-mask" class="full" style="border:26px solid #000;border-radius:96px;box-shadow:0 0 0 400px #000"></div>
+        <div data-hf-id="hf-y1y4" style="position:absolute;left:0;right:0;top:104px;text-align:center"><div data-hf-id="hf-dlgj" id="t4" class="head sm">Il scanne le sticker.</div></div>
+        <div data-hf-id="hf-sigh" id="t5a" class="chip" style="left:400px;top:430px">Sans application</div>
+        <div data-hf-id="hf-for4" id="t5b" class="chip" style="left:1250px;top:360px">Sans compte</div>
+        <div data-hf-id="hf-zi94" id="t5c" class="chip" style="left:1270px;top:620px">Anonyme</div>
+      </section>
+
+      <!-- S3 · L'alerte (9,3 → 17,0) -->
+      <section data-hf-id="hf-sm40" id="s3" class="clip" data-start="13.05" data-duration="8.7" data-track-index="0">
+        <div data-hf-id="hf-3u59" class="stage" style="perspective:1800px"><div data-hf-id="hf-zov7" id="s3-cam" class="cam">
+          <div data-hf-id="hf-0sys" id="s3-ring" class="full" style="transform-style:preserve-3d"></div>
+          <div data-hf-id="hf-vozw" id="s3-phone"></div>
+          <div data-hf-id="hf-8n2k" id="s3-layers" class="full" style="transform-style:preserve-3d"></div>
+          <div data-hf-id="hf-k55n" id="s3-pill" style="position:absolute;left:783px;top:727px;width:354px;height:50px;border-radius:12px;background:var(--signal);opacity:0"></div>
+          <div data-hf-id="hf-akzl" id="s3-node" class="node" style="left:960px;top:752px;opacity:0"></div>
+          <div data-hf-id="hf-35iv" id="s3-touch" style="position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;background:rgba(255,255,255,.35);border:2px solid rgba(255,255,255,.7);opacity:0"></div>
+        </div></div>
+        <div data-hf-id="hf-rh5q" style="position:absolute;left:120px;top:420px;width:560px">
+          <div data-hf-id="hf-45s6" id="t6" class="head sm">Quelques secondes suffisent.</div>
+        </div>
+      </section>
+
+      <!-- S4a · Traversée (16,8 → 18,85) -->
+      <section data-hf-id="hf-3l3n" id="s4a" class="clip" data-start="21.55" data-duration="2.05" data-track-index="1">
+        <div data-hf-id="hf-8uuv" class="stage" style="perspective:1200px"><div data-hf-id="hf-joax" id="s4a-cam" class="cam">
+          <div data-hf-id="hf-96vu" id="s4a-plane" style="position:absolute;left:-1040px;top:-1820px;width:4000px;height:4000px;transform-origin:2000px 2000px;transform-style:preserve-3d">
+            <div data-hf-id="hf-k50i" id="s4a-grid" class="full"></div>
+            <svg data-hf-id="hf-wktc" id="s4a-svg" width="4000" height="4000" style="position:absolute;inset:0"></svg>
+            <div data-hf-id="hf-ezw2" id="s4a-node" class="node" style="left:2000px;top:2600px;width:44px;height:44px;margin:-22px 0 0 -22px"></div>
+          </div>
+        </div></div>
+        <div data-hf-id="hf-pkv9" id="s4a-fill" class="full" style="background:radial-gradient(circle at 50% 50%, rgba(255,226,120,.9) 0%, rgba(240,192,0,.45) 9%, rgba(240,192,0,.08) 26%, #0e0e11 48%);opacity:0"></div>
+      </section>
+
+      <!-- S4b · Notification (18,6 → 20,7) -->
+      <section data-hf-id="hf-w6u7" id="s4b" class="clip" data-start="23.35" data-duration="2.1" data-track-index="0">
+        <div data-hf-id="hf-5eg3" id="s4b-bokeh" class="full" style="background:#120f0c"></div>
+        <div data-hf-id="hf-xoj7" class="stage"><div data-hf-id="hf-i2d6" id="s4b-cam" class="cam">
+          <div data-hf-id="hf-60nd" id="s4b-phone"></div>
+        </div></div>
+        <div data-hf-id="hf-pfpl" style="position:absolute;left:120px;top:250px">
+          <div data-hf-id="hf-y2wb" id="t7" class="head sm" style="width:640px">Le propriétaire est prévenu.</div>
+          <div data-hf-id="hf-lw9j" id="s4b-states" style="margin-top:48px">
+            <div data-hf-id="hf-qzrh" class="state" style="color:var(--info)"><i data-hf-id="hf-wt6k"></i>Envoyée</div>
+            <div data-hf-id="hf-ed92" class="state" style="color:var(--ink)"><i data-hf-id="hf-zeb8"></i>Vue</div>
+            <div data-hf-id="hf-yucc" class="state" style="color:var(--warn)"><i data-hf-id="hf-y7e5"></i>Prise en compte</div>
+            <div data-hf-id="hf-8cqk" class="state todo"><i data-hf-id="hf-ylp6"></i>Résolue</div>
+          </div>
+        </div>
+        <div data-hf-id="hf-c7lv" id="s4b-fill" class="full" style="background:radial-gradient(circle at 66% 30%, rgba(255,226,120,.9) 0%, rgba(240,192,0,.45) 9%, rgba(240,192,0,.08) 26%, #0e0e11 48%);opacity:1"></div>
+      </section>
+
+      <!-- S4c · Respiration (20,625 → 22,6) -->
+      <section data-hf-id="hf-04a0" id="s4c" class="clip" data-start="25.375" data-duration="1.975" data-track-index="1">
+        <div data-hf-id="hf-8x1p" id="s4c-cam" class="full">
+          <div data-hf-id="hf-fm1z" id="s4c-num" class="mono" style="position:absolute;left:0;right:0;top:250px;text-align:center;font-size:44px;letter-spacing:.18em;color:var(--muted);opacity:0">06 •• •• •• 47</div>
+          <div data-hf-id="hf-63f3" id="s4c-node" class="node" style="left:960px;top:420px"></div>
+          <div data-hf-id="hf-5p1d" id="s4c-r" class="ring" style="left:960px;top:420px;width:120px;height:120px;margin:-60px 0 0 -60px;border-color:rgba(240,192,0,.6)"></div>
+          <div data-hf-id="hf-r63e" style="position:absolute;left:0;right:0;top:560px;text-align:center"><div data-hf-id="hf-owy3" id="t8" class="head">Ses coordonnées restent privées.</div></div>
+        </div>
+        <div data-hf-id="hf-pndh" id="s4c-iris" class="ring" style="left:960px;top:420px;width:200px;height:200px;margin:-100px 0 0 -100px;border-width:10px"></div>
+      </section>
+
+      <!-- S5 · Le quartier (22,45 → 32,0) -->
+      <section data-hf-id="hf-faqq" id="s5" class="clip" data-start="27.2" data-duration="7.3938" data-track-index="0">
+        <div data-hf-id="hf-5lzt" id="s5-mapstage" class="stage" style="perspective:1500px">
+          <div data-hf-id="hf-kq71" id="s5-cam" class="cam">
+            <div data-hf-id="hf-uk4l" id="s5-city" style="position:absolute;left:-2040px;top:-2460px;width:6000px;height:6000px;transform-origin:3000px 3000px;transform-style:preserve-3d">
+              <div data-hf-id="hf-b175" id="s5-cityfield" class="full"></div>
+              <svg data-hf-id="hf-jwo7" id="s5-arcs" width="6000" height="6000" style="position:absolute;inset:0"></svg>
+              <div data-hf-id="hf-uo7y" id="s5-plane" style="position:absolute;left:2025px;top:1655px;width:1950px;height:2950px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%)">
+                <img data-hf-id="hf-rtw4" src="assets/map/map_base.jpg" alt="" style="position:absolute;inset:0;width:1950px;height:2950px;filter:brightness(1.12) contrast(1.06)" />
+                <img data-hf-id="hf-4vpq" id="s5-full" src="assets/map/map_full.jpg" alt="" style="position:absolute;inset:0;width:1950px;height:2950px;opacity:0;filter:brightness(1.12) contrast(1.06)" />
+                <div data-hf-id="hf-jrsd" id="s5-overlays" class="full"></div>
+                <div data-hf-id="hf-p49c" id="s5-user" class="dot" style="left:948px;top:1464px;width:48px;height:48px;background:var(--info);border:7px solid #fff"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-hf-id="hf-gt3d" id="s5-dim" class="full" style="background:var(--bg);opacity:0"></div>
+        <div data-hf-id="hf-s8iw" id="s5-scrim" class="scrim-b"></div>
+        <div data-hf-id="hf-usnd" style="position:absolute;left:120px;bottom:120px"><div data-hf-id="hf-lyw4" id="t9" class="head">Toute la rue veille.</div></div>
+        <div data-hf-id="hf-y2u8" class="stage"><div data-hf-id="hf-lsvp" id="s5b-cam" class="cam">
+          <div data-hf-id="hf-gqom" id="s5b-phone"></div>
+          <div data-hf-id="hf-4a4e" id="s5b-card" class="card" style="left:200px;top:330px;width:620px;padding:36px 40px;opacity:0">
+            <div data-hf-id="hf-f73j" style="display:flex;gap:24px;align-items:center">
+              <div data-hf-id="hf-ak4e" style="width:88px;height:88px;border-radius:50%;background:var(--danger);border:6px solid #fff;display:flex;align-items:center;justify-content:center;font-size:42px">🚛</div>
+              <div data-hf-id="hf-yeow"><div data-hf-id="hf-kinj" style="font-size:36px;font-weight:700">Camion de fourrière</div><div data-hf-id="hf-itgk" style="font-size:22px;color:var(--muted);margin-top:6px">Rue Oberkampf, 75011 Paris</div></div>
+            </div>
+            <div data-hf-id="hf-dica" style="display:flex;align-items:center;justify-content:space-between;margin-top:34px">
+              <div data-hf-id="hf-ledr" style="display:flex;align-items:center;gap:14px;font-size:26px;color:var(--muted)">
+                <svg data-hf-id="hf-1hnq" width="54" height="54" viewBox="0 0 54 54"><circle data-hf-id="hf-vq8c" cx="27" cy="27" r="22" fill="none" stroke="var(--line)" stroke-width="5"/><circle data-hf-id="hf-enav" id="s5b-timer" cx="27" cy="27" r="22" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-dasharray="138.2" stroke-dashoffset="0" transform="rotate(-90 27 27)"/></svg>
+                <span data-hf-id="hf-2k2b">Éphémère</span>
+              </div>
+              <div data-hf-id="hf-0zit" style="font-size:26px;color:var(--muted)">Confirmations <b data-hf-id="hf-kyx8" id="s5b-count" style="color:var(--ink);font-size:34px;margin-left:8px">1</b></div>
+            </div>
+            <div data-hf-id="hf-ob52" id="s5b-confirm" style="margin-top:30px;height:72px;border-radius:16px;border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600">👍 Confirmer</div>
+          </div>
+          <div data-hf-id="hf-2kmd" id="t10" style="position:absolute;left:200px;top:240px;font-size:26px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:0">Fourrière signalée · 500 m</div>
+          <div data-hf-id="hf-5r4m" id="t10-line" style="position:absolute;left:200px;top:290px;width:620px;height:3px;background:var(--danger);transform-origin:0 50%;opacity:0"></div>
+        </div></div>
+        <div data-hf-id="hf-vap1" class="stage"><div data-hf-id="hf-eswr" id="s5d-cam" class="cam"><div data-hf-id="hf-aswa" id="s5d-field" class="full" style="transform-style:preserve-3d"></div></div></div>
+      </section>
+
+      <!-- SR · Les récompenses (34,69 → 49,75) -->
+      <section id="sr" class="clip" data-start="34.6187" data-duration="15" data-track-index="1">
+        <div class="full" style="background:radial-gradient(ellipse at 55% 55%, #1b1e26 0%, #0e0e11 68%)"></div>
+        <div id="sr-glow" class="full" style="opacity:0;background:radial-gradient(circle at 50% 52%, rgba(240,192,0,.22) 0%, rgba(240,192,0,0) 38%)"></div>
+        <div class="stage" style="perspective:1800px"><div id="sr-cam" class="cam">
+          <div id="sr-pills"></div>
+          <div id="sr-phone"></div>
+          <div id="sr-counter" style="position:absolute;left:0;right:0;top:330px;text-align:center;opacity:0;transform-origin:50% 50%">
+            <div id="sr-n" style="font-family:Fraunces;font-weight:600;font-size:250px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums">2 060</div>
+            <div style="font-size:40px;font-weight:600;color:var(--muted);margin-top:14px">points disponibles</div>
+          </div>
+          <div id="sr-tap" style="position:absolute;left:1430px;top:885px;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:rgba(255,255,255,.35);border:3px solid #fff;opacity:0"></div>
+          <div id="sr-cards" class="full" style="transform-style:preserve-3d"></div>
+          <div id="sr-parts" class="full"></div>
+          <div id="sr-minus" style="position:absolute;left:1260px;top:110px;padding:14px 26px;border-radius:999px;background:rgba(249,148,31,.16);border:2px solid var(--warn);color:var(--warn);font-size:40px;font-weight:800;opacity:0">−500 pts</div>
+          <div id="sr-stamp" style="position:absolute;left:400px;top:-40px;padding:12px 26px;border-radius:999px;background:var(--ok);color:#06140c;font-size:34px;font-weight:800;opacity:0;white-space:nowrap">✓ Échange confirmé</div>
+          
+          <div id="sr-node" class="node" style="left:960px;top:540px;opacity:0"></div>
+        </div></div>
+        <div style="position:absolute;left:0;right:0;top:120px;text-align:center"><div id="t16" class="head sm">Chaque geste utile rapporte des points.</div></div>
+        <div style="position:absolute;left:120px;top:84px"><div id="t17" class="head sm">Échangez-les contre des cartes cadeaux.</div></div>
+        <div style="position:absolute;left:120px;top:84px"><div id="t18" class="head sm">Ou soutenez une <span style="color:var(--accent)">association.</span></div></div>
+      </section>
+
+      <!-- S8 · Signature (39,375 → 45) -->
+      <section data-hf-id="hf-gngt" id="s8" class="clip" data-start="49.6187" data-duration="6.6313" data-track-index="1">
+        <div data-hf-id="hf-hwyf" id="s8-lockup" class="full">
+          <div data-hf-id="hf-0oij" class="center"><div data-hf-id="hf-orpp" id="s8-lock-inner" style="position:relative;width:300px;height:300px">
+            <svg data-hf-id="hf-72pj" id="mark" width="300" height="300" viewBox="0 0 32 32" fill="none" style="overflow:visible">
+              <g data-hf-id="hf-psqv" stroke="#f4f3f0" stroke-opacity=".32" stroke-width="1">
+                <path data-hf-id="hf-496r" class="g" d="M2 11h28" /><path data-hf-id="hf-nboc" class="g" d="M2 21h28" /><path data-hf-id="hf-nnbl" class="g" d="M11 2v28" /><path data-hf-id="hf-2mu2" class="g" d="M21 2v28" />
+              </g>
+              <circle data-hf-id="hf-5t7j" id="m-halo" cx="16" cy="16" r="9.5" stroke="#f4f3f0" stroke-opacity=".55" stroke-width="1.4" />
+              <circle data-hf-id="hf-4jsa" id="m-ring" cx="16" cy="16" r="6" stroke="#f0c000" stroke-width="1.6" />
+              <circle data-hf-id="hf-yj4h" id="m-node" cx="16" cy="16" r="3" fill="#f0c000" />
+            </svg>
+            <div data-hf-id="hf-nqk1" id="s8-word" style="transform-origin:0 50%;position:absolute;left:334px;top:92px;font-size:96px;font-weight:600;letter-spacing:.16em;color:var(--ink);opacity:0">UACN</div>
+          </div></div>
+        </div>
+        <div data-hf-id="hf-12vf" style="position:absolute;left:150px;top:330px">
+          <div data-hf-id="hf-qvqo" id="t14" class="head" style="font-size:120px">Veillez sur les autres.</div>
+          <div data-hf-id="hf-vdn9" id="t15" class="head" style="font-size:120px;margin-top:6px">Quelqu'un veille sur <span data-hf-id="hf-h9w8" style="color:var(--accent)">vous.</span></div>
+          <div data-hf-id="hf-4ia7" id="s8-cta" style="margin-top:70px;display:flex;align-items:center;gap:44px;opacity:0">
+            <div data-hf-id="hf-rjut" id="s8-btn" class="btn" style="position:relative;overflow:hidden">Protéger mon véhicule
+              <svg data-hf-id="hf-svat" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path data-hf-id="hf-8gds" d="M5 12h14"/><path data-hf-id="hf-bnog" d="m12 5 7 7-7 7"/></svg>
+              <span data-hf-id="hf-urnv" id="s8-gloss" style="position:absolute;top:-20px;left:-200px;width:120px;height:140px;background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.6), rgba(255,255,255,0))"></span>
+            </div>
+            <div data-hf-id="hf-guls" id="s8-url" style="display:flex;align-items:center;gap:18px;font-size:44px;font-weight:600;color:var(--ink);opacity:0"><span data-hf-id="hf-s8p0" id="s8-emb" style="width:64px;height:64px;display:block"></span>uacn.app</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Finitions -->
+      <audio id="mix" src="audio/mix_pulse.wav" data-start="0" data-duration="56.25" data-track-index="10" data-volume="1"></audio>
+      <div data-hf-id="hf-na7n" id="fx" class="clip" data-start="0" data-duration="56.25" data-track-index="5" style="pointer-events:none">
+        <div data-hf-id="hf-f6d6" id="grain"></div><div data-hf-id="hf-h7i3" id="vignette"></div>
+      </div>
+    </div>
+
+    <script>
+      // ===== Grille musicale : 128 BPM, mesure = 1,875 s =====
+      const BEAT = 60 / 128, BAR = BEAT * 4;
+      const M = (m, b = 1) => (m - 1) * BAR + (b - 1) * BEAT;
+      const $ = (s) => document.querySelector(s);
+      const H = (tag, css = "", html = "", parent) => { const e = document.createElement(tag); if (css) e.style.cssText = css; if (html) e.innerHTML = html; if (parent) parent.appendChild(e); return e; };
+      // PRNG seedé : dispersions reproductibles.
+      const rng = (s) => () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+      // ===== Emblème sticker (AuthShell.jsx : Lucide Shield + QrCode) =====
+      let embN = 0;
+      const emblem = (size, shadow = true) => { const id = "eg" + embN++;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" style="display:block;${shadow ? "filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))" : ""}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c000"/><stop offset="1" stop-color="#f3cb2e"/></linearGradient></defs>
+        <rect width="48" height="48" rx="16" fill="url(#${id})"/>
+        <g transform="translate(10 10) scale(1.1667)" fill="none" stroke="#14150f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></g>
+        <g transform="translate(17 17) scale(.5833)" fill="none" stroke="#14150f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".92"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></g></svg>`; };
+      ["#s1-sticker", "#s2-sticker", "#s8-emb"].forEach((s) => {
+        const el = $(s), size = parseInt(el.style.width, 10);
+        el.innerHTML = emblem(size, s !== "#s1-sticker");
+      });
+
+      // ===== Téléphones (écrans réels capturés depuis le front UACN) =====
+      const phone = (host, screens, idp) => {
+        const p = H("div", "", "", $(host)); p.className = "phone"; p.id = idp;
+        const sc = H("div", "", "", p); sc.className = "screen";
+        screens.forEach((src, i) => { const im = H("img", "", "", sc); im.src = "assets/screens/" + src; im.id = idp + "-" + i; if (i) im.className = "hide"; });
+        return p;
+      };
+      phone("#s2-phone", ["04_alerte_choix_type.jpg"], "p2").style.opacity = "0";
+      phone("#s3-phone", ["04_alerte_choix_type.jpg", "05_alerte_recherche_feux.jpg", "06_alerte_etape_photo.jpg", "07_alerte_photo_ajoutee.jpg", "08_alerte_recap.jpg", "09_alerte_envoyee.jpg"], "p3");
+      phone("#s4b-phone", ["10_proprio_mon_espace.jpg", "11_proprio_alerte_suivi.jpg"], "p4");
+      phone("#sr-phone", ["R01_catalogue_haut.jpg", "R09_fiche_ubereats.jpg", "R11_catalogue_apres.jpg", "R10_echanges_apres.jpg"], "srph").style.opacity = "0";
+      H("div", "position:absolute;left:10px;top:162px;width:96px;height:44px;background:#0d0e10;z-index:5", "", $("#srph .screen")).id = "srph-cover";
+      phone("#s5b-phone", ["13_carte_liste_alertes.jpg"], "p5").style.opacity = "0";
+      // Notification iOS recréée (contenu = alerte push UACN).
+      const notif = H("div", "", `<div style="width:46px;height:46px;flex:none">${emblem(46, false)}</div><div><div class="t"><span>UACN</span><span>maintenant</span></div><b>Alerte reçue</b><span class="s">Feux allumés · Rue Oberkampf</span></div>`, $("#p4 .screen"));
+      notif.className = "notif"; notif.id = "s4b-notif";
+      H("div", "position:absolute;left:195px;top:60px;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:3px solid #f0c000;opacity:0", "", $("#p4 .screen")).id = "s4b-halo";
+
+      // ===== S2 : équerres du viseur + particules de dissolution =====
+      (() => {
+        const b = $("#s2-brackets"), L = 64, W = 6, box = { x: 720, y: 300, w: 480, h: 480 };
+        [[0, 0, "top", "left"], [1, 0, "top", "right"], [0, 1, "bottom", "left"], [1, 1, "bottom", "right"]].forEach(([cx, cy, v, h], k) => {
+          const e = H("div", `position:absolute;left:${box.x + cx * box.w - (cx ? L : 0)}px;top:${box.y + cy * box.h - (cy ? L : 0)}px;width:${L}px;height:${L}px;border-${v}:${W}px solid #f0c000;border-${h}:${W}px solid #f0c000;border-${v}-${h}-radius:22px;opacity:0`, "", b);
+          e.className = "br"; e.dataset.k = k;
+        });
+        const parts = $("#s2-parts"), r = rng(7);
+        for (let k = 0; k < 140; k++) {
+          const i = k % 12, j = Math.floor(k / 12);
+          const e = H("div", `position:absolute;left:${960 - 66 + i * 11}px;top:${540 - 66 + j * 11}px;width:9px;height:9px;border-radius:2px;background:${k % 9 ? "#14150f" : "#f0c000"};opacity:0`, "", parts);
+          e.className = "pt"; e.dataset.x = ((r() - 0.5) * 1900).toFixed(0); e.dataset.y = ((r() - 0.5) * 1100).toFixed(0); e.dataset.z = (300 + r() * 900).toFixed(0); e.dataset.r = ((r() - 0.5) * 540).toFixed(0);
+        }
+      })();
+
+      // ===== S3 : anneau des 17 types d'alertes (src/lib/alertTypes.js) =====
+      // 3 cartes découpées dans la capture 04 (app 24/11/2026)
+      const TYPES3 = [["feux", 590, 470], ["stationnement", 1330, 320], ["pneu", 1390, 585], ["choc", 530, 760], ["cles", 1330, 850]];
+      TYPES3.forEach(([n, x, y], k) => {
+        const c = H("div", `position:absolute;left:${x - 160}px;top:${y - 125}px;width:320px;height:250px;border-radius:30px;opacity:0;background:url(assets/types/${n}.jpg) center/100% 100%;box-shadow:0 30px 60px rgba(0,0,0,.55)${k ? "" : ", 0 0 0 4px #f0c000, 0 0 50px rgba(240,192,0,.45)"}`, "", $("#s3-ring"));
+        c.id = "ac" + k; c.dataset.x = x; c.dataset.y = y;
+      });
+      // Écran récap éclaté en 4 couches (tranches de la capture 08).
+      const SL = [[0, 108, "Minuteur", "La page expire vite"], [108, 262, "Type d'alerte", "Feux allumés"], [262, 302, "Véhicule", "Identifié par son sticker"], [302, 512, "Photo", "Optionnelle"], [512, 548, "Position GPS", "Ajoutée automatiquement"], [548, 600, "Points", "Crédités après l'envoi"], [600, 672, "Envoi", "Un seul geste"]];
+      SL.forEach(([y0, y1, lab, sub], k) => {
+        const d = H("div", `position:absolute;left:765px;top:${118 + y0}px;width:390px;height:${y1 - y0}px;background:url(assets/screens/08_alerte_recap.jpg) 0 ${-y0}px / 390px 844px no-repeat;border-radius:${k === 0 ? "47px 47px 0 0" : "0"};opacity:0;box-shadow:0 30px 60px rgba(0,0,0,.45)`, "", $("#s3-layers"));
+        d.className = "slice"; d.id = "sl" + k;
+        const LY = [44, 170, 262, 392, 500, 580, 656]; // légendes espacées d'au moins 70 px
+        const l = H("div", `left:${1215}px;top:${118 + LY[k] - 22}px`, `${lab}<small>${sub}</small>`, $("#s3-layers")); l.className = "label3d"; l.id = "sll" + k;
+      });
+
+      // ===== S4a : ville vue du ciel (trame urbaine du logo) =====
+      (() => {
+        const g = $("#s4a-grid"), r = rng(11);
+        g.style.background = "repeating-linear-gradient(0deg, rgba(168,171,179,.28) 0 3px, transparent 3px 120px), repeating-linear-gradient(90deg, rgba(168,171,179,.28) 0 3px, transparent 3px 120px)";
+        for (let k = 0; k < 220; k++) { // îlots et fenêtres éclairées
+          const i = Math.floor(r() * 33), j = Math.floor(r() * 33);
+          const blk = H("div", `position:absolute;left:${i * 120 + 14}px;top:${j * 120 + 14}px;width:92px;height:92px;border-radius:6px;background:rgba(31,34,40,${(0.5 + r() * 0.4).toFixed(2)})`, "", g);
+          if (r() < 0.55) for (let w = 0; w < 4; w++) H("div", `position:absolute;left:${10 + (w % 2) * 44}px;top:${12 + Math.floor(w / 2) * 40}px;width:26px;height:16px;border-radius:2px;background:rgba(255,226,170,${(0.1 + r() * 0.5).toFixed(2)})`, "", blk);
+        }
+        const pts = [[2000, 2600], [2000, 2240], [2360, 2240], [2360, 1880], [2000, 1880], [2000, 1520], [2480, 1520]];
+        const svg = $("#s4a-svg");
+        svg.innerHTML = `<polyline id="s4a-trail" points="${pts.map((p) => p.join(",")).join(" ")}" fill="none" stroke="#f0c000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 14px rgba(240,192,0,.8))"/>`;
+        window.__s4aPts = pts;
+      })();
+
+      // ===== S4b : bokeh chaud (lieu du propriétaire) =====
+      (() => { const b = $("#s4b-bokeh"), r = rng(23);
+        for (let k = 0; k < 26; k++) { const s = 60 + r() * 220;
+          H("div", `position:absolute;left:${r() * 1920 - s / 2}px;top:${r() * 1080 - s / 2}px;width:${s}px;height:${s}px;border-radius:50%;background:rgba(${200 + r() * 55 | 0},${120 + r() * 70 | 0},${40 + r() * 40 | 0},${(0.06 + r() * 0.14).toFixed(2)});filter:blur(${6 + r() * 14 | 0}px)`, "", b); } })();
+
+      // ===== S5 : alertes communautaires sur la carte (positions de la capture map_full) =====
+      const ALERTS = [[`<svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>`, 624, 1212, "var(--danger)"], [`<svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>`, 1365, 1788, "var(--danger)"], [`<svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>`, 1560, 978, "var(--danger)"], [`<svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>`, 330, 1977, "var(--warn)"]]; // positions et icônes de la carte capturée (app 24/11/2026)
+      ALERTS.forEach(([em, x, y, col], k) => {
+        const z = H("div", `left:${x}px;top:${y}px;border:5px solid ${col};background:radial-gradient(circle, rgba(229,72,77,.18), rgba(229,72,77,.06))`, "", $("#s5-overlays")); z.style.borderWidth = "4px"; z.style.borderColor = col === "var(--warn)" ? "rgba(249,148,31,.7)" : "rgba(229,72,77,.7)"; z.style.background = col === "var(--warn)" ? "radial-gradient(circle, rgba(249,148,31,.14), rgba(249,148,31,.03))" : "radial-gradient(circle, rgba(229,72,77,.16), rgba(229,72,77,.03))"; z.className = "zone"; z.id = "z" + k;
+        const m = H("div", `left:${x}px;top:${y}px;background:#16181d;border:7px solid ${col};color:${col};box-shadow:0 0 0 10px rgba(0,0,0,.25), 0 16px 40px rgba(0,0,0,.6)`, em, $("#s5-overlays")); m.className = "marker"; m.id = "mk" + k;
+      });
+      (() => { // ville de signaux autour du quartier
+        const f = $("#s5-cityfield"), r = rng(41), cols = ["rgba(168,171,179,.55)", "rgba(168,171,179,.55)", "#9671d6", "#e5484d", "#5591f1"];
+        const pts = [];
+        for (let k = 0; k < 260; k++) {
+          const a = r() * Math.PI * 2, d = 900 + Math.pow(r(), 0.7) * 2900, x = 3000 + Math.cos(a) * d, y = 3000 + Math.sin(a) * d * 0.9;
+          if (x > 2025 && x < 3975 && y > 1655 && y < 4605) continue;
+          const c = cols[k % 5], s = c[0] === "#" ? 26 : 16;
+          const e = H("div", `left:${x - s / 2}px;top:${y - s / 2}px;width:${s}px;height:${s}px;background:${c};opacity:0;${c === "#e5484d" ? "box-shadow:0 0 0 18px rgba(229,72,77,.15)" : ""}`, "", f);
+          e.className = "dot cf"; e.dataset.d = d.toFixed(0); pts.push([x, y]);
+        }
+        let paths = "";
+        for (let k = 0; k < 14; k++) { const [x1, y1] = pts[(k * 17) % pts.length], [x2, y2] = pts[(k * 31 + 7) % pts.length], mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 500;
+          paths += `<path class="arc" d="M${x1.toFixed(0)} ${y1.toFixed(0)} Q${mx.toFixed(0)} ${my.toFixed(0)} ${x2.toFixed(0)} ${y2.toFixed(0)}" fill="none" stroke="#f0c000" stroke-opacity=".55" stroke-width="6" stroke-dasharray="4000" stroke-dashoffset="4000"/>`; }
+        $("#s5-arcs").innerHTML = paths;
+        // champ de points (S5d)
+        const fd = $("#s5d-field");
+        for (let j = 0; j < 17; j++) for (let i = 0; i < 31; i++) {
+          const x = 960 + (i - 15) * 64, y = 540 + (j - 8) * 64, hot = ((i * 7 + j * 13) % 11) === 0;
+          const e = H("div", `left:${x - 7}px;top:${y - 7}px;width:14px;height:14px;background:${hot ? "#f0c000" : "rgba(168,171,179,.6)"};opacity:0`, "", fd);
+          e.className = "dot hf"; e.dataset.d = Math.hypot(i - 15, j - 8).toFixed(2); e.dataset.x = (960 - x).toFixed(0); e.dataset.y = (540 - y).toFixed(0);
+        }
+      })();
+
+      // ===== Découpage des titres en mots =====
+      const split = (sel) => { const el = $(sel);
+        const walk = (node) => [...node.childNodes].forEach((ch) => {
+          if (ch.nodeType === 3) { const frag = document.createDocumentFragment();
+            ch.textContent.split(/(\s+)/).forEach((p) => { if (!p) return; if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(" ")); return; }
+              const w = document.createElement("span"); w.className = "w"; const wi = document.createElement("span"); wi.className = "wi"; wi.textContent = p; w.appendChild(wi); frag.appendChild(w); });
+            node.replaceChild(frag, ch);
+          } else if (ch.nodeType === 1 && !ch.classList.contains("w")) walk(ch);
+        });
+        walk(el); return el.querySelectorAll(".wi"); };
+      const W = {}; ["#t1", "#t2", "#t3", "#t4", "#t6", "#t7", "#t8", "#t9", "#t14", "#t15", "#t16", "#t17", "#t18"].forEach((s) => (W[s] = split(s)));
+
+      // =====================================================================
+      // TIMELINE : positions absolues sur la grille (dossier §5 et §5.9)
+      // =====================================================================
+      const tl = gsap.timeline({ paused: true, defaults: { immediateRender: false } });
+      let T = tl;
+      const sub = (at, ts = 1) => { T = gsap.timeline({ defaults: { immediateRender: false } }); tl.add(T, at); if (ts !== 1) T.timeScale(ts); };
+      const rise = (s, t, st = 0.07, dur = 0.55) => T.fromTo(W[s], { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: dur, ease: "expo.out", stagger: st }, t);
+      const out = (s, t, dur = 0.3) => T.to(W[s], { yPercent: -110, opacity: 0, duration: dur, ease: "power3.in", stagger: 0.02 }, t);
+      const pulse = (el, t, s = 1.18) => T.fromTo(el, { scale: 1 }, { scale: s, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, t);
+      const ringOut = (el, t, to = 3.2, op = 0.6) => T.fromTo(el, { scale: 0.6, opacity: op }, { scale: to, opacity: 0, duration: 0.7, ease: "expo.out" }, t);
+      const swap = (img, t, d = 0.06) => T.to(img, { opacity: 1, duration: d, ease: "none" }, t);
+
+      sub(0, (5.4 + 0.6164) / 9.15); // le début est ralenti pour mieux se lire (6,02 s → 9,15 s)
+      // ---------- S1 0 → 5,55 : le problème, en motion design ----------
+      (() => {
+        const r = rng(5);
+        for (let k = 0; k < 70; k++) { const s = 1 + r() * 2.5; H("div", `position:absolute;left:${r() * 1920}px;top:${r() * 520}px;width:${s}px;height:${s}px;border-radius:50%;background:#f4f3f0;opacity:${(0.2 + r() * 0.6).toFixed(2)}`, "", $("#s1-stars")); }
+        let x = -60;
+        while (x < 2000) { const w = 120 + r() * 200, h = 160 + r() * 340;
+          const b = H("div", `position:absolute;left:${x}px;top:${870 - h}px;width:${w}px;height:${h}px;background:#11141b;border-top:2px solid #1d2129`, "", $("#s1-skyline"));
+          for (let j = 30; j < h - 30; j += 44) for (let i = 18; i < w - 30; i += 40) if (r() < 0.32) H("div", `position:absolute;left:${i}px;top:${j}px;width:16px;height:22px;border-radius:2px;background:rgba(255,214,140,${(0.25 + r() * 0.5).toFixed(2)})`, "", b);
+          x += w + 8 + r() * 30; }
+        for (let k = 0; k < 5; k++) H("div", "flex:1;border-radius:8px;background:var(--signal)", "", $("#s1-cells")).className = "cell";
+        for (let k = 0; k < 8; k++) { const e = H("div", `position:absolute;left:${k < 4 ? 170 : 670}px;top:300px;width:40px;height:40px;border-radius:50%;background:rgba(168,171,179,.35);opacity:0`, "", $("#s1-dust")); e.className = "dst"; e.dataset.dx = ((k % 4) * 40 - 20 + (k < 4 ? 0 : 10)).toFixed(0); }
+      })();
+      const clockObj = { m: 21 * 60 + 14 }, batObj = { p: 100 };
+      const fmt = (m) => { m = Math.round(m) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+      const setClock = () => { $("#s1-time").textContent = fmt(clockObj.m); };
+      const setBat = () => { const p = batObj.p; $("#s1-pct").textContent = Math.round(p) + " %";
+        document.querySelectorAll("#s1-cells .cell").forEach((c, k) => { c.style.opacity = p > k * 20 + 0.5 ? 1 : 0.08; c.style.background = p > 40 ? "#f0c000" : p > 20 ? "#f9941f" : "#e5484d"; }); };
+      // caméra : petite poussée continue
+      T.fromTo("#s1-cam", { scale: 1.12, x: -120, y: -70 }, { scale: 1.0, x: 0, y: 0, duration: 1.2, ease: "expo.out" }, 0);
+      // Mesure 1 : la voiture entre et se gare, phares qui s'allument
+      T.fromTo("#s1-car", { x: 1500, skewX: -14, scale: 1.3, transformOrigin: "0% 100%", filter: "blur(6px)" }, { x: 0, skewX: 0, scale: 1.3, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0);
+      T.fromTo("#s1-w1", { rotation: 900, svgOrigin: "216 278" }, { rotation: 0, svgOrigin: "216 278", duration: 0.5, ease: "expo.out" }, 0);
+      T.fromTo("#s1-w2", { rotation: 900, svgOrigin: "716 278" }, { rotation: 0, svgOrigin: "716 278", duration: 0.5, ease: "expo.out" }, 0);
+      T.fromTo("#s1-body", { scaleY: 1, scaleX: 1, y: 0, rotation: 0 }, { keyframes: [{ rotation: -2.2, y: 6, scaleY: 0.98, scaleX: 1.01, duration: 0.12 }, { rotation: 1, y: -3, scaleY: 1.02, scaleX: 0.99, duration: 0.14 }, { rotation: 0, y: 0, scaleY: 1, scaleX: 1, duration: 0.16 }], ease: "sine.inOut" }, 0.4);
+      document.querySelectorAll("#s1-dust .dst").forEach((e, k) => T.fromTo(e, { opacity: 0.7, scale: 0.4, x: 0, y: 0 }, { opacity: 0, scale: 2.2, x: +e.dataset.dx * 2, y: -30 - (k % 3) * 14, duration: 0.6, ease: "power2.out" }, 0.42 + (k % 4) * 0.02));
+      T.set("#s1-hl", { attr: { fill: "#fff4d6" } }, BEAT);
+      T.fromTo("#s1-cone", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.22, ease: "expo.out" }, BEAT);
+      T.fromTo("#s1-flare", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1.5, duration: 0.18, ease: "expo.out" }, BEAT);
+      T.to("#s1-flare", { scale: 1, duration: 0.3, ease: "power2.out" }, BEAT + 0.18);
+      T.fromTo("#s1-clock", { opacity: 0, y: -40, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 0.3);
+      rise("#t1", 0.6, 0.03, 0.24);
+      out("#t1", M(2) - 0.22, 0.22);
+      // Mesure 2 : la nuit passe, la batterie se vide
+      T.to("#s1-cam", { scale: 1.12, x: -330, y: -20, duration: 0.55, ease: "expo.out" }, M(2));
+      T.to("#s1-cam", { scale: 1.16, x: -374, y: -40, duration: 1.3, ease: "none" }, M(2) + 0.55);
+      T.fromTo("#s1-bat", { opacity: 0, scale: 0.2, y: 60 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(2.4)" }, M(2));
+      rise("#t2", M(2) + 0.08, 0.03, 0.24);
+      T.fromTo(clockObj, { m: 21 * 60 + 14 }, { m: 31 * 60 + 30, duration: 1.35, ease: "power1.inOut", onUpdate: setClock }, M(2) + 0.2);
+      T.fromTo(batObj, { p: 100 }, { p: 0, duration: 1.25, ease: "none", onUpdate: setBat }, M(2) + 0.25);
+      T.fromTo("#s1-dawn", { opacity: 0 }, { opacity: 1, duration: 1.35, ease: "power1.inOut" }, M(2) + 0.2);
+      T.fromTo("#s1-moon", { y: 0, opacity: 1 }, { y: 260, opacity: 0, duration: 1.2, ease: "power1.in" }, M(2) + 0.2);
+      T.fromTo("#s1-sun", { y: 120, opacity: 0 }, { y: -40, opacity: 1, duration: 1.1, ease: "power2.out" }, M(2) + 0.5);
+      T.fromTo("#s1-stars", { opacity: 1 }, { opacity: 0, duration: 0.9 }, M(2) + 0.3);
+      T.to("#s1-moonic", { opacity: 0, duration: 0.15 }, M(2) + 0.9); T.to("#s1-sunic", { opacity: 1, duration: 0.15 }, M(2) + 0.9);
+      T.to("#s1-cone", { opacity: 0.35, duration: 0.9, ease: "power1.in" }, M(2) + 0.4);
+      T.to("#s1-cone", { keyframes: [{ opacity: 0.6, duration: 0.04 }, { opacity: 0.1, duration: 0.05 }, { opacity: 0.4, duration: 0.04 }, { opacity: 0, duration: 0.08 }] }, M(2) + 1.32);
+      T.to("#s1-flare", { opacity: 0, duration: 0.2 }, M(2) + 1.45);
+      T.set("#s1-hl", { attr: { fill: "#3a3e48" } }, M(2) + 1.5);
+      T.to("#s1-pct", { color: "#e5484d", duration: 0.1 }, M(2) + 1.45);
+      T.fromTo("#s1-bat", { x: 0 }, { keyframes: [{ x: -5 }, { x: 5 }, { x: 0 }], duration: 0.12, ease: "none" }, M(2) + 1.5);
+      out("#t2", M(3) - 0.2, 0.2);
+      const D3 = 0.6164; // temps ajouté pour lire la question
+      // Mesure 3 : retour arrière, un passant voit le sticker
+      const RW = M(3);
+      T.fromTo("#s1-rew", { opacity: 0 }, { keyframes: [{ opacity: 1, duration: 0.08 }, { opacity: 1, duration: 0.24 }, { opacity: 0, duration: 0.1 }] }, RW);
+      T.fromTo("#s1-rew", { y: 0 }, { y: -90, duration: 0.42, ease: "none" }, RW);
+      T.fromTo(clockObj, { m: 31 * 60 + 30 }, { m: 21 * 60 + 14, duration: 0.4, ease: "expo.inOut", onUpdate: setClock, immediateRender: false }, RW);
+      T.to("#s1-dawn", { opacity: 0, duration: 0.4, ease: "expo.inOut" }, RW);
+      T.to("#s1-moon", { y: 0, opacity: 1, duration: 0.4, ease: "expo.inOut" }, RW);
+      T.to("#s1-sun", { y: 120, opacity: 0, duration: 0.3 }, RW);
+      T.to("#s1-stars", { opacity: 1, duration: 0.4 }, RW);
+      T.to("#s1-sunic", { opacity: 0, duration: 0.1 }, RW + 0.2); T.to("#s1-moonic", { opacity: 1, duration: 0.1 }, RW + 0.2);
+      T.to("#s1-bat", { opacity: 0, scale: 0.4, y: 40, duration: 0.18, ease: "power3.in" }, RW - 0.12);
+      T.set("#s1-hl", { attr: { fill: "#fff4d6" } }, RW + 0.38);
+      T.to("#s1-cone", { opacity: 1, duration: 0.12 }, RW + 0.38);
+      T.to("#s1-flare", { opacity: 1, duration: 0.12 }, RW + 0.38);
+      T.to("#s1-cam", { scale: 1.0, x: 0, y: 0, duration: 0.5, ease: "expo.inOut" }, RW);
+      T.fromTo("#s1-rwchip", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.14, ease: "back.out(2.5)" }, RW);
+      T.to("#s1-rwchip", { opacity: 0, scale: 1.1, duration: 0.12, ease: "power2.in" }, RW + 0.4);
+      rise("#t3", RW + 0.2, 0.03, 0.3);
+      // le passant entre, s'arrête, voit le sticker, lève son téléphone
+      T.fromTo("#s1-walker", { x: -160 }, { x: 560, duration: 0.5, ease: "power2.out" }, RW + 0.1 + D3);
+      const step = (t, a) => { T.to("#s1-leg1", { rotation: a, duration: 0.1, ease: "sine.inOut" }, t); T.to("#s1-leg2", { rotation: -a, duration: 0.1, ease: "sine.inOut" }, t); T.to("#s1-arm", { rotation: -a * 0.8, duration: 0.1, ease: "sine.inOut" }, t);
+        T.fromTo("#s1-bob", { y: 0 }, { y: -8, duration: 0.05, yoyo: true, repeat: 1, ease: "sine.out" }, t); };
+      [24, -24, 20, -14, 8].forEach((a, i) => step(RW + 0.1 + D3 + i * 0.1, a));
+      T.to(["#s1-leg1", "#s1-leg2", "#s1-arm"], { rotation: 0, duration: 0.12, ease: "back.out(2)" }, 4.9464);
+      T.fromTo("#s1-walker", { scaleY: 1 }, { scaleY: 0.96, duration: 0.06, yoyo: true, repeat: 1 }, 4.9664);
+      T.fromTo("#s1-bang", { opacity: 0, scale: 0, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.25, ease: "back.out(3)" }, 5.0164);
+      T.fromTo("#s1-lookp", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 5.1164);
+      T.fromTo("#s1-lookp", { attr: { "stroke-dashoffset": 180 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.35, ease: "none" }, 5.1164);
+      T.fromTo("#s1-sticker", { scale: 1 }, { scale: 1.25, duration: 0.1, ease: "power2.out", yoyo: true, repeat: 1 }, 5.2164);
+      ringOut("#s1-sr1", 5.2164, 2.6, 1);
+      T.to("#s1-arm", { rotation: -105, duration: 0.2, ease: "power2.out" }, 5.2164);
+      T.to("#s1-pscreen", { background: "#f0c000", boxShadow: "0 0 18px 4px rgba(240,192,0,.7)", duration: 0.1 }, 5.3664);
+      out("#t3", 5.4664, 0.12);
+      T.to(["#s1-bang", "#s1-lookp", "#s1-clock"], { opacity: 0, duration: 0.1 }, 5.4664);
+      // plongée dans le sticker → raccord sur le viseur (S2)
+      const SX = 640 + 295 * 1.3, SY = 888 - (340 - 157) * 1.3, SZ = 9.744;
+      T.to("#s1-cam", { scale: SZ, x: 960 - SX * SZ, y: 540 - SY * SZ, duration: 0.45, ease: "power3.in" }, 5.5664);
+
+      sub(3.75); // S2 → S5 : temps de la v1 + 3,75 s
+      // ---------- S2 5,4 → 9,45 : viseur, verrouillage, dissolution ----------
+      T.set("#s2-cam", { opacity: 1, scale: 1 }, 5.4);
+      // tremblé de main (sinus déterministe)
+      T.fromTo("#s2-cam", { y: 0, rotation: 0 }, { keyframes: [{ y: 3, rotation: 0.25 }, { y: -2, rotation: -0.2 }, { y: 2, rotation: 0.15 }, { y: -3, rotation: -0.1 }, { y: 1, rotation: 0.1 }, { y: 0, rotation: 0 }], duration: 1.8, ease: "none" }, 5.7);
+      document.querySelectorAll("#s2-brackets .br").forEach((e) => { const k = +e.dataset.k, dx = (k % 2 ? 1 : -1) * 140, dy = (k > 1 ? 1 : -1) * 120;
+        T.fromTo(e, { opacity: 0, x: dx, y: dy }, { opacity: 1, x: dx * 0.25, y: dy * 0.25, duration: 0.5, ease: "expo.out" }, 5.7 + k * 0.06);
+        T.to(e, { x: 0, y: 0, duration: 0.14, ease: "back.out(3)" }, 7.5 - 0.06);
+        T.to(e, { opacity: 0, duration: 0.3 }, 8.0); });
+      T.fromTo("#s2-scan", { opacity: 0, y: 0 }, { opacity: 1, y: 440, duration: 0.7, ease: "power1.inOut" }, M(4, 2));
+      T.to("#s2-scan", { y: 0, duration: 0.6, ease: "power1.inOut" }, M(4, 2) + 0.75);
+      T.to("#s2-scan", { opacity: 0, duration: 0.1 }, 7.45);
+      rise("#t4", 5.859);
+      out("#t4", 7.75);
+      ringOut("#s2-flash", 7.5, 2.4, 1);
+      T.fromTo("#s2-sticker", { scale: 1 }, { scale: 1.06, duration: 0.05, yoyo: true, repeat: 1, ease: "power2.out" }, 7.5);
+      // Dissolution : le QR part en particules, le téléphone monte de la profondeur.
+      document.querySelectorAll("#s2-parts .pt").forEach((e, k) => {
+        T.set(e, { opacity: 1 }, 7.62);
+        T.to(e, { x: +e.dataset.x, y: +e.dataset.y, z: +e.dataset.z, rotation: +e.dataset.r, opacity: 0, duration: 1.1, ease: "power2.out" }, 7.62 + (k % 10) * 0.012);
+      });
+      T.to("#s2-sticker", { scale: 2.2, opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power3.in" }, 7.62);
+      T.to(["#s2-glass", "#s2-refl"], { opacity: 0.35, duration: 0.6 }, 7.7);
+      T.fromTo("#p2", { z: -1400, opacity: 0, rotationX: 18 }, { z: 0, opacity: 1, rotationX: 0, duration: 1.1, ease: "expo.out" }, 7.98);
+      T.fromTo("#s2-mask", { opacity: 1 }, { opacity: 0, duration: 0.5 }, 7.6);
+      [["#t5a", 8.203], ["#t5b", 8.438], ["#t5c", 8.672]].forEach(([s, t]) => {
+        T.fromTo(s, { opacity: 0, scale: 0.6, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2.2)" }, t);
+        T.to(s, { opacity: 0, scale: 0.8, y: -30, duration: 0.3, ease: "power2.in" }, 9.05);
+      });
+      T.fromTo("#s2-node", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2 }, 7.62);
+      T.to("#s2-node", { x: -16, y: -395, scale: 0.4, duration: 0.9, ease: "expo.inOut" }, 8.3);
+
+      // ---------- S3 9,3 → 17,0 ----------
+      // S3a : orbite des 17 cartes, recherche « feux »
+      T.fromTo("#s3-cam", { rotationY: -14, rotationX: 8, z: -120 }, { rotationY: 10, rotationX: 4, z: 0, duration: 1.9, ease: "power2.inOut" }, 9.375);
+      TYPES3.forEach(([, x, y], k) => {
+        T.fromTo("#ac" + k, { opacity: 0, x: 960 - x, y: 540 - y, scale: 0.35, rotationY: x > 960 ? -30 : 30, z: -200 }, { opacity: 1, x: 0, y: 0, scale: 1, rotationY: x > 960 ? -12 : 12, z: 0, duration: 0.6, ease: "expo.out" }, 9.45 + k * 0.08);
+        T.to("#ac" + k, { y: -12, duration: 1.2, ease: "sine.inOut" }, 10.05);
+        if (k) T.to("#ac" + k, { opacity: 0, filter: "blur(8px)", x: x > 960 ? 90 : -90, duration: 0.4, ease: "power2.in" }, 10.95);
+      });
+      swap("#p3-1", 10.0);
+      T.fromTo("#s3-touch", { opacity: 0, scale: 1.5, x: 590, y: 470 }, { opacity: 1, scale: 1, duration: 0.15 }, 10.7);
+      T.to("#s3-touch", { opacity: 0, duration: 0.2 }, 10.88);
+      T.to("#ac0", { scale: 1.12, rotationY: 0, duration: 0.15, ease: "power2.out", yoyo: true, repeat: 1 }, 10.75);
+      T.to("#ac0", { x: 370, y: 40, scale: 0.35, opacity: 0, duration: 0.3, ease: "power3.in" }, 11.15);
+      // S3b : sélection → photo (DROP 1)
+      T.to("#s3-cam", { rotationY: 0, rotationX: 0, scale: 1.08, duration: 0.6, ease: "expo.out" }, 11.29);
+      swap("#p3-2", 11.3, 0.12);
+      rise("#t6", 11.719);
+      T.fromTo("#s3-touch", { opacity: 0, scale: 1.4, x: 960, y: 508 }, { opacity: 1, scale: 1, duration: 0.15 }, 11.95);
+      T.to("#s3-touch", { opacity: 0, duration: 0.2 }, 12.1);
+      T.fromTo("#p3-3", { opacity: 1, clipPath: "circle(0% at 50% 48%)" }, { clipPath: "circle(80% at 50% 48%)", duration: 0.45, ease: "expo.out" }, 12.188);
+      T.fromTo("#p3 .screen", { filter: "brightness(1)" }, { filter: "brightness(2.2)", duration: 0.05, yoyo: true, repeat: 1 }, 12.188);
+      out("#t6", 12.85);
+      // S3c : écran éclaté en 4 couches
+      swap("#p3-4", 12.95, 0.12);
+      T.to("#s3-cam", { rotationY: -24, rotationX: 5, scale: 1.0, x: -170, duration: 0.6, ease: "expo.out" }, M(8));
+      T.set(["#p3-0", "#p3-1", "#p3-2", "#p3-3", "#p3-4"], { opacity: 0 }, M(8) + 0.02); T.set("#p3-4", { opacity: 1 }, M(8) + 2.62);
+      SL.forEach((_, k) => {
+        T.set("#sl" + k, { opacity: 1 }, M(8));
+        T.fromTo("#sl" + k, { z: 0 }, { z: 40 + k * 50, duration: 0.45, ease: "expo.out" }, M(8) + k * 0.03);
+        T.fromTo("#sll" + k, { opacity: 0, x: -30, z: 40 + k * 50, rotationY: 24 }, { opacity: 1, x: 0, rotationY: 24, duration: 0.3, ease: "expo.out" }, M(8) + 0.2 + k * 0.08);
+        T.to("#sll" + k, { opacity: 0, duration: 0.18 }, M(8) + 2.3);
+        T.to("#sl" + k, { z: 0, duration: 0.3, ease: "power3.inOut" }, M(8) + 2.32);
+        T.set("#sl" + k, { opacity: 0 }, M(8) + 2.64);
+      });
+      T.to("#s3-cam", { rotationY: 0, rotationX: 0, x: 0, scale: 1.05, duration: 0.35, ease: "power3.inOut" }, M(8) + 2.3);
+      sub(3.75 + 1); // à partir de l'envoi : + 1 s pour lire la vue en coupe
+      // S3d : Envoyer → le bouton devient le nœud
+      T.fromTo("#s3-touch", { opacity: 0, scale: 1.4, x: 960, y: 751 }, { opacity: 1, scale: 1, duration: 0.12 }, 14.85);
+      T.to("#s3-touch", { opacity: 0, duration: 0.15 }, 15.0);
+      T.fromTo("#s3-pill", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 15.0);
+      T.to("#s3-pill", { scaleX: 0.08, scaleY: 0.56, borderRadius: 30, duration: 0.3, ease: "expo.in" }, 15.06);
+      T.set("#s3-pill", { opacity: 0 }, 15.36);
+      T.set("#s3-node", { opacity: 1 }, 15.36);
+      swap("#p3-5", 15.2, 0.15);
+      T.to("#s3-node", { y: -900, duration: 1.25, ease: "power2.in" }, 15.6);
+      T.to("#s3-cam", { rotationX: -32, y: 420, scale: 0.9, duration: 1.4, ease: "power2.in" }, 15.45);
+
+      // ---------- S4a 16,8 → 18,85 : traversée de la ville ----------
+      T.fromTo("#s4a-plane", { rotationX: 62 }, { rotationX: 56, duration: 2, ease: "none" }, 16.8);
+      const P = window.__s4aPts; let segT = 16.875;
+      T.fromTo("#s4a-trail", { strokeDasharray: 2600, strokeDashoffset: 2600 }, { strokeDashoffset: 0, duration: 1.6, ease: "none" }, segT);
+      const segs = P.slice(1).map((p, k) => [p[0] - P[k][0], p[1] - P[k][1]]);
+      let cx = 0, cy = 0; const segDur = 1.6 / segs.length;
+      segs.forEach(([dx, dy], k) => { cx += dx; cy += dy;
+        T.to("#s4a-node", { x: cx, y: cy, duration: segDur, ease: "none" }, segT + k * segDur);
+        T.to("#s4a-plane", { x: -cx * 0.92, y: -cy * 0.92, duration: segDur, ease: "none" }, segT + k * segDur);
+        pulse("#s4a-node", segT + (k + 1) * segDur, 1.5); });
+      T.fromTo("#s4a-cam", { y: -300 }, { y: 0, duration: 0.5, ease: "expo.out" }, 16.8);
+      T.to("#s4a-node", { scale: 9, duration: 0.3, ease: "expo.in" }, 18.42);
+      T.to("#s4a-fill", { opacity: 1, duration: 0.2 }, 18.55);
+
+      // ---------- S4b 18,6 → 20,7 : notification chez le propriétaire ----------
+      T.fromTo("#s4b-fill", { opacity: 1, clipPath: "circle(150% at 50% 50%)" }, { clipPath: "circle(0% at 66% 30%)", duration: 0.35, ease: "expo.in" }, 18.6);
+      T.fromTo("#p4", { x: 330, rotationX: 38, y: 80, scale: 0.92 }, { rotationX: 6, y: 0, scale: 1, duration: 1.6, ease: "expo.out" }, 18.6);
+      T.fromTo("#s4b-notif", { opacity: 0, y: -90 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, 18.75);
+      ringOut("#s4b-halo", 18.75, 7, 1); ringOut("#s4b-halo", 18.75 + BEAT, 9, 0.7);
+      T.to("#s4b-notif", { y: -20, opacity: 0, duration: 0.2 }, 19.72);
+      T.fromTo("#p4-1", { opacity: 1, y: 844 }, { y: 0, duration: 0.4, ease: "expo.out" }, 19.68);
+      rise("#t7", 19.219);
+      document.querySelectorAll("#s4b-states .state").forEach((s, k) => {
+        T.fromTo(s, { opacity: 0, x: -30 }, { opacity: k < 3 ? 0.3 : 0.5, x: 0, duration: 0.3, ease: "expo.out" }, 19.1 + k * 0.05);
+        if (k < 2) { T.to(s, { opacity: 1, scale: 1.04, duration: 0.15, ease: "power2.out" }, [19.8, 20.2][k]); T.to(s, { scale: 1, duration: 0.2 }, [19.8, 20.2][k] + 0.15); } // l'écran montre « Vu » : on s'arrête là
+      });
+
+      T.to("#p4", { x: 0, scale: 0.04, opacity: 0, duration: 0.3, ease: "expo.in" }, 20.35);
+      T.to(["#s4b-states", "#t7", "#s4b-bokeh"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 20.35);
+      T.set(W["#t8"], { opacity: 0 }, 20.3);
+      // ---------- S4c 20,625 → 22,6 : respiration ----------
+      T.fromTo("#s4c-num", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 20.65);
+      T.to("#s4c-num", { opacity: 0, filter: "blur(12px)", scaleX: 1.5, duration: 0.5, ease: "power2.in" }, 21.0);
+      T.fromTo("#s4c-node", { scale: 0 }, { scale: 1, duration: 0.4, ease: "expo.out" }, 20.65);
+      T.fromTo("#s4c-r", { scale: 0.8, opacity: 0.6 }, { scale: 1.4, opacity: 0.15, duration: BAR / 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 20.7);
+      T.fromTo(W["#t8"], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: 0.16 }, 20.9);
+      T.fromTo("#s4c-cam", { scale: 1 }, { scale: 1.045, duration: 1.9, ease: "none" }, 20.625);
+      T.to("#s4c-cam", { opacity: 0, duration: 0.2 }, 22.4);
+      T.fromTo("#s4c-iris", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.2 }, 22.3);
+      T.to("#s4c-iris", { scale: 22, opacity: 0, duration: 0.55, ease: "expo.out" }, 22.5);
+
+      // ---------- S5 22,45 → 32,0 : le quartier ----------
+      T.fromTo("#s5-mapstage", { clipPath: "circle(0px at 960px 420px)" }, { clipPath: "circle(2300px at 960px 420px)", duration: 0.6, ease: "expo.out" }, 22.5);
+      T.fromTo("#s5-city", { rotationX: 50, rotationZ: -14, scale: 1.45 }, { rotationX: 38, rotationZ: 4, scale: 1.0, duration: 1.875, ease: "power2.out" }, 22.5);
+      T.fromTo("#s5-user", { scale: 1 }, { scale: 1.3, duration: BEAT / 2, yoyo: true, repeat: 7, ease: "sine.inOut" }, 22.5);
+      ALERTS.forEach((_, k) => { const t = 22.5 + k * BEAT;
+        T.fromTo("#z" + k, { opacity: 0, scale: 0.05 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, t);
+        T.fromTo("#mk" + k, { opacity: 0, scale: 0.2, y: -60 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(2)" }, t + 0.05); });
+      T.to("#s5-full", { opacity: 1, duration: 0.5 }, 24.0);
+      T.to("#s5-overlays", { opacity: 0, duration: 0.5 }, 24.1);
+      rise("#t9", 22.969);
+      out("#t9", 24.2);
+      T.to("#s5-scrim", { opacity: 0.3, duration: 0.5 }, 24.2);
+      // S5b : popup fourrière + téléphone liste
+      T.to("#s5-city", { rotationX: 20, rotationZ: -6, scale: 1.25, duration: 1.875, ease: "power2.inOut" }, M(14));
+      T.to("#s5-dim", { opacity: 0.62, duration: 0.4 }, M(14));
+      T.fromTo("#p5", { x: 1500, rotationY: -30, opacity: 1 }, { x: 430, rotationY: -12, opacity: 1, duration: 0.7, ease: "expo.out" }, M(14));
+      T.fromTo("#s5b-card", { opacity: 0, y: 40, rotationY: 14, scale: 0.94 }, { opacity: 1, y: 0, rotationY: 8, scale: 1, duration: 0.6, ease: "expo.out" }, M(14) + 0.1);
+      T.fromTo("#t10", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, M(14) + 0.3);
+      T.fromTo("#t10-line", { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, M(14) + 0.35);
+      T.fromTo("#s5b-timer", { strokeDashoffset: 0 }, { strokeDashoffset: 60, duration: 1.8, ease: "none" }, M(14) + 0.2);
+      T.fromTo("#s5b-confirm", { backgroundColor: "rgba(240,192,0,0)", color: "#f4f3f0" }, { backgroundColor: "rgba(240,192,0,1)", color: "#14150f", duration: 0.12 }, 25.3);
+      T.set("#s5b-count", { textContent: "2" }, M(14, 3)); T.set("#s5b-count", { textContent: "3" }, M(14, 4));
+      pulse("#s5b-count", M(14, 3), 1.5); pulse("#s5b-count", M(14, 4), 1.5);
+      T.to(["#s5b-card", "#t10", "#t10-line"], { opacity: 0, x: -200, duration: 0.35, ease: "power3.in" }, M(15) - 0.3);
+      T.to("#p5", { x: 1500, duration: 0.35, ease: "power3.in" }, M(15) - 0.3);
+      sub(14.5938, 1.6); // S5c-S5d accélérés (×1.6)
+      // S5c : grand dé-zoom, la ville de signaux
+      T.to("#s5-dim", { opacity: 0, duration: 0.4 }, M(15) - 0.1);
+      T.to("#s5-city", { rotationX: 22, rotationZ: 10, scale: 0.26, duration: 1.875, ease: "power3.inOut" }, M(15));
+      document.querySelectorAll("#s5-cityfield .cf").forEach((e) => T.fromTo(e, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, M(15) + 0.3 + (+e.dataset.d / 3800) * 1.2));
+      document.querySelectorAll("#s5-arcs .arc").forEach((a, k) => T.to(a, { strokeDashoffset: 0, duration: 0.8, ease: "power2.out" }, M(15) + 0.7 + k * 0.07));
+      // S5d : réseau en trame, convergence
+      T.to("#s5-mapstage", { opacity: 0, filter: "blur(6px)", duration: 0.5 }, M(16) + 0.2);
+      T.fromTo("#s5d-cam", { rotationX: 52, rotationZ: -8, scale: 1.3 }, { rotationX: 30, rotationZ: 12, scale: 1, duration: 3.6, ease: "none" }, M(16));
+      document.querySelectorAll("#s5d-field .hf").forEach((e) => { const d = +e.dataset.d;
+        T.fromTo(e, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, M(16) + 0.2 + d * 0.03);
+        for (let b = 0; b < 4; b++) T.fromTo(e, { scale: 1 }, { scale: 1.9, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, M(16, 1) + b * BEAT * 2 + d * 0.025);
+        T.to(e, { x: +e.dataset.x, y: +e.dataset.y, scale: 0.3, opacity: 0, duration: 1.4, ease: "expo.in" }, M(17) + 0.2 + (16 - d) * 0.012); });
+      T.to("#s5d-cam", { rotationX: 0, rotationZ: 0, duration: 1.4, ease: "expo.in" }, M(17) + 0.2);
+
+      // ---------- SR 34,69 → 49,75 : des points aux récompenses ----------
+      T = tl;
+      (() => {
+        const R0 = 34.6187, B = BEAT;
+        const cards = [["C_amazon", 540, 335], ["C_uber", 500, 578], ["C_ubereats", 540, 821], ["C_don", 620, 560]];
+        cards.forEach(([n, x, y], k) => { const c = H("div", `position:absolute;left:${x - 321}px;top:${y - 119}px;width:642px;height:238px;border-radius:28px;overflow:hidden;opacity:0;box-shadow:0 40px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06);background:url(assets/rewards/${n}.png) center/100% 100% no-repeat`, "", $("#sr-cards")); c.id = "src" + k; });
+        H("div", "position:absolute;inset:-3px;border-radius:34px;border:4px solid #f0c000;box-shadow:0 0 40px rgba(240,192,0,.55), inset 0 0 30px rgba(240,192,0,.15);opacity:0", "", $("#src2")).id = "src2-ring";
+        $("#src2").style.overflow = "visible"; $("#src2").appendChild($("#sr-stamp"));
+        H("div", "position:absolute;inset:0;border-radius:32px;background:rgba(14,14,17,.45);opacity:0", "", $("#src0")).id = "src0-dim";
+        $("#src3").style.overflow = "visible";
+        [["+10", "Signalement créé", 420, 760], ["+20", "Signalement confirmé", 960, 820], ["+50", "Sinistre évité", 1500, 760]].forEach(([n, l, x, y], k) => {
+          const p = H("div", `position:absolute;left:${x}px;top:${y}px;transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:18px;padding:18px 34px;border-radius:999px;background:rgba(31,34,40,.92);border:2px solid rgba(240,192,0,.6);white-space:nowrap;opacity:0;box-shadow:0 20px 40px rgba(0,0,0,.4)`, `<b style="font-size:58px;font-weight:800;color:var(--accent)">${n}</b><span style="font-size:32px;font-weight:600;color:var(--ink)">${l}</span>`, $("#sr-pills"));
+          p.id = "srp" + k; p.dataset.x = x; p.dataset.y = y; });
+        const r = rng(77);
+        for (let k = 0; k < 26; k++) { const e = H("div", `position:absolute;left:1249px;top:379px;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#f0c000;box-shadow:0 0 14px rgba(240,192,0,.8);opacity:0`, "", $("#sr-parts")); e.className = "srpt"; e.dataset.o = (r() * 0.35).toFixed(3); e.dataset.bx = ((r() - 0.5) * 260).toFixed(0); e.dataset.by = ((r() - 0.5) * 200).toFixed(0); }
+        for (let k = 0; k < 5; k++) { const e = H("div", `position:absolute;left:66px;top:96px;font-size:${40 + k * 6}px;line-height:1;color:#f0c000;opacity:0;text-shadow:0 0 18px rgba(240,192,0,.6)`, "♥", $("#src3")); e.className = "srh"; e.dataset.dy = (-150 - k * 28).toFixed(0); e.dataset.dx = (30 + k * 45).toFixed(0); }
+        const num = { v: 2060 }, setN = () => { $("#sr-n").textContent = Math.round(num.v).toLocaleString("fr-FR").replace(/ | /g, " "); };
+
+        // Mesure 1 : chaque geste rapporte des points, qui s'ajoutent au solde
+        tl.fromTo("#sr-counter", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, R0);
+        rise("#t16", R0 + 0.1, 0.03, 0.3);
+        tl.fromTo("#sr-glow", { opacity: 0 }, { opacity: 1, duration: 0.6 }, R0);
+        const sums = [2070, 2090, 2140];
+        [0, 1, 2].forEach((k) => { const t = R0 + 0.3 + k * 0.6, p = "#srp" + k, x = +$(p).dataset.x, y = +$(p).dataset.y;
+          tl.fromTo(p, { opacity: 0, scale: 0.4, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(2.6)" }, t);
+          tl.to(p, { x: 960 - x, y: 450 - y, scale: 0.3, opacity: 0, duration: 0.42, ease: "power3.in" }, t + 0.55);
+          tl.fromTo(num, { v: k ? sums[k - 1] : 2060 }, { v: sums[k], duration: 0.25, ease: "power2.out", onUpdate: setN, immediateRender: false }, t + 0.95);
+          tl.fromTo("#sr-n", { scale: 1 }, { scale: 1.12, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out" }, t + 0.95);
+          tl.fromTo("#sr-n", { color: "#f4f3f0" }, { color: "#fbd641", duration: 0.09, yoyo: true, repeat: 1 }, t + 0.95); });
+        out("#t16", R0 + 2.75, 0.22);
+        // Mesure 2 : le solde atterrit dans l'écran Récompenses réel
+        const PH = R0 + 2.85;
+        tl.fromTo("#srph", { y: 900, rotationX: 24, opacity: 1 }, { y: 0, rotationX: 0, duration: 0.8, ease: "expo.out" }, PH);
+        tl.to("#sr-counter", { x: -139, y: -180, scale: 0.17, duration: 0.7, ease: "expo.inOut" }, PH + 0.05);
+        tl.to("#sr-counter", { opacity: 0, duration: 0.15 }, PH + 0.7);
+        tl.to("#srph-cover", { opacity: 0, duration: 0.15 }, PH + 0.7);
+        tl.fromTo("#srph", { scale: 1 }, { scale: 1.03, duration: 0.1, yoyo: true, repeat: 1 }, PH + 0.75);
+        // Mesures 3-4 : les cartes sortent de l'écran
+        const CB = R0 + 4.0;
+        tl.to("#srph", { x: 400, y: 30, rotationY: -16, scale: 0.8, duration: 0.7, ease: "expo.inOut" }, CB - 0.1);
+        rise("#t17", CB + 0.3, 0.03, 0.3);
+        tl.fromTo("#sr-cam", { rotationY: 4 }, { rotationY: -4, duration: 3.75, ease: "sine.inOut" }, CB);
+        [0, 1, 2].forEach((k) => { const t = CB + 0.35 + k * B;
+          tl.fromTo("#src" + k, { opacity: 0, x: 760 - k * 30, y: 140 - k * 150, z: -200, rotationY: -30, scale: 0.62 }, { opacity: 1, x: 0, y: 0, z: 0, rotationY: 14, scale: 1, duration: 0.65, ease: "expo.out" }, t);
+          tl.to("#src" + k, { rotationY: 8, y: -12, duration: 2.0, ease: "sine.inOut" }, t + 0.65); });
+        tl.to("#src0-dim", { opacity: 1, duration: 0.3 }, CB + 1.8);
+        // les points du solde partent vers la carte Uber Eats, qui s'allume
+        document.querySelectorAll("#sr-parts .srpt").forEach((e) => { const o = +e.dataset.o;
+          tl.fromTo(e, { x: 0, y: 0, opacity: 0, scale: 0.5 }, { keyframes: [{ x: -330 + +e.dataset.bx, y: 140 + +e.dataset.by, opacity: 1, scale: 1.2, duration: 0.32, ease: "power2.out" }, { x: -709, y: 442, opacity: 0, scale: 0.4, duration: 0.32, ease: "power2.in" }] }, CB + 1.55 + o); });
+        tl.fromTo("#src2-ring", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, CB + 2.05);
+        tl.fromTo("#src2", { scale: 1 }, { scale: 1.06, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" }, CB + 2.05);
+        // Mesures 5-6 : on échange 500 points contre Uber Eats 5 €
+        const EX = R0 + 7.5;
+        tl.to(["#src0", "#src1"], { opacity: 0.18, z: -300, filter: "blur(5px)", duration: 0.5, ease: "power2.inOut" }, EX);
+        tl.to("#src2", { x: 60, y: -200, z: 260, rotationY: 6, scale: 1.12, duration: 0.6, ease: "expo.inOut" }, EX);
+        swap("#srph-1", EX + 0.25, 0.15);
+        tl.to("#srph", { rotationY: -8, duration: 0.6, ease: "expo.inOut" }, EX);
+                tl.fromTo("#sr-tap", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power2.out" }, EX + 1.05);
+        tl.to("#sr-tap", { opacity: 0, scale: 1.4, duration: 0.25 }, EX + 1.25);
+        document.querySelectorAll("#sr-parts .srpt").forEach((e) => { const o = +e.dataset.o;
+          tl.fromTo(e, { x: 0, y: 0, opacity: 0, scale: 0.5 }, { keyframes: [{ x: -330 + +e.dataset.bx, y: -40 + +e.dataset.by, opacity: 1, scale: 1.2, duration: 0.3, ease: "power2.out" }, { x: -649, y: 242, opacity: 0, scale: 0.4, duration: 0.3, ease: "power2.in" }] }, EX + 1.25 + o); });
+        swap("#srph-2", EX + 1.35, 0.12);
+        tl.fromTo("#sr-minus", { opacity: 0, scale: 0.5, y: 0 }, { opacity: 1, scale: 1, y: -50, duration: 0.35, ease: "back.out(2.5)" }, EX + 1.35);
+        tl.to("#sr-minus", { opacity: 0, y: -110, duration: 0.3, ease: "power2.in" }, EX + 2.3);
+        tl.fromTo("#src2", { scale: 1.12 }, { scale: 1.2, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, EX + 1.85);
+        tl.fromTo("#sr-stamp", { opacity: 0, scale: 1.3, rotation: -3 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.25, ease: "power3.out" }, EX + 1.85);
+        swap("#srph-3", EX + 2.4, 0.15);
+        out("#t17", EX + 3.4, 0.22);
+        // Mesures 7-8 : ou un don, puis retour au nœud du logo
+        const DN = R0 + 11.25;
+        tl.to(["#src0", "#src1", "#src2"], { opacity: 0, x: "-=400", duration: 0.4, ease: "power3.in" }, DN - 0.25);
+        tl.to("#srph", { x: 700, rotationY: -22, opacity: 0, duration: 0.45, ease: "expo.inOut" }, DN - 0.1);
+        tl.fromTo("#src3", { opacity: 0, x: -500, z: 200, rotationY: 30, scale: 1 }, { opacity: 1, x: 0, z: 200, rotationY: 6, scale: 1.25, duration: 0.6, ease: "expo.out" }, DN);
+        rise("#t18", DN + 0.2, 0.03, 0.3);
+        document.querySelectorAll("#src3 .srh").forEach((e, k) => tl.fromTo(e, { opacity: 0, y: 0, x: 0, scale: 0.4 }, { opacity: 0.95, y: +e.dataset.dy, x: +e.dataset.dx, scale: 1, duration: 1.4, ease: "power2.out" }, DN + 0.6 + k * 0.16));
+        document.querySelectorAll("#src3 .srh").forEach((e, k) => tl.to(e, { opacity: 0, duration: 0.4 }, DN + 1.6 + k * 0.16));
+        tl.fromTo("#src3", { rotationY: 6 }, { rotationY: -4, duration: 2.2, ease: "sine.inOut" }, DN + 0.6);
+        out("#t18", DN + 2.9, 0.2);
+        tl.to("#srph", { opacity: 0, x: 900, duration: 0.4, ease: "power3.in" }, DN + 2.8);
+        tl.to("#src3", { x: 360, z: 0, rotationY: 0, scale: 0.05, opacity: 0, duration: 0.45, ease: "expo.in" }, DN + 3.0);
+        tl.to("#sr-glow", { opacity: 0, duration: 0.4 }, DN + 3.0);
+        tl.fromTo("#sr-node", { opacity: 0, scale: 0 }, { opacity: 1, scale: 2.5, duration: 0.25, ease: "expo.out" }, DN + 3.35);
+      })();
+
+      sub(10.2437); // S8 : temps de la v1 + 10.2437 s
+      // ---------- S8 39,375 → 45 : signature ----------
+      T.fromTo("#s8-lockup", { scale: 1.25, rotation: 6 }, { scale: 1, rotation: 0, duration: 1.3, ease: "expo.out" }, 39.375);
+      document.querySelectorAll("#mark .g").forEach((g, k) => T.fromTo(g, { strokeDasharray: 28, strokeDashoffset: 28 }, { strokeDashoffset: 0, duration: 0.4, ease: "expo.out" }, 39.375 + k * 0.08));
+      T.fromTo("#m-halo", { strokeDasharray: 60, strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: 0.5, ease: "expo.out" }, 39.84);
+      T.fromTo("#m-ring", { strokeDasharray: 38, strokeDashoffset: 38 }, { strokeDashoffset: 0, duration: 0.45, ease: "expo.out" }, 40.31);
+      T.fromTo("#m-node", { scale: 0, transformOrigin: "16px 16px" }, { scale: 1, duration: 0.35, ease: "back.out(3)" }, 39.375);
+      T.fromTo("#s8-word", { opacity: 0, x: -30, scaleX: 1.3 }, { opacity: 1, x: 0, scaleX: 1, duration: 0.6, ease: "expo.out" }, 40.55);
+      T.to("#s8-lockup", { x: -756, y: -370, scale: 0.36, duration: 0.6, ease: "expo.inOut" }, 40.95);
+      rise("#t14", 41.25, 0.08, 0.6);
+      rise("#t15", 42.188, 0.08, 0.6);
+      T.fromTo("#s8-cta", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 42.5);
+      T.fromTo("#s8-btn", { scale: 1 }, { scale: 0.95, duration: 0.1, yoyo: true, repeat: 1, ease: "power2.out" }, 43.0);
+      T.fromTo("#s8-gloss", { x: 0 }, { x: 900, duration: 0.6, ease: "power2.inOut" }, 43.15);
+      T.fromTo("#s8-url", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 42.75);
+      [41.25, 42.188, 44.531].forEach((t) => T.fromTo("#m-node", { scale: 1 }, { scale: 1.6, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", transformOrigin: "16px 16px" }, t));
+
+      // ---------- Grain global ----------
+      T = tl;
+      T.fromTo("#grain", { x: 0, y: 0 }, { x: 240, y: 170, duration: 56.25, ease: "steps(675)" }, 0);
+      T.set({}, {}, 56.25);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

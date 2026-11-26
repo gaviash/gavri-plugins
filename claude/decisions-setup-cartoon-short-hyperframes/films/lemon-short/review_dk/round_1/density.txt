@@ -1,0 +1,8 @@
+9 detected shots in 10.0 s; longest starts at 0.0 s
+FAIL  Mean time between hard changes (s): 1.1 (target >= 4.0)
+PASS  Still frames (%): 0.0 (target <= 1.0)
+PASS  Weak-motion frames (%): 0.0 (target <= 5.0)
+FAIL  Median frame change (x1000): 27.2 (target >= 28.0)
+FAIL  Distinct colour looks: 5.0 (target >= 17.0)
+FAIL  Biggest look's share (%): 30.0 (target <= 24.0)
+Seconds with weak motion: none

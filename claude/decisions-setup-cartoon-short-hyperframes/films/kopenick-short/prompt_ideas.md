@@ -1,0 +1,13 @@
+Read first, fully: ~/.claude/skills/cartoon-3d-short/SKILL.md and ~/.claude/skills/cartoon-3d-short/references/STAGING.md. Also read ~/claude-server/ideas_backlog.md (first entry) and, as a validated example of tone and shape, ~/claude-server/fridge-short/SCRIPT.md and ~/claude-server/marathon-short/SCRIPT.md if present.
+
+Do NOT modify any existing file. Write only one new file: ~/claude-server/kopenick-short/codex_ideas.md
+
+Job: we are making a ~65 s cartoon 3D short (true story mode, English) about Wilhelm Voigt, the "Captain of Köpenick" (16 October 1906): an out-of-work shoemaker buys a second-hand captain's uniform, commands real soldiers, occupies the town hall, arrests the mayor and leaves with the cash box.
+
+1. FACT CHECK (use the web). List each fact with a source URL and a confidence (solid / sources diverge / legend). Cover at least: his age and past (prison years), the residence-permit / passport catch-22, where the uniform came from, how many soldiers and where he met them, the train ride, what he did at the town hall (mayor Langerhans, treasurer, the receipt and the name he signed), the exact sum, the order to the soldiers to stay, the arrest date and how he was found, the sentence, the Kaiser's pardon and the Kaiser's reported remark, his later life (tours, photos, Luxembourg, death 1922), the statue and uniform at Köpenick town hall today. Flag anything commonly repeated that is a myth or disputed (e.g. "he only wanted a passport", the mismatched uniform details, soldiers' reactions). Also check the Bickman 1974 uniform-obedience study: exact numbers and a source.
+2. Which of those are safe for a script that never invents an event or a quotation?
+3. HOOKS: 10 candidates following the skill's hook rule (6-11 words, one clause, under 3 s, no name/date first; at least 4 of the form "He + strange past-tense action + object"). Rank them and say which is hardest and why. For the top 3, describe frame 1 (visual hook rule).
+4. Fill the comedy plan block of STAGING.md for this story.
+5. Write TWO script drafts, 220-250 words each, with different constructions (e.g. A: straight heist told as an escalation of obedience; B: built around the question "why did nobody ask for his papers?" or another angle you find stronger). One thread, anonymous hero by default, simple words, cause-effect sentences of ~13 words median, short cut fragments on the punchlines (do not merge fragments). Give word count for each. Give 3 candidate last lines per draft (re-reading something planted, or arguable in comments, never an invented fact).
+6. Name the hardest shot to animate with our templates and the 3 riskiest points of this story for retention.
+Be direct and critical; no flattery.

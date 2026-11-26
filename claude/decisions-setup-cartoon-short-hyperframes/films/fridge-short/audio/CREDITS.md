@@ -1,0 +1,29 @@
+# Sound credits (CC0 / public domain, found through Openverse; attribution not required)
+
+- door_open: Fridge Door Open & Close, The_Isot_is_Back, CC0: https://freesound.org/people/The_Isot_is_Back/sounds/643537
+- fridge_rattle: fridge door open rattle natural.wav, kyles, CC0: https://freesound.org/people/kyles/sounds/452636
+- hum: Refrigerator Hum, p0lter, CC0: https://freesound.org/people/p0lter/sounds/413566
+- sizzle: Sizzle, roboroo, CC0: https://freesound.org/people/roboroo/sounds/436791
+- sizzle_long: Match Sizzle 02, squareal, CC0: https://freesound.org/people/squareal/sounds/237407
+- clock_fast: clock ticking fast, davidqr, CC0: https://freesound.org/people/davidqr/sounds/416619
+- timer_ding: Kitchen Timer — Done!, dland, CC0: https://freesound.org/people/dland/sounds/149506
+- squish: Squish impact, Bertsz, CC0: https://freesound.org/people/Bertsz/sounds/500912
+- splat: Splat/Squish 4, mrickey13, CC0: https://freesound.org/people/mrickey13/sounds/515621
+- door_slam: Door Slam 01, chaosportal, CC0: https://freesound.org/people/chaosportal/sounds/137083
+- broom: Straw Broom Sweeping Gentle.wav, esperri, CC0: https://freesound.org/people/esperri/sounds/118975
+- money: paper money sound, florianreichelt, CC0: https://freesound.org/people/florianreichelt/sounds/447458
+- register: old cash register open and close with a bing, clubmydia+, CC0: https://freesound.org/people/clubmydia+/sounds/584168
+- zap: Electric zap.wav, michael_grinnell, CC0: https://freesound.org/people/michael_grinnell/sounds/512471
+- electric: Electrical Shock (Zap).wav, BigKahuna360, CC0: https://freesound.org/people/BigKahuna360/sounds/160421
+- tape1: Duct Tape Ripped Off.wav, baidonovan, CC0: https://freesound.org/people/baidonovan/sounds/187338
+- tape2: Tape Rip 6, Geoff-Bremner-Audio, CC0: https://freesound.org/people/Geoff-Bremner-Audio/sounds/795801
+- meow: cat meow II, tuberatanka, CC0: https://freesound.org/people/tuberatanka/sounds/110010
+- click: Light Switch Click On and Off, SomeoneCool15, CC0: https://freesound.org/people/SomeoneCool15/sounds/423512
+- popper: Balloon Pop / Christmas cracker / Confetti Cannon, Breviceps, CC0: https://freesound.org/people/Breviceps/sounds/458398
+- ding: ding.wav, Daphne_in_Wonderland, CC0: https://freesound.org/people/Daphne_in_Wonderland/sounds/127149
+- steam: Steam/hiss, wubitog, CC0: https://freesound.org/people/wubitog/sounds/234782
+- paper_flap: Papers Flapping; Intense.wav, RossBell, CC0: https://freesound.org/people/RossBell/sounds/389440
+- drag: Dragging a Cinderblock Across Concrete, PostProdDog, CC0: https://freesound.org/people/PostProdDog/sounds/578488
+- ice: Ice Cubes Dropped in a Glass.aif, ftpalad, CC0: https://freesound.org/people/ftpalad/sounds/119917
+- boing: Cute Bounce Jump.wav, Hemplock, CC0: https://freesound.org/people/Hemplock/sounds/618961
+- coinbag: Heavy Money Bag - 5.wav, SpaceJoe, CC0: https://freesound.org/people/SpaceJoe/sounds/485776

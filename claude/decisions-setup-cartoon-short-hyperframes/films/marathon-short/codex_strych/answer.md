@@ -1,0 +1,9 @@
+1. **Établi :** la strychnine bloque la glycine, un « frein » des nerfs commandant les muscles : ils deviennent trop excitables, jusqu’aux spasmes pouvant empêcher de respirer. [Centre antipoison de Californie](https://calpoison.org/content/strychnine-poisoning), [CDC](https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/strychnine.html).
+À petite dose, cette excitation passait pour une stimulation capable de soutenir l’effort ; Lucas parle lui-même de « stimulants » et affirme leur utilité. C’est la croyance documentée de l’époque. [Lucas, p. 51–53](https://www.bandbhac.org.uk/1904lucas.pdf).
+**Non établi chez Hicks :** que la strychnine ait amélioré son endurance ou causé sa victoire ; le récit de Lucas ne permet pas d’isoler son effet. [Même témoignage](https://www.bandbhac.org.uk/1904lucas.pdf).
+2. Mon jugement éditorial : « rat poison » suscite probablement « pourquoi lui donner ça ? », davantage qu’une question sur les nerfs.
+« A tiny dose, to keep him going » répond déjà à l’intention ; expliquer le mécanisme interromprait l’enchaînement poison → envie de s’allonger → refus.
+3. **Je n’ajouterais pas d’explication scientifique.** Elle apporte moins au récit que l’état de Hicks et la conclusion de Lucas.
+Je remplacerais seulement, à **20,8 s**, « A tiny dose, to keep him going » par **“A tiny dose. They think it will help.”**
+Cela distingue leur croyance d’un bénéfice prouvé, avec un seul mot supplémentaire : durée voisine des 65,7 s actuelles.
+Aucun fichier modifié ; nouvelle voix non chronométrée. Risque restant : un redémarrage visuel trop vigoureux peut suggérer un bénéfice démontré.

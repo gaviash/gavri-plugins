@@ -1,0 +1,11 @@
+First read the skill ~/.claude/skills/cartoon-3d-short/SKILL.md, then references/DENSITY.md ("Review", "Action", effects) and references/STAGING.md (acting, comedy) in that skill folder.
+
+Context: short "He robbed two banks with lemon juice on his face" (true story, McArthur Wheeler 1995, the case that opens Dunning & Kruger's 1999 paper). We have just INSERTED one line and one new shot (shot 27, base 27 in code) between the karaoke and the direct address:
+  voice: "Today it has a NAME: the Dunning-Kruger effect!" (59.65 s - 62.3 s)
+  picture: the psychologist (bald, white beard, glasses) and his young student co-author standing in front of the desk, holding up a book together; on NAME they thrust it up (gold burst, glint, speed lines); on "the" a cut to the cover filling the frame: THE / DUNNING-KRUGER / EFFECT pop in on their words, rays, sparkles, an EXHIBIT A red stamp lands on the robber's doodle face; then crossfade to the karaoke lineup ("So if you're sure...").
+Film: ~/remotion-shorts/out/lemon/seq2/lemon_v4_final.mp4 (67.0 s, subtitles + sound). Silent master: video_v4.mp4 in the same folder. Previous version for comparison: lemon_v3_final.mp4.
+Code: ~/remotion-shorts/src/videos/lemon/ (story.ts DEFS / cams 27, cast.ts case 27, lemonfx.ts fxDKBook / fxDKCover). Sound: lemon-short/audio/lemon_audio.py (block "27").
+
+Review ONLY 57-67 s (the end of the karaoke, the new shot, the joins, and the shifted shots 25-26), frame by frame at 8-10 fps plus a difference map, and listen to the audio of that span (voice, SFX, music). Check: facts (is the line and the staging true? Kruger really was Dunning's grad student; the paper is 1999), readability of the cover text at phone size, acting (every character has a job), action on every strong word, effects vs DENSITY, framing/cropping, hands/props contact, crossfades, subtitle placement and the cyan keyword, sound sync and levels, whether the new line hurts the ending's rhythm.
+
+Do NOT modify any file except the ones you write. Write your findings to ~/claude-server/lemon-short/review_dk/mistakes_round_1.md using the template ~/.claude/skills/cartoon-3d-short/templates/mistakes_round_template.md: numbered defects, each with timecode, severity (blocking / important / minor), what is wrong, a concrete fix. End with a verdict line.

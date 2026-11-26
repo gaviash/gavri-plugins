@@ -1,0 +1,1 @@
+take_B: 28.7 s, 56 words, 7 lines

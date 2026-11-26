@@ -1,0 +1,24 @@
+{
+ "files": {
+  "script": {
+   "path": "/home/gavriel/claude-server/fridge-short/SCRIPT.md",
+   "sha": "855cd15c98128381",
+   "at": "2026-11-09 18:39"
+  },
+  "lines": {
+   "path": "/home/gavriel/claude-server/fridge-short/lines.tsv",
+   "sha": "c31912f43ab0c30f",
+   "at": "2026-11-09 18:51"
+  },
+  "take": {
+   "path": "/home/gavriel/claude-server/fridge-short/voice/voice.wav",
+   "sha": "13d6e897d51100d4",
+   "at": "2026-11-09 18:51"
+  },
+  "words": {
+   "path": "/home/gavriel/claude-server/fridge-short/voice/words.json",
+   "sha": "ca8687a5e105bf6a",
+   "at": "2026-11-09 18:51"
+  }
+ }
+}

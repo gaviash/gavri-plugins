@@ -1,0 +1,22 @@
+- [Codex pour les reviews](codex-full-bypass.md) — reviews de script et vidéo à Codex, jamais un agent Opus, toujours en bypass complet
+- [Short Coat on Ice](ice-short-project.md) — film Tudor livré le 2026-11-04, fichiers et méthode de retouche
+- [Voix Fish Audio](fish-audio-voice.md) — remplace Piper ; par défaut conteur très dynamique, emphase forte, pas de théâtre
+- [Short Fram](fram-short-project.md) — livré totalement (confirmé le 2026-11-10), fichiers et historique des versions
+- [Durée des vidéos](video-length-65s.md) — tous les films cartoon font environ 65 s, quel que soit le mode
+- [Short marathon 1904](marathon-short-project.md) — livré totalement (confirmé le 2026-11-10), fichiers et historique des versions
+- [Style sonore](audio-style-fram.md) — pas d ambiance, whoosh léger à chaque mouvement de caméra, bruitage discret par action, musique vibes très légère
+- [Sources de son](sound-sources.md) — Openverse, Free To Use, Jamendo, Freesound ; musique très basse (voix -24 LU)
+- [Scripts simples](simple-story-thread.md) — un seul fil, un personnage, mots simples ; phrases cause-effet et parole quasi continue depuis le 2026-11-07
+- [Objectif de style](style-match-goal.md) — coller au maximum au style de la chaîne de référence, avec nos histoires et personnages
+- [Kit ReachMora évalué](reachmora-kit-eval.md) — verdict piocher (matières, costumes), garder notre moteur
+- [Étude de référence dense](ref-study-many-excerpts.md) — regarder un max d'extraits image par image (8-10 i/s + carte de différence) avant de conclure
+- [Mise à niveau du skill du 2026-11-09](skill-upgrade-2026-11-09.md) — outils alive/check_film/film_manifest, effets du template, essai FramFx, ce qui reste
+- [Idées en réserve](ideas-backlog.md) — citron, cheval qui compte, pari des anniversaires gardés le 2026-11-10 ; Köpenick rejeté ; liste dans ~/claude-server/ideas_backlog.md
+- [Short frigo](fridge-short-project.md) — livré totalement (confirmé le 2026-11-10)
+- [Extérieurs premium](exterior-light-premium.md) — dehors aussi beau que dedans : lumière chaude de côté, ombres froides profondes, palette contrastée pas criarde
+- [Pas de phrases inutiles](no-filler-sentences.md) — chaque phrase courte = un fait frappant ; couper les gags et détails accessoires
+- [Short citron](lemon-short-project.md) — braquage au jus de citron ; premier montage complet v1 sur Drive, revue Codex, puis son et sous-titres
+- [Leçons du frigo](fridge-lessons.md) — succès confirmé le 2026-11-11 ; analyses Claude + Codex, idées optionnelles ajoutées au skill (STAGING), seules T2 et T11 sont des règles
+- [Publier le skill](skill-publish-claude-branch.md) — gavri-plugins : contenu sur claude, puis codex pointe dessus ; dernière version 1.11.0
+- [Spot UACN v2](uacn-spot-v2.md) — promo HyperFrames UACN : emplacement, captures, décisions (sans voix off, début très clair, séquence récompenses)
+- [Bruitages sans voix](sfx-no-voices.md) — lire les tags Freesound (male, voice, spell…) avant d'utiliser un son ; aucune voix dans le sound design

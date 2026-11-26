@@ -1,0 +1,102 @@
+[
+{
+"text": "His",
+"start": 0.0,
+"end": 0.16
+},
+{
+"text": "name",
+"start": 0.16,
+"end": 0.64
+},
+{
+"text": "is",
+"start": 0.64,
+"end": 0.8
+},
+{
+"text": "Frederic",
+"start": 0.8,
+"end": 1.36
+},
+{
+"text": "Tudor",
+"start": 1.44,
+"end": 1.84
+},
+{
+"text": "His",
+"start": 2.72,
+"end": 2.96
+},
+{
+"text": "name",
+"start": 2.96,
+"end": 3.28
+},
+{
+"text": "is",
+"start": 3.28,
+"end": 3.44
+},
+{
+"text": "phoneme",
+"start": 3.44,
+"end": 3.44
+},
+{
+"text": "start",
+"start": 3.68,
+"end": 3.68
+},
+{
+"text": "F",
+"start": 3.68,
+"end": 3.92
+},
+{
+"text": "R",
+"start": 4.16,
+"end": 4.4
+},
+{
+"text": "EH1",
+"start": 4.4,
+"end": 4.4
+},
+{
+"text": "D",
+"start": 4.4,
+"end": 4.4
+},
+{
+"text": "R",
+"start": 4.4,
+"end": 4.4
+},
+{
+"text": "IH0",
+"start": 4.4,
+"end": 4.4
+},
+{
+"text": "K",
+"start": 4.4,
+"end": 4.4
+},
+{
+"text": "phoneme",
+"start": 4.4,
+"end": 4.4
+},
+{
+"text": "end",
+"start": 4.4,
+"end": 4.4
+},
+{
+"text": "Tudor",
+"start": 4.4,
+"end": 4.4
+}
+]

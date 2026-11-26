@@ -1,6 +1,6 @@
 {
   "exported_at": "2026-10-18",
-  "updated_at": "2026-11-04",
+  "updated_at": "2026-11-26",
   "settings_file": "claude/settings.json -> ~/.claude/settings.json",
   "marketplaces": [
     { "name": "claude-plugins-official", "repo": "anthropics/claude-plugins-official", "note": "built in, no need to add" },
@@ -68,6 +68,7 @@
     { "name": "Ghidra", "version": "12.1.4", "install": "download ghidra_12.1.4_PUBLIC_20260921.zip from NationalSecurityAgency/ghidra releases, check SHA-256 ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db, extract to ~/tools, set GHIDRA_INSTALL_DIR (user env)" },
     { "name": "jadx-headless-mcp", "version": "0.7.1", "install": "download https://github.com/1013503897/jadx-headless-mcp/releases/download/v0.7.1/jadx-headless-mcp-0.7.1-all.jar to ~/.local/share/rea/android, check SHA-256 6e5eacf500b64292bfb73c49797c1958f6ee44646e43e868039ae7feb573ff75, set REA_JADX_MCP_JAR (user env)" }
   ],
+  "video_setup": {"path": "claude/decisions-setup-cartoon-short-hyperframes", "optional": true, "guide": "claude/decisions-setup-cartoon-short-hyperframes/README.md", "note": "extra instructions for video creation only: Gavri's decisions (DECISIONS.md), Claude memory, delivered films' scripts/plans/reviews/audio tools, Remotion project with Kenney models, HyperFrames Python (HYPERFRAMES_PYTHON, PRODUCER_LOW_MEMORY_MODE=false), media-use audio sources and multilingual whisper model (HYPERFRAMES.md section 4). Fish Audio key on Gavri's Drive: Setup-Videos/fish-audio/api_key; Kenney zips: Setup-Videos/kenney-kits/"},
   "not_exported": [
     "~/.claude/settings.local.json (machine-specific permission allowlist; do not apply automatically)",
     "~/.claude/skills/synced (skills synced from claude.ai, managed by the account)",

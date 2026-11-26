@@ -1,0 +1,8 @@
+La chèvre V2 - moins de pauses (accroche sans pause, une pause max par phrase)
+Modèle s2.1-pro-free, voix Ethan, temperature 0.85, top-p 0.8
+
+1. vitesse 1.1 | silence 0.2 s | [hushed, leaning in, building intrigue] This goat was hired to cut the [emphasis] GRASS.
+2. vitesse 1.3 | silence 0 s | [brisk, energetic storyteller, hitting the key words] Old Pete was sick of mowing, so he bought a goat named [emphasis] BILLY.
+3. vitesse 1.2 | silence 0.1 s | [rhythmic, rising pitch, faster and faster] Day one, the lawn. Day two, the flowers. Day three… the [emphasis] FENCE!
+4. vitesse 1.1 | silence 0.3 s | [sudden drop, low and ominous] Then one morning, Pete's [emphasis] CAR had no seats.
+5. vitesse 0.9 | silence 0.5 s | [dry, amused, slow deadpan] Pete wanted a lawnmower. [break] He got a [emphasis] SHREDDER.

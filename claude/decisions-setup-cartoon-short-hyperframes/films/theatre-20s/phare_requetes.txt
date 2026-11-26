@@ -1,0 +1,16 @@
+Le phare - requêtes Fish Audio (une par phrase, identiques pour A, B, C)
+Modèle s2.1-pro-free, voix Ethan (536d3a5e000945adb7038665781a4aca), langue en, temperature 0.85, top-p 0.8
+
+Vitesse | Silence après (ajouté au montage) | Texte envoyé
+1. vitesse 1.05 | silence 0.3 s | [hushed, trembling whisper, full of dread] The night the storm came… old Martha was ALONE in the lighthouse.
+2. vitesse 1.2 | silence 0.2 s | [sudden gasp, panicked] And then… the light went OUT!
+3. vitesse 1.15 | silence 0.2 s | [desperate, screaming over the wind] "No! Not tonight! There's a SHIP out there!"
+4. vitesse 1.1 | silence 0.1 s | [straining, out of breath, groaning with effort] She climbed. Ninety-nine steps. Her knees… SCREAMING.
+5. vitesse 1.0 | silence 0.2 s | [trembling, sobbing, then fierce] One last match… one last chance…
+6. vitesse 1.05 | silence 0.5 s | [triumphant, roaring with joy] And the light BLAZED across the sea!
+7. vitesse 0.95 | silence 0.6 s | [soft, tender, choked with emotion] The ship came home. And on board… was her son.
+
+Après génération (sans régénérer) :
+A : accélération 1.1, silences x0.6 -> 20,9 s
+B : accélération 1.25, silences x0.5 -> 22,3 s
+C : accélération 1.15, silences x0.5 -> 21,1 s

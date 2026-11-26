@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude plugin *)",
+      "Bash(python3 *)",
+      "Bash(npx -y skills add https://github.com/vercel-labs/skills --skill find-skills -g -a claude-code --copy -y)",
+      "Bash(unzip -q ghidra.zip)",
+      "Bash(rm ghidra.zip)",
+      "Bash(/home/linuxbrew/.linuxbrew/bin/brew --prefix openjdk@21)",
+      "Bash(claude mcp *)",
+      "Bash(command -v pdfcraft-cli pdfcraft)",
+      "Bash(git lfs *)",
+      "Bash(nvidia-smi -L)",
+      "Bash(brew uses *)",
+      "Read(//home/linuxbrew/.linuxbrew/opt/**)",
+      "Bash(node ~/.claude/plugins/cache/hyperframes/hyperframes/0.8.171/skills/hyperframes/scripts/plugin-cli.mjs auth login --help)",
+      "Bash(lscpu)",
+      "Bash(lspci)",
+      "Read(//dev/dri/**)",
+      "Bash(vainfo)",
+      "Bash(node ~/.claude/plugins/cache/hyperframes/hyperframes/0.8.171/skills/hyperframes/scripts/plugin-cli.mjs render --help)",
+      "Bash(~/.local/share/hyperframes/venv/bin/python -I -c ' *)",
+      "Bash(/home/gavriel/.local/share/hyperframes/python-4threads -c \"import torch;print\\('threads torch:',torch.get_num_threads\\(\\)\\)\")"
+    ]
+  }
+}

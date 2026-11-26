@@ -1,0 +1,214 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Ubuntu,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,1,0,1,8,3,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.08,0:00:00.16,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}He{\fscx100\fscy100} {\alpha&HFF&}robbed {\alpha&HFF&}two
+Dialogue: 0,0:00:00.16,0:00:00.56,Sub,,0,0,0,,{\an5\pos(540,1470)}He {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}robbed{\fscx100\fscy100} {\alpha&HFF&}two
+Dialogue: 0,0:00:00.56,0:00:00.80,Sub,,0,0,0,,{\an5\pos(540,1470)}He robbed {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}two{\fscx100\fscy100}
+Dialogue: 0,0:00:00.80,0:00:01.52,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}banks{\fscx100\fscy100} {\alpha&HFF&}with {\alpha&HFF&}lemon
+Dialogue: 0,0:00:01.52,0:00:01.68,Sub,,0,0,0,,{\an5\pos(540,1470)}banks {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}with{\fscx100\fscy100} {\alpha&HFF&}lemon
+Dialogue: 0,0:00:01.68,0:00:02.08,Sub,,0,0,0,,{\an5\pos(540,1470)}banks with {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}{\1c&H0028C8FF&}lemon{\1c&HFFFFFF&}{\fscx100\fscy100}
+Dialogue: 0,0:00:02.08,0:00:02.32,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}juice{\fscx100\fscy100} {\alpha&HFF&}on {\alpha&HFF&}his
+Dialogue: 0,0:00:02.32,0:00:02.48,Sub,,0,0,0,,{\an5\pos(540,1470)}juice {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}on{\fscx100\fscy100} {\alpha&HFF&}his
+Dialogue: 0,0:00:02.48,0:00:02.56,Sub,,0,0,0,,{\an5\pos(540,1470)}juice on {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}his{\fscx100\fscy100}
+Dialogue: 0,0:00:02.56,0:00:03.70,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}face!{\fscx100\fscy100}
+Dialogue: 0,0:00:03.70,0:00:04.26,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Pittsburgh,{\fscx100\fscy100}
+Dialogue: 0,0:00:04.26,0:00:04.74,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}nineteen{\fscx100\fscy100}
+Dialogue: 0,0:00:04.74,0:00:05.81,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ninety-five.{\fscx100\fscy100}
+Dialogue: 0,0:00:05.81,0:00:06.21,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Someone{\fscx100\fscy100} {\alpha&HFF&}gives
+Dialogue: 0,0:00:06.21,0:00:06.45,Sub,,0,0,0,,{\an5\pos(540,1470)}Someone {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}gives{\fscx100\fscy100}
+Dialogue: 0,0:00:06.45,0:00:06.61,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}him{\fscx100\fscy100} {\alpha&HFF&}a {\alpha&HFF&}tip.
+Dialogue: 0,0:00:06.61,0:00:07.29,Sub,,0,0,0,,{\an5\pos(540,1470)}him a {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}tip.{\fscx100\fscy100}
+Dialogue: 0,0:00:07.29,0:00:07.69,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}{\1c&H0028C8FF&}Lemon{\1c&HFFFFFF&}{\fscx100\fscy100} {\alpha&HFF&}juice
+Dialogue: 0,0:00:07.69,0:00:07.93,Sub,,0,0,0,,{\an5\pos(540,1470)}{\1c&H0028C8FF&}Lemon{\1c&HFFFFFF&} {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}juice{\fscx100\fscy100}
+Dialogue: 0,0:00:07.93,0:00:08.33,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}hides{\fscx100\fscy100} {\alpha&HFF&}your {\alpha&HFF&}face
+Dialogue: 0,0:00:08.33,0:00:08.41,Sub,,0,0,0,,{\an5\pos(540,1470)}hides {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}your{\fscx100\fscy100} {\alpha&HFF&}face
+Dialogue: 0,0:00:08.41,0:00:08.73,Sub,,0,0,0,,{\an5\pos(540,1470)}hides your {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}face{\fscx100\fscy100}
+Dialogue: 0,0:00:08.73,0:00:08.89,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}from{\fscx100\fscy100} {\alpha&HFF&}cameras!
+Dialogue: 0,0:00:08.89,0:00:09.77,Sub,,0,0,0,,{\an5\pos(540,1470)}from {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}cameras!{\fscx100\fscy100}
+Dialogue: 0,0:00:09.77,0:00:09.93,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}So{\fscx100\fscy100} {\alpha&HFF&}he {\alpha&HFF&}tests {\alpha&HFF&}it!
+Dialogue: 0,0:00:09.93,0:00:10.09,Sub,,0,0,0,,{\an5\pos(540,1470)}So {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}he{\fscx100\fscy100} {\alpha&HFF&}tests {\alpha&HFF&}it!
+Dialogue: 0,0:00:10.09,0:00:10.49,Sub,,0,0,0,,{\an5\pos(540,1470)}So he {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}tests{\fscx100\fscy100} {\alpha&HFF&}it!
+Dialogue: 0,0:00:10.49,0:00:10.88,Sub,,0,0,0,,{\an5\pos(540,1470)}So he tests {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}it!{\fscx100\fscy100}
+Dialogue: 0,0:00:10.88,0:00:10.96,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}He{\fscx100\fscy100} {\alpha&HFF&}rubs {\alpha&HFF&}lemon
+Dialogue: 0,0:00:10.96,0:00:11.28,Sub,,0,0,0,,{\an5\pos(540,1470)}He {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}rubs{\fscx100\fscy100} {\alpha&HFF&}lemon
+Dialogue: 0,0:00:11.28,0:00:11.60,Sub,,0,0,0,,{\an5\pos(540,1470)}He rubs {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}{\1c&H0028C8FF&}lemon{\1c&HFFFFFF&}{\fscx100\fscy100}
+Dialogue: 0,0:00:11.60,0:00:11.92,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}juice{\fscx100\fscy100} {\alpha&HFF&}all {\alpha&HFF&}over
+Dialogue: 0,0:00:11.92,0:00:12.16,Sub,,0,0,0,,{\an5\pos(540,1470)}juice {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}all{\fscx100\fscy100} {\alpha&HFF&}over
+Dialogue: 0,0:00:12.16,0:00:12.40,Sub,,0,0,0,,{\an5\pos(540,1470)}juice all {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}over{\fscx100\fscy100}
+Dialogue: 0,0:00:12.40,0:00:12.56,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}his{\fscx100\fscy100} {\alpha&HFF&}face.
+Dialogue: 0,0:00:12.56,0:00:13.20,Sub,,0,0,0,,{\an5\pos(540,1470)}his {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}face.{\fscx100\fscy100}
+Dialogue: 0,0:00:13.20,0:00:13.36,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}He{\fscx100\fscy100} {\alpha&HFF&}snaps {\alpha&HFF&}a
+Dialogue: 0,0:00:13.36,0:00:13.76,Sub,,0,0,0,,{\an5\pos(540,1470)}He {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}snaps{\fscx100\fscy100} {\alpha&HFF&}a
+Dialogue: 0,0:00:13.76,0:00:13.84,Sub,,0,0,0,,{\an5\pos(540,1470)}He snaps {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}a{\fscx100\fscy100}
+Dialogue: 0,0:00:13.84,0:00:14.40,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}polaroid{\fscx100\fscy100} {\alpha&HFF&}of
+Dialogue: 0,0:00:14.40,0:00:14.48,Sub,,0,0,0,,{\an5\pos(540,1470)}polaroid {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}of{\fscx100\fscy100}
+Dialogue: 0,0:00:14.48,0:00:15.28,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}himself.{\fscx100\fscy100}
+Dialogue: 0,0:00:15.28,0:00:15.36,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}The{\fscx100\fscy100} {\alpha&HFF&}photo {\alpha&HFF&}slides
+Dialogue: 0,0:00:15.36,0:00:15.68,Sub,,0,0,0,,{\an5\pos(540,1470)}The {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}photo{\fscx100\fscy100} {\alpha&HFF&}slides
+Dialogue: 0,0:00:15.68,0:00:16.08,Sub,,0,0,0,,{\an5\pos(540,1470)}The photo {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}slides{\fscx100\fscy100}
+Dialogue: 0,0:00:16.08,0:00:16.80,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}out.{\fscx100\fscy100}
+Dialogue: 0,0:00:16.80,0:00:17.12,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}He's{\fscx100\fscy100} {\alpha&HFF&}not {\alpha&HFF&}in {\alpha&HFF&}it.
+Dialogue: 0,0:00:17.12,0:00:17.52,Sub,,0,0,0,,{\an5\pos(540,1470)}He's {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}not{\fscx100\fscy100} {\alpha&HFF&}in {\alpha&HFF&}it.
+Dialogue: 0,0:00:17.52,0:00:17.68,Sub,,0,0,0,,{\an5\pos(540,1470)}He's not {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}in{\fscx100\fscy100} {\alpha&HFF&}it.
+Dialogue: 0,0:00:17.68,0:00:18.28,Sub,,0,0,0,,{\an5\pos(540,1470)}He's not in {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}it.{\fscx100\fscy100}
+Dialogue: 0,0:00:18.28,0:00:18.52,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Bad{\fscx100\fscy100} {\alpha&HFF&}film?
+Dialogue: 0,0:00:18.52,0:00:19.08,Sub,,0,0,0,,{\an5\pos(540,1470)}Bad {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}film?{\fscx100\fscy100}
+Dialogue: 0,0:00:19.08,0:00:19.32,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Bad{\fscx100\fscy100} {\alpha&HFF&}aim?
+Dialogue: 0,0:00:19.32,0:00:19.96,Sub,,0,0,0,,{\an5\pos(540,1470)}Bad {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}aim?{\fscx100\fscy100}
+Dialogue: 0,0:00:19.96,0:00:20.36,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Nobody{\fscx100\fscy100} {\alpha&HFF&}knows.
+Dialogue: 0,0:00:20.36,0:00:21.00,Sub,,0,0,0,,{\an5\pos(540,1470)}Nobody {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}knows.{\fscx100\fscy100}
+Dialogue: 0,0:00:21.00,0:00:21.56,Sub,,0,0,0,,{\an5\pos(540,1470)}To {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}him,{\fscx100\fscy100}
+Dialogue: 0,0:00:21.56,0:00:21.80,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}it's{\fscx100\fscy100} {\alpha&HFF&}proof!
+Dialogue: 0,0:00:21.80,0:00:22.77,Sub,,0,0,0,,{\an5\pos(540,1470)}it's {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}{\1c&H0028C8FF&}proof!{\1c&HFFFFFF&}{\fscx100\fscy100}
+Dialogue: 0,0:00:22.77,0:00:22.85,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}So{\fscx100\fscy100} {\alpha&HFF&}he {\alpha&HFF&}marches
+Dialogue: 0,0:00:22.85,0:00:23.01,Sub,,0,0,0,,{\an5\pos(540,1470)}So {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}he{\fscx100\fscy100} {\alpha&HFF&}marches
+Dialogue: 0,0:00:23.01,0:00:23.41,Sub,,0,0,0,,{\an5\pos(540,1470)}So he {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}marches{\fscx100\fscy100}
+Dialogue: 0,0:00:23.41,0:00:23.57,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}into{\fscx100\fscy100} {\alpha&HFF&}a {\alpha&HFF&}bank.
+Dialogue: 0,0:00:23.57,0:00:23.65,Sub,,0,0,0,,{\an5\pos(540,1470)}into {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}a{\fscx100\fscy100} {\alpha&HFF&}bank.
+Dialogue: 0,0:00:23.65,0:00:24.13,Sub,,0,0,0,,{\an5\pos(540,1470)}into a {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}bank.{\fscx100\fscy100}
+Dialogue: 0,0:00:24.13,0:00:24.37,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Face{\fscx100\fscy100} {\alpha&HFF&}bare!
+Dialogue: 0,0:00:24.37,0:00:25.05,Sub,,0,0,0,,{\an5\pos(540,1470)}Face {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}bare!{\fscx100\fscy100}
+Dialogue: 0,0:00:25.05,0:00:25.13,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}He{\fscx100\fscy100} {\alpha&HFF&}looks {\alpha&HFF&}right
+Dialogue: 0,0:00:25.13,0:00:25.29,Sub,,0,0,0,,{\an5\pos(540,1470)}He {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}looks{\fscx100\fscy100} {\alpha&HFF&}right
+Dialogue: 0,0:00:25.29,0:00:25.61,Sub,,0,0,0,,{\an5\pos(540,1470)}He looks {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}right{\fscx100\fscy100}
+Dialogue: 0,0:00:25.61,0:00:25.77,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}into{\fscx100\fscy100} {\alpha&HFF&}the {\alpha&HFF&}camera.
+Dialogue: 0,0:00:25.77,0:00:25.85,Sub,,0,0,0,,{\an5\pos(540,1470)}into {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}the{\fscx100\fscy100} {\alpha&HFF&}camera.
+Dialogue: 0,0:00:25.85,0:00:26.57,Sub,,0,0,0,,{\an5\pos(540,1470)}into the {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}camera.{\fscx100\fscy100}
+Dialogue: 0,0:00:26.57,0:00:26.73,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Then{\fscx100\fscy100} {\alpha&HFF&}hits {\alpha&HFF&}a
+Dialogue: 0,0:00:26.73,0:00:26.89,Sub,,0,0,0,,{\an5\pos(540,1470)}Then {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}hits{\fscx100\fscy100} {\alpha&HFF&}a
+Dialogue: 0,0:00:26.89,0:00:26.97,Sub,,0,0,0,,{\an5\pos(540,1470)}Then hits {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}a{\fscx100\fscy100}
+Dialogue: 0,0:00:26.97,0:00:27.29,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}second{\fscx100\fscy100} {\alpha&HFF&}bank!
+Dialogue: 0,0:00:27.29,0:00:27.91,Sub,,0,0,0,,{\an5\pos(540,1470)}second {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}bank!{\fscx100\fscy100}
+Dialogue: 0,0:00:27.91,0:00:28.07,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Three{\fscx100\fscy100} {\alpha&HFF&}months
+Dialogue: 0,0:00:28.07,0:00:28.31,Sub,,0,0,0,,{\an5\pos(540,1470)}Three {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}months{\fscx100\fscy100}
+Dialogue: 0,0:00:28.31,0:00:28.55,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}later,{\fscx100\fscy100}
+Dialogue: 0,0:00:28.55,0:00:28.79,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}his{\fscx100\fscy100} {\alpha&HFF&}face {\alpha&HFF&}is {\alpha&HFF&}on
+Dialogue: 0,0:00:28.79,0:00:29.03,Sub,,0,0,0,,{\an5\pos(540,1470)}his {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}face{\fscx100\fscy100} {\alpha&HFF&}is {\alpha&HFF&}on
+Dialogue: 0,0:00:29.03,0:00:29.19,Sub,,0,0,0,,{\an5\pos(540,1470)}his face {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}is{\fscx100\fscy100} {\alpha&HFF&}on
+Dialogue: 0,0:00:29.19,0:00:29.27,Sub,,0,0,0,,{\an5\pos(540,1470)}his face is {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}on{\fscx100\fscy100}
+Dialogue: 0,0:00:29.27,0:00:29.35,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}the{\fscx100\fscy100} {\alpha&HFF&}evening
+Dialogue: 0,0:00:29.35,0:00:29.75,Sub,,0,0,0,,{\an5\pos(540,1470)}the {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}evening{\fscx100\fscy100}
+Dialogue: 0,0:00:29.75,0:00:30.29,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}news.{\fscx100\fscy100}
+Dialogue: 0,0:00:30.29,0:00:30.53,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Within{\fscx100\fscy100} {\alpha&HFF&}an {\alpha&HFF&}hour,
+Dialogue: 0,0:00:30.53,0:00:30.69,Sub,,0,0,0,,{\an5\pos(540,1470)}Within {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}an{\fscx100\fscy100} {\alpha&HFF&}hour,
+Dialogue: 0,0:00:30.69,0:00:31.01,Sub,,0,0,0,,{\an5\pos(540,1470)}Within an {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}hour,{\fscx100\fscy100}
+Dialogue: 0,0:00:31.01,0:00:31.25,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}he's{\fscx100\fscy100} {\alpha&HFF&}in
+Dialogue: 0,0:00:31.25,0:00:31.33,Sub,,0,0,0,,{\an5\pos(540,1470)}he's {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}in{\fscx100\fscy100}
+Dialogue: 0,0:00:31.33,0:00:32.25,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}{\1c&H003C3CFF&}handcuffs!{\1c&HFFFFFF&}{\fscx100\fscy100}
+Dialogue: 0,0:00:32.25,0:00:32.41,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}He{\fscx100\fscy100} {\alpha&HFF&}can't {\alpha&HFF&}believe
+Dialogue: 0,0:00:32.41,0:00:32.73,Sub,,0,0,0,,{\an5\pos(540,1470)}He {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}can't{\fscx100\fscy100} {\alpha&HFF&}believe
+Dialogue: 0,0:00:32.73,0:00:33.05,Sub,,0,0,0,,{\an5\pos(540,1470)}He can't {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}believe{\fscx100\fscy100}
+Dialogue: 0,0:00:33.05,0:00:33.36,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}it!{\fscx100\fscy100}
+Dialogue: 0,0:00:33.36,0:00:33.44,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}"But{\fscx100\fscy100} {\alpha&HFF&}I {\alpha&HFF&}wore {\alpha&HFF&}the
+Dialogue: 0,0:00:33.44,0:00:33.60,Sub,,0,0,0,,{\an5\pos(540,1470)}"But {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}I{\fscx100\fscy100} {\alpha&HFF&}wore {\alpha&HFF&}the
+Dialogue: 0,0:00:33.60,0:00:34.00,Sub,,0,0,0,,{\an5\pos(540,1470)}"But I {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}wore{\fscx100\fscy100} {\alpha&HFF&}the
+Dialogue: 0,0:00:34.00,0:00:34.08,Sub,,0,0,0,,{\an5\pos(540,1470)}"But I wore {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}the{\fscx100\fscy100}
+Dialogue: 0,0:00:34.08,0:00:34.40,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}{\1c&H0028C8FF&}lemon{\1c&HFFFFFF&}{\fscx100\fscy100} {\alpha&HFF&}juice!"
+Dialogue: 0,0:00:34.40,0:00:35.42,Sub,,0,0,0,,{\an5\pos(540,1470)}{\1c&H0028C8FF&}lemon{\1c&HFFFFFF&} {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}juice!"{\fscx100\fscy100}
+Dialogue: 0,0:00:35.42,0:00:35.50,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}A{\fscx100\fscy100} {\alpha&HFF&}psychologist
+Dialogue: 0,0:00:35.50,0:00:36.06,Sub,,0,0,0,,{\an5\pos(540,1470)}A {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}psychologist{\fscx100\fscy100}
+Dialogue: 0,0:00:36.06,0:00:36.30,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}reads{\fscx100\fscy100} {\alpha&HFF&}this {\alpha&HFF&}and
+Dialogue: 0,0:00:36.30,0:00:36.54,Sub,,0,0,0,,{\an5\pos(540,1470)}reads {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}this{\fscx100\fscy100} {\alpha&HFF&}and
+Dialogue: 0,0:00:36.54,0:00:36.62,Sub,,0,0,0,,{\an5\pos(540,1470)}reads this {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}and{\fscx100\fscy100}
+Dialogue: 0,0:00:36.62,0:00:37.27,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}wonders.{\fscx100\fscy100}
+Dialogue: 0,0:00:37.27,0:00:37.43,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Can{\fscx100\fscy100} {\alpha&HFF&}you {\alpha&HFF&}be {\alpha&HFF&}so
+Dialogue: 0,0:00:37.43,0:00:37.51,Sub,,0,0,0,,{\an5\pos(540,1470)}Can {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}you{\fscx100\fscy100} {\alpha&HFF&}be {\alpha&HFF&}so
+Dialogue: 0,0:00:37.51,0:00:37.75,Sub,,0,0,0,,{\an5\pos(540,1470)}Can you {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}be{\fscx100\fscy100} {\alpha&HFF&}so
+Dialogue: 0,0:00:37.75,0:00:38.15,Sub,,0,0,0,,{\an5\pos(540,1470)}Can you be {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}so{\fscx100\fscy100}
+Dialogue: 0,0:00:38.15,0:00:38.47,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}bad{\fscx100\fscy100} {\alpha&HFF&}at {\alpha&HFF&}something
+Dialogue: 0,0:00:38.47,0:00:38.55,Sub,,0,0,0,,{\an5\pos(540,1470)}bad {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}at{\fscx100\fscy100} {\alpha&HFF&}something
+Dialogue: 0,0:00:38.55,0:00:38.95,Sub,,0,0,0,,{\an5\pos(540,1470)}bad at {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}something{\fscx100\fscy100}
+Dialogue: 0,0:00:38.95,0:00:39.03,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}that{\fscx100\fscy100} {\alpha&HFF&}you {\alpha&HFF&}can't
+Dialogue: 0,0:00:39.03,0:00:39.19,Sub,,0,0,0,,{\an5\pos(540,1470)}that {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}you{\fscx100\fscy100} {\alpha&HFF&}can't
+Dialogue: 0,0:00:39.19,0:00:39.43,Sub,,0,0,0,,{\an5\pos(540,1470)}that you {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}can't{\fscx100\fscy100}
+Dialogue: 0,0:00:39.43,0:00:39.83,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}see{\fscx100\fscy100} {\alpha&HFF&}you're {\alpha&HFF&}bad??
+Dialogue: 0,0:00:39.83,0:00:39.91,Sub,,0,0,0,,{\an5\pos(540,1470)}see {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}you're{\fscx100\fscy100} {\alpha&HFF&}bad??
+Dialogue: 0,0:00:39.91,0:00:40.88,Sub,,0,0,0,,{\an5\pos(540,1470)}see you're {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}bad??{\fscx100\fscy100}
+Dialogue: 0,0:00:40.88,0:00:41.04,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}So{\fscx100\fscy100} {\alpha&HFF&}he {\alpha&HFF&}hands
+Dialogue: 0,0:00:41.04,0:00:41.12,Sub,,0,0,0,,{\an5\pos(540,1470)}So {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}he{\fscx100\fscy100} {\alpha&HFF&}hands
+Dialogue: 0,0:00:41.12,0:00:41.44,Sub,,0,0,0,,{\an5\pos(540,1470)}So he {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}hands{\fscx100\fscy100}
+Dialogue: 0,0:00:41.44,0:00:41.68,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}students{\fscx100\fscy100} {\alpha&HFF&}a {\alpha&HFF&}test.
+Dialogue: 0,0:00:41.68,0:00:41.76,Sub,,0,0,0,,{\an5\pos(540,1470)}students {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}a{\fscx100\fscy100} {\alpha&HFF&}test.
+Dialogue: 0,0:00:41.76,0:00:42.48,Sub,,0,0,0,,{\an5\pos(540,1470)}students a {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}test.{\fscx100\fscy100}
+Dialogue: 0,0:00:42.48,0:00:43.12,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Logic.{\fscx100\fscy100}
+Dialogue: 0,0:00:43.12,0:00:43.68,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Grammar.{\fscx100\fscy100}
+Dialogue: 0,0:00:43.68,0:00:43.92,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Even{\fscx100\fscy100} {\alpha&HFF&}jokes!
+Dialogue: 0,0:00:43.92,0:00:44.63,Sub,,0,0,0,,{\an5\pos(540,1470)}Even {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}jokes!{\fscx100\fscy100}
+Dialogue: 0,0:00:44.63,0:00:44.71,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}The{\fscx100\fscy100} {\alpha&HFF&}worst {\alpha&HFF&}ones
+Dialogue: 0,0:00:44.71,0:00:45.03,Sub,,0,0,0,,{\an5\pos(540,1470)}The {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}worst{\fscx100\fscy100} {\alpha&HFF&}ones
+Dialogue: 0,0:00:45.03,0:00:45.27,Sub,,0,0,0,,{\an5\pos(540,1470)}The worst {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ones{\fscx100\fscy100}
+Dialogue: 0,0:00:45.27,0:00:45.43,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}beat{\fscx100\fscy100} {\alpha&HFF&}only {\alpha&HFF&}twelve
+Dialogue: 0,0:00:45.43,0:00:45.67,Sub,,0,0,0,,{\an5\pos(540,1470)}beat {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}only{\fscx100\fscy100} {\alpha&HFF&}twelve
+Dialogue: 0,0:00:45.67,0:00:46.15,Sub,,0,0,0,,{\an5\pos(540,1470)}beat only {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}{\1c&H003C3CFF&}twelve{\1c&HFFFFFF&}{\fscx100\fscy100}
+Dialogue: 0,0:00:46.15,0:00:46.39,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}people{\fscx100\fscy100} {\alpha&HFF&}out {\alpha&HFF&}of {\alpha&HFF&}a
+Dialogue: 0,0:00:46.39,0:00:46.47,Sub,,0,0,0,,{\an5\pos(540,1470)}people {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}out{\fscx100\fscy100} {\alpha&HFF&}of {\alpha&HFF&}a
+Dialogue: 0,0:00:46.47,0:00:46.55,Sub,,0,0,0,,{\an5\pos(540,1470)}people out {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}of{\fscx100\fscy100} {\alpha&HFF&}a
+Dialogue: 0,0:00:46.55,0:00:47.25,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}hundred.{\fscx100\fscy100}
+Dialogue: 0,0:00:47.25,0:00:47.41,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Then{\fscx100\fscy100} {\alpha&HFF&}he {\alpha&HFF&}asks
+Dialogue: 0,0:00:47.41,0:00:47.49,Sub,,0,0,0,,{\an5\pos(540,1470)}Then {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}he{\fscx100\fscy100} {\alpha&HFF&}asks
+Dialogue: 0,0:00:47.49,0:00:47.81,Sub,,0,0,0,,{\an5\pos(540,1470)}Then he {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}asks{\fscx100\fscy100}
+Dialogue: 0,0:00:47.81,0:00:48.05,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}them{\fscx100\fscy100} {\alpha&HFF&}to {\alpha&HFF&}guess.
+Dialogue: 0,0:00:48.05,0:00:48.13,Sub,,0,0,0,,{\an5\pos(540,1470)}them {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}to{\fscx100\fscy100} {\alpha&HFF&}guess.
+Dialogue: 0,0:00:48.13,0:00:48.79,Sub,,0,0,0,,{\an5\pos(540,1470)}them to {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}guess.{\fscx100\fscy100}
+Dialogue: 0,0:00:48.79,0:00:48.95,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}They{\fscx100\fscy100} {\alpha&HFF&}say
+Dialogue: 0,0:00:48.95,0:00:49.19,Sub,,0,0,0,,{\an5\pos(540,1470)}They {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}say{\fscx100\fscy100}
+Dialogue: 0,0:00:49.19,0:00:50.48,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}{\1c&H0028C8FF&}sixty-two!{\1c&HFFFFFF&}{\fscx100\fscy100}
+Dialogue: 0,0:00:50.48,0:00:51.28,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Why?{\fscx100\fscy100}
+Dialogue: 0,0:00:51.28,0:00:51.52,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Picture{\fscx100\fscy100} {\alpha&HFF&}karaoke
+Dialogue: 0,0:00:51.52,0:00:52.08,Sub,,0,0,0,,{\an5\pos(540,1470)}Picture {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}karaoke{\fscx100\fscy100}
+Dialogue: 0,0:00:52.08,0:00:52.59,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}night!{\fscx100\fscy100}
+Dialogue: 0,0:00:52.59,0:00:52.67,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}The{\fscx100\fscy100} {\alpha&HFF&}worst {\alpha&HFF&}singer
+Dialogue: 0,0:00:52.67,0:00:53.07,Sub,,0,0,0,,{\an5\pos(540,1470)}The {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}worst{\fscx100\fscy100} {\alpha&HFF&}singer
+Dialogue: 0,0:00:53.07,0:00:53.39,Sub,,0,0,0,,{\an5\pos(540,1470)}The worst {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}singer{\fscx100\fscy100}
+Dialogue: 0,0:00:53.39,0:00:53.71,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}grabs{\fscx100\fscy100} {\alpha&HFF&}the {\alpha&HFF&}mic!
+Dialogue: 0,0:00:53.71,0:00:53.79,Sub,,0,0,0,,{\an5\pos(540,1470)}grabs {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}the{\fscx100\fscy100} {\alpha&HFF&}mic!
+Dialogue: 0,0:00:53.79,0:00:54.37,Sub,,0,0,0,,{\an5\pos(540,1470)}grabs the {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}mic!{\fscx100\fscy100}
+Dialogue: 0,0:00:54.37,0:00:54.69,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Because{\fscx100\fscy100} {\alpha&HFF&}to {\alpha&HFF&}hear
+Dialogue: 0,0:00:54.69,0:00:55.01,Sub,,0,0,0,,{\an5\pos(540,1470)}Because to {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}hear{\fscx100\fscy100}
+Dialogue: 0,0:00:55.01,0:00:55.09,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}that{\fscx100\fscy100} {\alpha&HFF&}you're
+Dialogue: 0,0:00:55.09,0:00:55.25,Sub,,0,0,0,,{\an5\pos(540,1470)}that {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}you're{\fscx100\fscy100}
+Dialogue: 0,0:00:55.25,0:00:55.89,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}off-key,{\fscx100\fscy100}
+Dialogue: 0,0:00:55.89,0:00:56.05,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}you{\fscx100\fscy100} {\alpha&HFF&}need {\alpha&HFF&}a {\alpha&HFF&}good
+Dialogue: 0,0:00:56.05,0:00:56.13,Sub,,0,0,0,,{\an5\pos(540,1470)}you {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}need{\fscx100\fscy100} {\alpha&HFF&}a {\alpha&HFF&}good
+Dialogue: 0,0:00:56.13,0:00:56.21,Sub,,0,0,0,,{\an5\pos(540,1470)}you need {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}a{\fscx100\fscy100} {\alpha&HFF&}good
+Dialogue: 0,0:00:56.21,0:00:56.53,Sub,,0,0,0,,{\an5\pos(540,1470)}you need a {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}{\1c&H00FFD732&}good{\1c&HFFFFFF&}{\fscx100\fscy100}
+Dialogue: 0,0:00:56.53,0:00:57.07,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ear.{\fscx100\fscy100}
+Dialogue: 0,0:00:57.07,0:00:57.23,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}And{\fscx100\fscy100} {\alpha&HFF&}with {\alpha&HFF&}a {\alpha&HFF&}good
+Dialogue: 0,0:00:57.23,0:00:57.31,Sub,,0,0,0,,{\an5\pos(540,1470)}And {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}with{\fscx100\fscy100} {\alpha&HFF&}a {\alpha&HFF&}good
+Dialogue: 0,0:00:57.31,0:00:57.39,Sub,,0,0,0,,{\an5\pos(540,1470)}And with {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}a{\fscx100\fscy100} {\alpha&HFF&}good
+Dialogue: 0,0:00:57.39,0:00:57.63,Sub,,0,0,0,,{\an5\pos(540,1470)}And with a {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}{\1c&H00FFD732&}good{\1c&HFFFFFF&}{\fscx100\fscy100}
+Dialogue: 0,0:00:57.63,0:00:58.19,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ear,{\fscx100\fscy100}
+Dialogue: 0,0:00:58.19,0:00:58.27,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}he{\fscx100\fscy100} {\alpha&HFF&}wouldn't {\alpha&HFF&}be
+Dialogue: 0,0:00:58.27,0:00:58.67,Sub,,0,0,0,,{\an5\pos(540,1470)}he {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}wouldn't{\fscx100\fscy100} {\alpha&HFF&}be
+Dialogue: 0,0:00:58.67,0:00:58.83,Sub,,0,0,0,,{\an5\pos(540,1470)}he wouldn't {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}be{\fscx100\fscy100}
+Dialogue: 0,0:00:58.83,0:00:59.65,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}off-key!{\fscx100\fscy100}
+Dialogue: 0,0:00:59.65,0:00:59.97,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}Today{\fscx100\fscy100} {\alpha&HFF&}it {\alpha&HFF&}has {\alpha&HFF&}a
+Dialogue: 0,0:00:59.97,0:01:00.05,Sub,,0,0,0,,{\an5\pos(540,1470)}Today {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}it{\fscx100\fscy100} {\alpha&HFF&}has {\alpha&HFF&}a
+Dialogue: 0,0:01:00.05,0:01:00.21,Sub,,0,0,0,,{\an5\pos(540,1470)}Today it {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}has{\fscx100\fscy100} {\alpha&HFF&}a
+Dialogue: 0,0:01:00.21,0:01:00.29,Sub,,0,0,0,,{\an5\pos(540,1470)}Today it has {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}a{\fscx100\fscy100}
+Dialogue: 0,0:01:00.29,0:01:01.01,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}name:{\fscx100\fscy100}
+Dialogue: 0,0:01:01.01,0:01:01.17,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}the{\fscx100\fscy100}
+Dialogue: 0,0:01:01.17,0:01:01.89,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}{\1c&H00FFD732&}Dunning-Kruger{\1c&HFFFFFF&}{\fscx100\fscy100}
+Dialogue: 0,0:01:01.89,0:01:02.72,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}effect!{\fscx100\fscy100}
+Dialogue: 0,0:01:02.72,0:01:02.96,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}So{\fscx100\fscy100} {\alpha&HFF&}if {\alpha&HFF&}you're
+Dialogue: 0,0:01:02.96,0:01:03.04,Sub,,0,0,0,,{\an5\pos(540,1470)}So {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}if{\fscx100\fscy100} {\alpha&HFF&}you're
+Dialogue: 0,0:01:03.04,0:01:03.12,Sub,,0,0,0,,{\an5\pos(540,1470)}So if {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}you're{\fscx100\fscy100}
+Dialogue: 0,0:01:03.12,0:01:03.36,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}sure{\fscx100\fscy100} {\alpha&HFF&}you'd {\alpha&HFF&}never
+Dialogue: 0,0:01:03.36,0:01:03.60,Sub,,0,0,0,,{\an5\pos(540,1470)}sure {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}you'd{\fscx100\fscy100} {\alpha&HFF&}never
+Dialogue: 0,0:01:03.60,0:01:03.92,Sub,,0,0,0,,{\an5\pos(540,1470)}sure you'd {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}{\1c&H00B45AFF&}never{\1c&HFFFFFF&}{\fscx100\fscy100}
+Dialogue: 0,0:01:03.92,0:01:04.16,Sub,,0,0,0,,{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}be{\fscx100\fscy100} {\alpha&HFF&}that {\alpha&HFF&}guy?
+Dialogue: 0,0:01:04.16,0:01:04.32,Sub,,0,0,0,,{\an5\pos(540,1470)}be {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}that{\fscx100\fscy100} {\alpha&HFF&}guy?
+Dialogue: 0,0:01:04.32,0:01:05.08,Sub,,0,0,0,,{\an5\pos(540,1470)}be that {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}guy?{\fscx100\fscy100}
+Dialogue: 0,0:01:05.08,0:01:05.48,Sub,,0,0,0,,{\pos(540,1840)}{\an5\pos(540,1470)}{\fscx118\fscy118\t(0,110,\fscx100\fscy100)}So{\fscx100\fscy100} {\alpha&HFF&}was {\alpha&HFF&}he.
+Dialogue: 0,0:01:05.48,0:01:05.72,Sub,,0,0,0,,{\pos(540,1840)}{\an5\pos(540,1470)}So {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}was{\fscx100\fscy100} {\alpha&HFF&}he.
+Dialogue: 0,0:01:05.72,0:01:07.08,Sub,,0,0,0,,{\pos(540,1840)}{\an5\pos(540,1470)}So was {\fscx118\fscy118\t(0,110,\fscx100\fscy100)}he.{\fscx100\fscy100}

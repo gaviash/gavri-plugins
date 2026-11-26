@@ -1,0 +1,11 @@
+Read ~/.claude/skills/cartoon-3d-short/SKILL.md, references/STAGING.md and references/DENSITY.md (sections "Shot plan", "Action", "Visual hook"), your ~/claude-server/lemon-short/codex_ideas.md (fact table), then ~/claude-server/lemon-short/SCRIPT_final.txt (196 words, current version).
+Do NOT modify any existing file. Write only ~/claude-server/lemon-short/codex_review_final2.md (max 60 lines; French notes, English lines).
+
+Context: Gavri shaped this script himself over several rounds. He removed on purpose: "No mask. No hat. Just juice.", "His eyes burn", "Half blind", "It sounds crazy", "in broad daylight", "Walks out with the cash", "Phones ring", "The police show him the photos", "He isn't joking", and the karaoke gags. Do not propose putting them back. His rules: no useless sentence; short striking factual sentences; every sentence carries a visible action; cut fragments stay cut. Target length about 62-70 s at ~3.2 words/s.
+
+Check and report:
+1. FACTS: any sentence contradicted by your fact table, or overstated. Check especially: "Someone whispers him a secret", "He looks right into the camera" (Freeman's 2010 recollection), "Then hits a second bank", "Three months later ... evening news", "Within an hour, he's in handcuffs", the quote (shortened from the reported "But I wore the lemon juice. I wore the lemon juice."), "A psychologist reads this and wonders", "hands students a test. Logic. Grammar. Even jokes.", "beat only twelve people out of a hundred" / "They say sixty-two", and the karaoke explanation ("to hear that you're off-key, you need a good ear") as a fair rendering of the paper's mechanism. For each: OK, or a minimal fix of a few words.
+2. FIRST-TIME VIEWER: with the cuts, is anything now unclear or abrupt (e.g. the jump from the hook to "Pittsburgh, 1995", from "second bank" to "Three months later", from "He can't believe it." to the quote, "the worst singer grabs the mic" straight into "Because")? Max 4 points, each with a fix of at most 6 words, or "leave it".
+3. SKILL RULES: hook rule, one thread, question held to the end, payoff, last line, visible change per sentence. List only real failures.
+4. Verdict: OK to lock, or the blocking fixes (blocking = false fact or a sentence a viewer cannot follow).
+Be blunt and short.

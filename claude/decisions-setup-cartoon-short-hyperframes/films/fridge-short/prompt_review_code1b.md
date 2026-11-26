@@ -1,0 +1,6 @@
+Suite de ta revue. Gavri demande que tu regardes les planches de rendu à jour, qui reflètent l'état actuel du code (les anciennes s2/s3/s4 étaient en partie dépassées).
+Planches : ~/remotion-shorts/out/fridge/s5/sheet00.jpg à sheet10.jpg. Chaque vignette porte sa frame en jaune (fNNN). Il y a 3 images par plan, prises au début (+6 f), au milieu et à la fin (-6 f) de chaque plan, du plan 2 au plan 22. Les images en pleine taille sont dans ~/remotion-shorts/out/fridge/s5/x_NNN.jpg.
+Correction de chemin : l'index des mots est ~/claude-server/fridge-short/words_index.txt (pas dans voice/).
+Ouvre chaque planche et regarde-la vraiment. Pour chaque plan : est-ce que le spectateur voit au téléphone le sujet, l'action et la réaction ? Qu'est-ce qui est caché, coupé, trop petit, délavé, illisible ou trop chargé ? Est-ce que les effets (gerbes, « ! », scintillements, vignettes) se lisent et servent l'action, sans la masquer ?
+Mets à jour ~/claude-server/fridge-short/codex_review_code1.md : ajoute une section « Vérifié sur les planches s5 » qui donne, plan par plan, un verdict (OK / à corriger), le problème vu (frame) et le correctif le plus petit (fichier, valeurs). Classe par gravité.
+Interdit : ne modifie aucun fichier de code, de voix, de script ni d'image. Ne lance aucun rendu.

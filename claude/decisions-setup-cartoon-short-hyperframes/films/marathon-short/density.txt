@@ -1,0 +1,7 @@
+PASS  Mean detected shot (s): 1.6 (target <= 2.5)
+PASS  Longest detected shot (s): 4.7 (target <= 5.0)
+PASS  Still frames (%): 0.3 (target <= 2.0)
+PASS  Weak-motion frames (%): 1.6 (target <= 12.0)
+PASS  Median frame change (x1000): 32.6 (target >= 10.0)
+43 detected shots in 67.0 s; longest starts at 61.2 s
+Seconds with weak motion: none

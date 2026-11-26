@@ -1,0 +1,4 @@
+#!/bin/sh
+# Python for HyperFrames audio: use all 4 hardware threads (MKL otherwise caps torch at the 2 physical cores)
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 MKL_DYNAMIC=FALSE
+exec "$HOME/.local/share/hyperframes/venv/bin/python" "$@"

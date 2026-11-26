@@ -1,0 +1,17 @@
+First read the skill ~/.claude/skills/cartoon-3d-short/SKILL.md, then references/DENSITY.md (all of it, especially "Action", "Composition", "Camera and editing", "Effects and explanations", "Review") and references/STAGING.md ("Comedy and acting", "Contacts, groups and repeated scenes").
+Then read ~/claude-server/lemon-short/PLAN.md (shots 2 to 9, "Truth guards"), ~/claude-server/lemon-short/camera_plan.md and ~/claude-server/lemon-short/SCRIPT_final.txt.
+
+Film: the lemon juice bank robber. Under review: the sequence of his flat, shots 2 to 9, frames 109-681 of ~/claude-server/lemon-short/review_seq2/lemon_seq2_v3.mp4 (701 frames at 30 fps, 1080x1920, voice only: no SFX, no music, no subtitles yet; those come last, do not list their absence). Frames 0-108 are the hook (already reviewed and validated by Gavri: do not review it). Frames 681-700 are an unbuilt placeholder in the bank: ignore them.
+Word frames (index frame word): 10 111 Pittsburgh, 12 142 ninety-five, 13 174 Someone, 14 186 gives, 17 198 TIP, 18 219 Lemon, 20 238 HIDES, 24 267 cameras, 25 293 So, 27 303 TESTS, 30 329 rubs, 33 357 ALL, 36 377 face, 38 401 snaps, 40 415 POLAROID, 44 461 photo, 45 470 slides, 46 482 out, 48 514 NOT, 51 548 Bad, 52 556 film, 54 580 aim, 55 599 NOBODY, 56 611 knows, 59 647 it's, 60 654 PROOF. Shots start at: 2 f109, 3 f217, 4 f291, 5 f324, 6 f394, 7 f456, 8 f546, 9 f628.
+Do not modify any file outside ~/claude-server/lemon-short/review_seq2/. Extract the frames yourself: a contact sheet at 5 frames per second for rhythm, then every frame around each cut and each strong word. Source code if you want to check a claim: ~/remotion-shorts/src/videos/lemon/ (story.ts cams 2-9, cast.ts cases 2-9, sets.ts buildFlat and buildHeroProps, lemonfx.ts fxPitch and fxDoubt). Read only.
+Do not trust the plan's description of what is on screen: look at the frames first.
+
+Gavri's demand: VERY dynamic, striking, gripping; frequent movement, character expressions and emotions, poses, beautiful light, every rule of the skill applied. Judge it against that, harshly.
+
+Give three separate verdicts, never one overall score:
+1. Technical: pops, contacts (hands on the lemon halves, the knife, the Polaroid, the photo), floating props, cards cutting through set pieces, cropped subjects, depth-of-field mistakes, effect timing against the word frames above (0-3 frames before the word).
+2. Readability: at phone size and without the voice, for each shot, what happens, to whom; can a first-time viewer follow the chain tip -> test -> polaroid -> empty photo -> proof? Anything that reads as something else than intended. The truth guard: the photo must never look like real invisibility.
+3. Dynamism and the reference rules: camera never still, characters 40-60 % of the frame, several images per shot, a visible change for every sentence, strong word -> effect, acting that changes on strong words, preparation / contact / result / reaction, light and palette of the flat.
+
+Then write ~/claude-server/lemon-short/review_seq2/mistakes_round_1.md from ~/.claude/skills/cartoon-3d-short/templates/mistakes_round_template.md: one line per defect, frame number, what the viewer sees, severity (blocking / should fix / polish), the smallest fix (name the function or value in the source when you can). End with the 5 changes that would most raise the sequence's impact, in order.
+Say what you could not check (sound, playback speed).

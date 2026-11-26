@@ -1,0 +1,34 @@
+# Sound credits (all CC0, found through Openverse; attribution not required)
+
+- Swosh swoosh whoosh air sound, qubodup, CC0: https://freesound.org/people/qubodup/sounds/60026
+- Swipe Whoosh, qubodup, CC0: https://freesound.org/people/qubodup/sounds/60007
+- Deep Whoosh #1, Kinoton, CC0: https://freesound.org/people/Kinoton/sounds/351256
+- swosh-08 stick cutting air, qubodup, CC0: https://freesound.org/people/qubodup/sounds/59995
+- Ice Crack 5, ecfike, CC0: https://freesound.org/people/ecfike/sounds/177217
+- Ice Crack 9, ecfike, CC0: https://freesound.org/people/ecfike/sounds/177219
+- Ice Crack 3, ecfike, CC0: https://freesound.org/people/ecfike/sounds/177211
+- Ice Crack 1, j_p_higgins, CC0: https://freesound.org/people/j_p_higgins/sounds/262635
+- Ice organic crack creak, Nakhas, CC0: https://freesound.org/people/Nakhas/sounds/522884
+- Ice Cracks, karlis.stigis, CC0: https://freesound.org/people/karlis.stigis/sounds/168712
+- Ship Creaking, glitterglass, CC0: https://freesound.org/people/glitterglass/sounds/420467
+- Creaking Wood, Breviceps, CC0: https://freesound.org/people/Breviceps/sounds/456814
+- Locked door being forced open, Talitha5, CC0: https://freesound.org/people/Talitha5/sounds/262538
+- Hammer, wood, 16GPanskaToman_Kristian, CC0: https://freesound.org/people/16GPanskaToman_Kristian/sounds/496261
+- Bubble, deleted_user_3854053, CC0: https://freesound.org/people/deleted_user_3854053/sounds/269583
+- Bubble bursting, popping, ianslattery, CC0: https://freesound.org/people/ianslattery/sounds/168861
+- Cartoon - Bat / Mouse Squeak, Breviceps, CC0: https://freesound.org/people/Breviceps/sounds/445958
+- Crystal Twinkle, LaurenPonder, CC0: https://freesound.org/people/LaurenPonder/sounds/639429
+- Glimmer, opticaillusions, CC0: https://freesound.org/people/opticaillusions/sounds/521873
+- A windmill is squeaking alone in the desert, felix.blume, CC0: https://freesound.org/people/felix.blume/sounds/131924
+- Husky dog barking and talking, exe2be, CC0: https://freesound.org/people/exe2be/sounds/535458
+- dogsled passes by, newagesoup, CC0: https://freesound.org/people/newagesoup/sounds/348247
+- Water Drip 01, erkanozan, CC0: https://freesound.org/people/erkanozan/sounds/51754
+- Water Drips, Zwecker, CC0: https://freesound.org/people/Zwecker/sounds/155457
+- Pop 2, greenvwbeetle, CC0: https://freesound.org/people/greenvwbeetle/sounds/244654
+- Pop (made by DuffyBro), DuffyBro, CC0: https://freesound.org/people/DuffyBro/sounds/319107
+- Paper Rustle, BenjaminNelan, CC0: https://freesound.org/people/BenjaminNelan/sounds/353125
+- Page Turn, davidbain, CC0: https://freesound.org/people/davidbain/sounds/136778
+- Crowd Cheering, SoundsExciting, CC0: https://freesound.org/people/SoundsExciting/sounds/365132
+- Short Crowd Cheer 2, qubodup, CC0: https://freesound.org/people/qubodup/sounds/182572
+- Mooring Rope, Rmutt, CC0: https://freesound.org/people/Rmutt/sounds/145721
+- Quill pen writing on hard paper, marcoman89, CC0: https://freesound.org/s/194905/

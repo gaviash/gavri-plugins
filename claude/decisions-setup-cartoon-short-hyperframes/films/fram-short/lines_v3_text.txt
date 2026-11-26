@@ -1,0 +1,21 @@
+0.3	[dramatic, slow, building intrigue] This ship was built… to get STUCK in the ice.
+0	[brisk storyteller, matter of fact] It's eighteen ninety-three, and Fridtjof Nansen wants to reach the North Pole.
+0	[full of wonder, leaning in] And the Arctic ice slowly DRIFTS… across the top of the world.
+0.2	[excited, as if sharing a crazy idea] So his plan: get his ship FROZEN in, and let the ice carry him there.
+0	[sudden drop, ominous] The problem? That ice CRUSHES ships.
+0.1	[grave, low and heavy, like a sad memory] Twelve years earlier, it crushed an American ship and sent her to the BOTTOM.
+0.3	[pompous, mocking a stuffy expert] One explorer calls Nansen's plan "an ILLOGICAL scheme of self-destruction."
+0	[stubborn, proud, unbothered] So Nansen builds the Frahm.
+0.1	[enthusiastic, showing off his ship] Her sides are up to about SEVENTY centimetres thick, and her belly is ROUND, like half a walnut.
+0	[tense, faster, danger rising] In October, the ice SQUEEZES, and the whole ship SHAKES.
+0.3	[hushed whisper, then amazed] Then… instead of cracking… she starts to RISE.
+0.2	[curious, asking the audience directly] How does ice that SINKS ships… LIFT this one?
+0	[calm, clear, friendly teacher] You see, the Frahm's sides WIDEN as they go up.
+0.1	[calm teacher, building to the point] So when the ice pushes, it pushes inward… and UPWARD, lifting the ship.
+0	[playful, conspiratorial, like a secret] Ever squeezed a wet bar of soap? You squeeze in… and it SHOOTS out of your hand.
+0.2	[satisfied, confident, case closed] The Frahm is the soap. Smooth enough to SLIP. Thick enough to take the squeeze.
+0.4	[amused, dry, deadpan] Their death trap even has card games. And electric light. Powered by a WINDMILL.
+0.2	[warm, relieved, softer] The drift misses the Pole… but all thirteen men come home ALIVE.
+0	[brisk storyteller, a hint of mischief] In nineteen-ten, explorer Roald Amundsen sets off in the Fram, officially to go north.
+0.4	[secretive whisper, then a big reveal] At Madeira, he tells his crew the real plan… the SOUTH Pole.
+0.8	[slow, triumphant, savoring every word] The ship built to get stuck… helps him get there FIRST.

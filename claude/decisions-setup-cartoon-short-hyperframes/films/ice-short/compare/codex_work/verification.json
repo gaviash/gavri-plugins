@@ -1,0 +1,17 @@
+{
+  "report": "/home/gavriel/ice-short/compare/codex_tech.md",
+  "words": 9954,
+  "findings": 80,
+  "local_links_verified": 38,
+  "our": {
+    "seconds": 68,
+    "consecutive_frames": 300,
+    "native": 9
+  },
+  "ref": {
+    "seconds": 67,
+    "consecutive_frames": 360,
+    "native": 9
+  },
+  "pts_constant_30fps_verified": true
+}

@@ -1,0 +1,14 @@
+Le phare V2 - jeu poussé. Requêtes Fish Audio (une par phrase, identiques pour A, B, C)
+Modèle s2.1-pro-free, voix Ethan, langue en, temperature 0.85, top-p 0.8
+Nouveau : balises [emphasis] / [break] / [long-break] dans la phrase, et changement d'émotion au milieu des phrases 5 et 7
+
+1. vitesse 1.0 | silence 0.3 s | [barely audible, shaking whisper, terrified] The night the storm came… [long-break] old Martha was [emphasis] ALONE… [break] in the lighthouse.
+2. vitesse 1.15 | silence 0.2 s | [sharp horrified gasp, voice jumping up in panic] And then… [break] the light… went [emphasis] OUT!
+3. vitesse 1.1 | silence 0.2 s | [screaming hysterically over the wind, voice cracking] "NO! [break] Not TONIGHT! [break] There's a [emphasis] SHIP out there!"
+4. vitesse 1.05 | silence 0.1 s | [panting hard, gritting teeth, groaning in pain] She climbed… [break] ninety-nine steps… [break] her knees… [emphasis] SCREAMING!
+5. vitesse 0.95 | silence 0.2 s | [weeping, voice breaking, desperate prayer] One last match… [break] [suddenly fierce, through clenched teeth] one LAST chance…
+6. vitesse 1.0 | silence 0.5 s | [explosive, roaring with triumph, almost laughing] And the light [emphasis] BLAZED… across the SEA!
+7. vitesse 0.9 | silence 0.6 s | [suddenly hushed, tender, crying with joy] The ship came home… [long-break] [barely a whisper, voice trembling] and on board… was her [emphasis] son.
+
+Brut : 27,8 à 29 s. Après : accélération 1.25 (hauteur gardée), silences x0.4
+A 22,4 s / B 21,4 s / C 22,3 s

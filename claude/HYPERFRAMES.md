@@ -2,6 +2,8 @@
 
 Ce guide complète [INSTALL.md](INSTALL.md) pour le plugin `hyperframes@hyperframes` (version 0.9.56).
 
+Pour la création de vidéos, des instructions supplémentaires sont dans [decisions-setup-cartoon-short-hyperframes/](decisions-setup-cartoon-short-hyperframes/README.md) : `PRODUCER_LOW_MEMORY_MODE=false`, Python HyperFrames (`HYPERFRAMES_PYTHON`) et règles de son. Les modifications de la section 4 (sources audio de Gavri dans `media-use`, modèle multilingue `small`) y sont obligatoires.
+
 ## 1. Installer
 
 ```bash

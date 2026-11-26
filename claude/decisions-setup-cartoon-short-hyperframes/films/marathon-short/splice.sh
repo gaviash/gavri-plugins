@@ -1,0 +1,7 @@
+#!/bin/bash
+cd ~/remotion-shorts && export TEMP=~/remotion-tmp TMP=~/remotion-tmp REMOTION_TMP=~/remotion-tmp; O=out/marathon; rm -f $O/SDONE $O/SFAILED
+R="npx remotion render src/index.ts MarathonShort"
+$R $O/p16.mp4 --frames=692-739 --codec h264 --crf 16 --scale 1 --gl=angle-egl && $R $O/p41.mp4 --frames=1837-1975 --codec h264 --crf 16 --scale 1 --gl=angle-egl || { touch $O/SFAILED; exit 1; }
+/usr/bin/ffmpeg -y -v error -i $O/video.mp4 -i $O/p16.mp4 -i $O/p41.mp4 -filter_complex "[0:v]trim=end_frame=692,setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[0:v]trim=start_frame=740:end_frame=1837,setpts=PTS-STARTPTS[c];[2:v]setpts=PTS-STARTPTS[d];[0:v]trim=start_frame=1976,setpts=PTS-STARTPTS[e];[a][b][c][d][e]concat=n=5:v=1[v]" -map "[v]" -c:v libx264 -crf 16 -pix_fmt yuv420p $O/video_s.mp4 && mv $O/video.mp4 $O/video_v2.mp4 && mv $O/video_s.mp4 $O/video.mp4
+cd ~/claude-server/marathon-short; V=~/remotion-shorts/$O/video.mp4
+/usr/bin/ffmpeg -y -v error -i $V -i audio/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k film_nosubs.mp4 && /usr/bin/ffmpeg -y -v error -i $V -i audio/mix.wav -vf ass=subs.ass -map 0:v:0 -map 1:a:0 -c:v libx264 -crf 16 -pix_fmt yuv420p -c:a aac -b:a 256k final.mp4 && /usr/bin/ffmpeg -y -v error -i final.mp4 -c:v libx264 -crf 24 -preset slow -c:a copy marathon_v3_apercu.mp4 && touch ~/remotion-shorts/$O/SDONE || touch ~/remotion-shorts/$O/SFAILED

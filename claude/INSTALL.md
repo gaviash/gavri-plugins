@@ -19,7 +19,8 @@ Instructions pour un agent Claude Code qui doit reproduire cette config sur une 
 5. **Serveurs MCP** : suivre la commande `install` de chaque entrée de `mcp_servers`. Pour REA, définir d'abord `GHIDRA_INSTALL_DIR` et `REA_JADX_MCP_JAR`.
 6. **Connexions** (à faire par l'utilisateur) : `/mcp` → `plugin:apify:apify` → Authenticate, puis `apify login`. Les clés API facultatives de `watch` se règlent à sa première utilisation.
 7. **Extension VS Code** : fusionner [vscode-settings.json](vscode-settings.json) dans les réglages utilisateur de VS Code (`%APPDATA%\Code\User\settings.json` sous Windows), sans toucher aux autres clés. Ces réglages ne concernent que l'extension Claude Code ; le reste de la config est partagé avec la CLI.
-8. Redémarrer Claude Code, puis vérifier avec `claude plugin list` et `claude mcp list`. Vérifier séparément les skills personnels : `/security-audit` doit être disponible, ainsi que `/handoff` et `/warm`. Dans `~/.claude/skills/security-audit`, lancer `node --test validate-findings.test.cjs validate-coverage-ledger.test.cjs`.
+8. **Facultatif, création de vidéos** : pour produire des vidéos avec la même qualité que le PC d'origine, suivre en plus [decisions-setup-cartoon-short-hyperframes/README.md](decisions-setup-cartoon-short-hyperframes/README.md). Ce sont des instructions supplémentaires : décisions de Gavri, mémoire de Claude, films livrés, projet Remotion et modèles 3D, Python HyperFrames, clé Fish Audio sur le Drive. Inutile sur un PC qui ne fait pas de vidéo.
+9. Redémarrer Claude Code, puis vérifier avec `claude plugin list` et `claude mcp list`. Vérifier séparément les skills personnels : `/security-audit` doit être disponible, ainsi que `/handoff` et `/warm`. Dans `~/.claude/skills/security-audit`, lancer `node --test validate-findings.test.cjs validate-coverage-ledger.test.cjs`.
 
 ## Adaptation locale du bandeau au cache partagé
 
@@ -31,7 +32,7 @@ Pour VS Code, utiliser **Developer: Reload Window** après la mise à jour, puis
 
 ## Règles
 
-- Ne pas appliquer `settings.local.json` ni d'autorisations venant d'une autre machine.
+- Ne pas appliquer `settings.local.json` ni d'autorisations venant d'une autre machine (la copie de `decisions-setup-cartoon-short-hyperframes/settings.local.example.json` est seulement indicative).
 - Ne versionner ni secrets, ni jetons, ni historique.
 - Ne JAMAIS ajouter Claude en co-auteur des commits ou des PR : pas de ligne `Co-Authored-By`, `Claude-Session` ni « Generated with Claude Code ». `settings.json` le garantit avec `attribution` vide et `includeCoAuthoredBy: false`.
 - Tout outil ajouté à Claude Code s'installe aussi dans Codex (voir la branche `main`), et inversement. Exception : les mods (`kind: "mod"`) reposent sur l'API de mods de Claude Code et n'ont pas d'équivalent Codex.

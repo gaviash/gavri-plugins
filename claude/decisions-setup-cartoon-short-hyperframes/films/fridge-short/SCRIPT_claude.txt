@@ -1,0 +1,27 @@
+He heated his whole kitchen with an open fridge.
+It's the hottest day of the summer, and his kitchen feels like an oven.
+So he yanks the fridge door open and stands right in front of it.
+Cold air pours over his toes, and for ten glorious seconds, it works.
+Behind the fridge, his cat sleeps on the warm grille, like always.
+But an hour later, the thermometer has gone up, not down.
+Clearly, one fridge is not enough.
+So he drags in the old fridge from the garage and opens it too.
+Then the freezer. Then he climbs inside, feet in the butter.
+The motors hum all night. By morning, the butter has melted. Inside the fridge.
+How can a cold machine make a kitchen hotter?
+You see, a fridge doesn't make cold. It moves heat.
+It grabs the heat inside and pushes it out the back.
+With the door open, it takes heat from the kitchen and dumps it right back in.
+Ever swept dust from one corner to the other? The room is just as dirty.
+And the motor, running nonstop, adds its own heat on top.
+His fridge isn't a cooler. It's a heater with a cold room inside.
+So he turns the fridge around and shoves its back out the window.
+Now the heat goes outside, and the cold stays in.
+Congratulations. He just invented the air conditioner. The ugliest one ever.
+
+# Notes Claude (v1, écrite sans lire la version Codex)
+# Plant : le chat dort sur la grille chaude derrière le frigo (l.5) ; la grille chaude "out the back" est relue à la fin quand le dos du frigo passe par la fenêtre. Dernière phrase sur le chat supprimée (Gavri, 2026-11-09).
+# Doute : le chat, muet, regarde. "Ils semblent avoir raison" : 10 s de fraîcheur réelle devant la porte.
+# Progression : 1 frigo ouvert -> 2e frigo + congélo -> il dort dedans -> le beurre fond DANS le frigo -> la vraie cause -> frigo retourné dans la fenêtre = clim.
+# Analogie : balayer la poussière d'un coin à l'autre de la pièce.
+# Ligne qui fera débattre : "It's a heater with a cold room inside."
