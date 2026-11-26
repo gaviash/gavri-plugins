@@ -20,5 +20,7 @@ Son (2026-11-26) : Gavri a rejeté la musique chill/électro (« Unpretentious R
 
 Composition (2026-11-26) : Gavri garde la composition personnelle, mais la veut plus légère. Il y a 3 identités dans `audio/tools/compose_styles.py` (verre, pulse, circuit), avec un moteur commun dans `score_lib.py`.
 
+Choix final (2026-11-26) : **Pulse**, ré♭ majeur. Livrée en `renders/UACN_Signal_v2_final_pulse.mp4` et sur Drive (`UACN_Signal_v2_FINAL_pulse.mp4`). `index.html` pointe vers `audio/mix_pulse.wav`. La nappe sample.pad est un accord mineur Fa–La♭–Do : la poser sur la relative mineure.
+
 **Why:** Gavri veut « encore plus de polish, encore plus beau ».
 **How to apply:** Codex relit chaque étape (voir [[codex-full-bypass]]). Sons selon [[sound-sources]].
