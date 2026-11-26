@@ -9,7 +9,7 @@ Il rassemble ce qui n'existait que sur ce PC au 26 novembre 2026 : les décision
 | Dossier ou fichier | Contenu |
 |---|---|
 | [DECISIONS.md](DECISIONS.md) | **À lire en premier.** Toutes les règles et tous les réglages retenus : ordre de priorité, HyperFrames (sources audio, modèle multilingue, `PRODUCER_LOW_MEMORY_MODE`), voix Fish, son sans voix, script, image, revues. |
-| [memory/](memory/) | La mémoire de Claude (22 fiches et l'index `MEMORY.md`) : chaque décision avec sa date et sa raison, et l'historique de chaque film. |
+| [memory/](memory/) | La mémoire de Claude (23 fiches et l'index `MEMORY.md`) : chaque décision avec sa date et sa raison, et l'historique de chaque film. |
 | [lessons/](lessons/) | `topics_used.txt` (sujets déjà traités), `ideas_backlog.md` et les dossiers d'idées, `lessons-fridge/` (leçons tirées du frigo, analyses Claude et Codex, synthèse). |
 | [films/](films/) | Pour chaque film : script, `lines.tsv`, `keys.txt`, plans, revues Codex, listes d'erreurs, scripts audio (`fetch_sounds.py`, mixage, composition de musique), `CREDITS.md`, scripts d'assemblage. Les films livrés sont `ice-short` (Tudor), `fram-short`, `marathon-short`, `fridge-short` et `lemon-short`. Les autres dossiers sont des essais ou des idées. |
 | [remotion-shorts/](remotion-shorts/) | Le projet Remotion + three.js de tous les films : `src/videos/<film>` (dont `marathon_style`, le template de départ), `scripts/`, `public/*/kenney` (32 modèles `.glb` utilisés) et le `package-lock.json`. |

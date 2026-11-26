@@ -41,6 +41,26 @@ Pas de compilation sous Windows : prendre le binaire officiel.
 
 Test du 16 novembre 2026 (i5-1145G7, sans GPU dédié) : phrase française de 6,5 s générée par la voix Windows Hortense, transcription exacte en 25 s, téléchargement du modèle compris.
 
+### Sous Linux (PC d'origine)
+
+HyperFrames compile lui-même whisper.cpp au premier `transcribe` : binaire dans `~/.cache/hyperframes/whisper/whisper.cpp/build/bin/whisper-cli`, modèles dans `~/.cache/hyperframes/whisper/models/`. Il faut `git`, `cmake` et un compilateur C (`sudo apt-get install -y git cmake build-essential`).
+
+Depuis la version 0.9.99, HyperFrames refuse d'exécuter du code depuis un cache modifiable par le groupe. Si `~/.cache` est en `drwxrwxr-x` (réglage par défaut d'Ubuntu), `doctor` affiche « whisper-cpp Not found » et `transcribe` échoue, alors que le binaire existe. Corriger les droits, si tu es le seul membre de ton groupe (sinon définir `HYPERFRAMES_CACHE_DIR` vers un dossier privé) :
+
+```bash
+chmod go-w ~/.cache ~/.cache/hyperframes
+```
+
+Vérifié le 26 novembre 2026 : `doctor` retrouve whisper-cli sans aucune variable, et une phrase de 3,4 s est transcrite avec ses timecodes mot à mot en 44 s (i3-7100U). Le modèle `small` multilingue se télécharge au premier appel (environ 470 Mo).
+
+### Les trois outils de transcription du setup
+
+| Outil | Sert à | Où |
+|---|---|---|
+| Fish Audio, `with-timestamp` | timecodes des mots des voix Fish des shorts (`words.json`), en même temps que l'audio | `make_fish_voice.py` et `make_fish_lines.py` du skill `cartoon-3d-short` : aucune transcription nécessaire |
+| openai-whisper (Python) | voix Piper, contrôle des timings, transcription d'une voix existante pour les shorts | Homebrew (`brew install openai-whisper`), commande `whisper`, modèles dans `~/.cache/whisper` (`small`, `medium` et `large-v3-turbo` sont multilingues) |
+| whisper.cpp | `hyperframes transcribe` (sous-titres, timecodes des vidéos HyperFrames) | ce guide |
+
 ## 3. Sons et musiques gratuits
 
 Ordre de recherche :

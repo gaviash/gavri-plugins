@@ -20,3 +20,4 @@
 - [Publier le skill](skill-publish-claude-branch.md) — gavri-plugins : contenu sur claude, puis codex pointe dessus ; dernière version 1.11.0
 - [Spot UACN v2](uacn-spot-v2.md) — promo HyperFrames UACN : emplacement, captures, décisions (sans voix off, début très clair, séquence récompenses)
 - [Bruitages sans voix](sfx-no-voices.md) — lire les tags Freesound (male, voice, spell…) avant d'utiliser un son ; aucune voix dans le sound design
+- [Outils de transcription](transcription-tools.md) — timecodes Fish par l'API, openai-whisper, whisper.cpp de HyperFrames ; ~/.cache en go-w

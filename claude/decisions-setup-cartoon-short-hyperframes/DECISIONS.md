@@ -17,6 +17,13 @@ Objectif de style : coller au maximum au style de la chaîne de référence (Ric
 - **`PRODUCER_LOW_MEMORY_MODE=false`** dans `env` de `~/.claude/settings.json` : rendu en mode mémoire normal.
 - **`HYPERFRAMES_PYTHON`** : Python dédié aux outils audio de HyperFrames (torch CPU, kokoro-onnx, soundfile). Le script [hyperframes/python-4threads](hyperframes/python-4threads) force 4 threads, sinon MKL limite torch aux cœurs physiques. Installation dans le [README](README.md).
 
+## 2 bis. Transcription et timecodes
+
+- **Voix Fish des shorts** : les timecodes mot à mot (`words.json`) viennent de l'API Fish elle-même (`/v1/tts/stream/with-timestamp`), dans la même réponse que l'audio. Aucune transcription n'est nécessaire.
+- **openai-whisper** (Python, installé par Homebrew, commande `whisper`) : il sert aux voix Piper (`make_voice.sh`), au contrôle des timings et à la transcription d'une voix existante. Les modèles sont dans `~/.cache/whisper`.
+- **whisper.cpp** : il sert à `hyperframes transcribe`. HyperFrames le compile lui-même dans `~/.cache/hyperframes/whisper/`. Sous Linux, `~/.cache` ne doit pas être modifiable par le groupe (`chmod go-w ~/.cache ~/.cache/hyperframes`), sinon la version 0.9.99 dit « Not found ». Détails : [../HYPERFRAMES.md](../HYPERFRAMES.md), section 2.
+- Dans tous les cas, utiliser un modèle multilingue (`small`, `medium`, `large-v3`) dès que l'audio n'est pas sûr d'être en anglais.
+
 ## 3. Voix Fish Audio : la direction
 
 ### Ce qu'on veut entendre
