@@ -1,11 +1,11 @@
 ---
 name: fish-audio-voice
-description: Fish Audio replaces Piper for the shorts; default = very dynamic storyteller with a lot of acting, tags everywhere because the voice is monotone by default
+description: Fish Audio replaces Piper for the shorts; default = very dynamic storyteller, emphasis not big emotions, stress, pauses and tempo per sentence
 metadata:
   type: feedback
 ---
 
-Voice of the shorts: Fish Audio, model s2.1-pro-free, voice Ethan (536d3a5e000945adb7038665781a4aca; Gavri asked to replace Jordan on 2026-11-06, a male voice, Ethan validated by Gavri the same day), default delivery in every story mode (Gavri, 2026-11-09) = very dynamic storyteller: strong emphasis, big pitch and tempo changes, [emphasis] and breaks in every line. Update 2026-11-26 (Gavri): in general the voice needs a lot of acting and must be very dynamic; do not hesitate to put tags everywhere to really push the acting, because the Fish voice is monotone by default (still no sobbing or screaming, keep tags short). Generate sentence by sentence and offer 3 takes.
+Voice of the shorts: Fish Audio, model s2.1-pro-free, voice Ethan (536d3a5e000945adb7038665781a4aca; Gavri asked to replace Jordan on 2026-11-06, a male voice, Ethan validated by Gavri the same day), default delivery in every story mode (Gavri, 2026-11-09) = very dynamic storyteller: strong emphasis, big pitch and tempo changes, [emphasis] and breaks in every line; storytelling, not theatre (no sobbing or screaming, emotion at storyteller size). Generate sentence by sentence and offer 3 takes.
 
 **Why:** Gavri 2026-11-04: "c'est exactement ce que je voulais dire"; a flat read was the main weakness of Piper. A global "punchy vs deadpan" benchmark was not what he meant by intonation.
 **How to apply:** the method is in the cartoon-3d-short skill, "Directing the voice". Key: ~/.config/fish-audio/api_key, never in chat.
