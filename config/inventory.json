@@ -1,16 +1,6 @@
 {
   "skills": [
     {
-      "name": "embedded-captions",
-      "restore_to": ".agents/skills/embedded-captions",
-      "path": "plugins/personal-skills/skills/embedded-captions"
-    },
-    {
-      "name": "faceless-explainer",
-      "restore_to": ".agents/skills/faceless-explainer",
-      "path": "plugins/personal-skills/skills/faceless-explainer"
-    },
-    {
       "name": "figma",
       "restore_to": ".agents/skills/figma",
       "path": "plugins/personal-skills/skills/figma"
@@ -26,11 +16,6 @@
       "path": "plugins/personal-skills/skills/frontend"
     },
     {
-      "name": "general-video",
-      "restore_to": ".agents/skills/general-video",
-      "path": "plugins/personal-skills/skills/general-video"
-    },
-    {
       "name": "humanizer",
       "restore_to": ".agents/skills/humanizer",
       "path": "plugins/humanizer/skills/humanizer"
@@ -41,34 +26,9 @@
       "path": "plugins/personal-skills/skills/hyperframes"
     },
     {
-      "name": "hyperframes-animation",
-      "restore_to": ".agents/skills/hyperframes-animation",
-      "path": "plugins/personal-skills/skills/hyperframes-animation"
-    },
-    {
-      "name": "hyperframes-audio",
-      "restore_to": ".agents/skills/hyperframes-audio",
-      "path": "plugins/personal-skills/skills/hyperframes-audio"
-    },
-    {
       "name": "hyperframes-cli",
       "restore_to": ".agents/skills/hyperframes-cli",
       "path": "plugins/personal-skills/skills/hyperframes-cli"
-    },
-    {
-      "name": "hyperframes-core",
-      "restore_to": ".agents/skills/hyperframes-core",
-      "path": "plugins/personal-skills/skills/hyperframes-core"
-    },
-    {
-      "name": "hyperframes-creative",
-      "restore_to": ".agents/skills/hyperframes-creative",
-      "path": "plugins/personal-skills/skills/hyperframes-creative"
-    },
-    {
-      "name": "hyperframes-keyframes",
-      "restore_to": ".agents/skills/hyperframes-keyframes",
-      "path": "plugins/personal-skills/skills/hyperframes-keyframes"
     },
     {
       "name": "hyperframes-registry",
@@ -76,39 +36,29 @@
       "path": "plugins/personal-skills/skills/hyperframes-registry"
     },
     {
-      "name": "hyperframes-studio",
-      "restore_to": ".agents/skills/hyperframes-studio",
-      "path": "plugins/personal-skills/skills/hyperframes-studio"
-    },
-    {
       "name": "media-use",
       "restore_to": ".agents/skills/media-use",
       "path": "plugins/personal-skills/skills/media-use"
     },
     {
-      "name": "motion-graphics",
-      "restore_to": ".agents/skills/motion-graphics",
-      "path": "plugins/personal-skills/skills/motion-graphics"
+      "name": "pdf",
+      "restore_to": ".codex/skills/pdf",
+      "path": "plugins/personal-skills/skills/pdf"
     },
     {
-      "name": "music-to-video",
-      "restore_to": ".agents/skills/music-to-video",
-      "path": "plugins/personal-skills/skills/music-to-video"
-    },
-    {
-      "name": "pr-to-video",
-      "restore_to": ".agents/skills/pr-to-video",
-      "path": "plugins/personal-skills/skills/pr-to-video"
-    },
-    {
-      "name": "product-launch-video",
-      "restore_to": ".agents/skills/product-launch-video",
-      "path": "plugins/personal-skills/skills/product-launch-video"
+      "name": "playwright",
+      "restore_to": ".codex/skills/playwright",
+      "path": "plugins/personal-skills/skills/playwright"
     },
     {
       "name": "remotion-to-hyperframes",
       "restore_to": ".agents/skills/remotion-to-hyperframes",
       "path": "plugins/personal-skills/skills/remotion-to-hyperframes"
+    },
+    {
+      "name": "reverse-any-video",
+      "restore_to": ".agents/skills/reverse-any-video",
+      "path": "plugins/personal-skills/skills/reverse-any-video"
     },
     {
       "name": "reverse-engineer-anything",
@@ -121,19 +71,9 @@
       "path": "plugins/personal-skills/skills/slideshow"
     },
     {
-      "name": "talking-head-recut",
-      "restore_to": ".agents/skills/talking-head-recut",
-      "path": "plugins/personal-skills/skills/talking-head-recut"
-    },
-    {
-      "name": "pdf",
-      "restore_to": ".codex/skills/pdf",
-      "path": "plugins/personal-skills/skills/pdf"
-    },
-    {
-      "name": "playwright",
-      "restore_to": ".codex/skills/playwright",
-      "path": "plugins/personal-skills/skills/playwright"
+      "name": "style-sampling",
+      "restore_to": ".agents/skills/style-sampling",
+      "path": "plugins/personal-skills/skills/style-sampling"
     }
   ],
   "plugins": [
