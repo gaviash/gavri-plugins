@@ -1,6 +1,6 @@
 - [Codex pour les reviews](codex-full-bypass.md) — reviews de script et vidéo à Codex, jamais un agent Opus, toujours en bypass complet
 - [Short Coat on Ice](ice-short-project.md) — film Tudor livré le 2026-11-04, fichiers et méthode de retouche
-- [Voix Fish Audio](fish-audio-voice.md) — remplace Piper ; par défaut conteur très dynamique, emphase forte, pas de théâtre
+- [Voix Fish Audio](fish-audio-voice.md) — remplace Piper ; par défaut conteur très dynamique, beaucoup de jeu, des tags partout (voix monotone de base)
 - [Short Fram](fram-short-project.md) — livré totalement (confirmé le 2026-11-10), fichiers et historique des versions
 - [Durée des vidéos](video-length-65s.md) — tous les films cartoon font environ 65 s, quel que soit le mode
 - [Short marathon 1904](marathon-short-project.md) — livré totalement (confirmé le 2026-11-10), fichiers et historique des versions

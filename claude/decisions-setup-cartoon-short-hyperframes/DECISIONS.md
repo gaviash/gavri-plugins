@@ -20,7 +20,7 @@ Objectif de style : coller au maximum au style de la chaîne de référence (Ric
 ## 3. Voix Fish Audio
 
 - Modèle `s2.1-pro-free`, voix **Ethan** (`536d3a5e000945adb7038665781a4aca`). La clé est dans `~/.config/fish-audio/api_key`, jamais dans le chat ni dans un dépôt.
-- Ton par défaut dans tous les modes : conteur très dynamique, emphase forte, grandes variations de hauteur et de tempo, `[emphasis]` et pauses dans chaque ligne. De la narration, pas du théâtre (ni sanglots ni cris).
+- Ton par défaut dans tous les modes : conteur très dynamique, avec **beaucoup de jeu d'acteur**. La voix Fish est monotone de base : mettre des tags partout (au début, à chaque tournant de la phrase, avant chaque mot clé) pour vraiment pousser le jeu. Deux ou trois tags par phrase, c'est normal. Emphase forte, grandes variations de hauteur et de tempo, `[emphasis]` dans chaque ligne. Une lecture calme et égale est un échec ; en cas de doute, ajouter des tags. Pas de sanglots ni de cris, et des tags courts (voir plus bas).
 - Générer phrase par phrase et proposer 3 prises.
 - Les tags longs (« punchy deadpan, absurdly confident ») ralentissent toute la phrase (2,8 mots/s). Un tag court `[dry, amused]` à la vitesse 1.25 donne 3,75 mots/s avec le même ton.
 - Les tags « pitch rising / climbing / building » font tenir un mot en haut avant « and » (effet de suspension).
