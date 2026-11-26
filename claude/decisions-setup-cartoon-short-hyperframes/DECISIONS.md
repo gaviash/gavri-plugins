@@ -17,16 +17,45 @@ Objectif de style : coller au maximum au style de la chaîne de référence (Ric
 - **`PRODUCER_LOW_MEMORY_MODE=false`** dans `env` de `~/.claude/settings.json` : rendu en mode mémoire normal.
 - **`HYPERFRAMES_PYTHON`** : Python dédié aux outils audio de HyperFrames (torch CPU, kokoro-onnx, soundfile). Le script [hyperframes/python-4threads](hyperframes/python-4threads) force 4 threads, sinon MKL limite torch aux cœurs physiques. Installation dans le [README](README.md).
 
-## 3. Voix Fish Audio
+## 3. Voix Fish Audio : la direction
+
+### Ce qu'on veut entendre
+
+**Un conteur très dynamique, dans tous les modes** (Gavri, 2026-11-09). Le narrateur **raconte** l'histoire, il ne la vit pas : c'est du storytelling, pas du théâtre.
+
+- **L'énergie vient de l'emphase et du rythme.** Appuyer fort sur les mots clés, faire de grands écarts de hauteur, accélérer puis ralentir, chuchoter pour le suspense, frapper les surprises.
+- **Une lecture calme et égale, sur le même ton partout, est un échec.** Deux lignes plates à la suite : en réécrire une.
+- **L'émotion suit le sens de la phrase** : amusé, intrigué, inquiétant, émerveillé, pince-sans-rire, triomphant. Elle reste à la taille d'un conteur. C'est l'accent, la hauteur et le tempo qui portent l'intensité, pas les grandes émotions.
+- Ni pleurs, ni sanglots, ni cris, ni gémissements. Une couleur de personnage seulement pour une réplique citée ou un vrai sommet, et toujours légère. `templates/lines_theatre_example.tsv` du skill, c'est du théâtre (sanglots, cris, pauses) : ce n'est **pas** le ton par défaut.
+
+### Comment l'obtenir, ligne par ligne
+
+La méthode complète est dans le skill (`SKILL.md`, « Directing the voice »). Générer **phrase par phrase** avec `make_fish_lines.py`, puis proposer 3 prises. Chaque ligne de `lines.tsv` a :
+
+1. **Un tag de jeu au début**, qui dit comment la dire et avec quelle attitude : `[energetic storyteller, hitting the key words hard]`, `[hushed, leaning in, slow, building suspense]`, `[dry, amused, slow deadpan]`. Un simple `[excited]` est trop faible.
+2. **Un nouveau tag là où la phrase tourne** : `[intrigued] His plan? [sudden punch, louder] Get his ship FROZEN in!`
+3. **`[emphasis]` avant le mot clé**, au moins une fois par ligne.
+4. **Peu de pauses** : une au plus par phrase, juste avant la révélation. Aucune pause intérieure dans le hook ni dans les 2 ou 3 premières phrases.
+5. **Du contraste entre lignes voisines** : chuchoté, puis coup fort, puis liste rapide, puis révélation lente, puis chute pince-sans-rire.
+
+| La ligne… | Vitesse | Silence après | Exemple de tag |
+|---|---|---|---|
+| Hook | 1.1 | 0,4-0,5 s | `[hushed, leaning in, building intrigue]` |
+| Fait rapide | 1.15-1.4 | 0 | `[brisk, energetic, rattling it off]` |
+| Image ou sensation | 0.9-1.0 | 0,1 | `[slow, big, full of wonder]` |
+| Mauvaise nouvelle | 1.0-1.15 | 0,2 | `[sudden drop, low and ominous]` |
+| Chute | 0.85-0.9 | 0,4-0,6 | `[dry, amused, slow deadpan]` |
+| Fin | 0.9 | 0,6-0,9 | `[slow, warm, savoring each word]` |
+
+**Le hook** doit frapper autant que son écriture : de l'entrain et un changement de ton net à l'intérieur de la phrase. Un hook dit sur un seul ton (« hushed, building intrigue » du début à la fin) est fade. Proposer plusieurs essais du hook seul avant de l'insérer dans la prise : fort puis incrédule, ou chuchoté puis coup fort.
+
+### Réglages appris sur les films
 
 - Modèle `s2.1-pro-free`, voix **Ethan** (`536d3a5e000945adb7038665781a4aca`). La clé est dans `~/.config/fish-audio/api_key`, jamais dans le chat ni dans un dépôt.
-- Ton par défaut dans tous les modes : conteur très dynamique, emphase forte, grandes variations de hauteur et de tempo, `[emphasis]` et pauses dans chaque ligne. De la narration, pas du théâtre (ni sanglots ni cris).
-- Générer phrase par phrase et proposer 3 prises.
 - Les tags longs (« punchy deadpan, absurdly confident ») ralentissent toute la phrase (2,8 mots/s). Un tag court `[dry, amused]` à la vitesse 1.25 donne 3,75 mots/s avec le même ton.
 - Les tags « pitch rising / climbing / building » font tenir un mot en haut avant « and » (effet de suspension).
 - Fish marque un arrêt sur chaque point. Garder les points voulus, puis raccourcir les pauses intérieures après coup : plus de 0,35 s ramenées à 0,25 s ([films/fridge-short/tighten_pauses.py](films/fridge-short/tighten_pauses.py)).
-- Les capitales peuvent déformer un mot (« UGLIEST » devient « eugiliest ») : écrire le mot en minuscules après `[emphasis]`.
-- Hook : la voix doit frapper autant que le texte, avec un changement de ton net au milieu de la phrase. Proposer plusieurs essais du hook seul (fort puis incrédule, chuchoté puis coup fort) avant de l'insérer dans la prise.
+- Les capitales peuvent déformer un mot (« UGLIEST » devient « eugiliest ») : si cela arrive, écrire le mot en minuscules après `[emphasis]`.
 
 ## 4. Son
 
