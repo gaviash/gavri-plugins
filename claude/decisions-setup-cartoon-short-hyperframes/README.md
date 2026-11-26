@@ -14,7 +14,7 @@ Il rassemble ce qui n'existait que sur ce PC au 26 novembre 2026 : les décision
 | [films/](films/) | Pour chaque film : script, `lines.tsv`, `keys.txt`, plans, revues Codex, listes d'erreurs, scripts audio (`fetch_sounds.py`, mixage, composition de musique), `CREDITS.md`, scripts d'assemblage. Les films livrés sont `ice-short` (Tudor), `fram-short`, `marathon-short`, `fridge-short` et `lemon-short`. Les autres dossiers sont des essais ou des idées. |
 | [remotion-shorts/](remotion-shorts/) | Le projet Remotion + three.js de tous les films : `src/videos/<film>` (dont `marathon_style`, le template de départ), `scripts/`, `public/*/kenney` (32 modèles `.glb` utilisés) et le `package-lock.json`. |
 | [uacn-spot/](uacn-spot/) | Le spot HyperFrames UACN v2 : `index.html`, les crédits audio, les outils de mixage et de composition (`audio/tools/compose_styles.py` et `score_lib.py`). |
-| [hyperframes/](hyperframes/) | `python-4threads` et la liste des paquets du Python HyperFrames. |
+| [hyperframes/](hyperframes/) | `python-4threads`, la liste des paquets du Python HyperFrames et `apply_local_edits.py`, qui réapplique les modifications manuelles après une mise à jour. |
 | [cartoon-short/](cartoon-short/) | La liste des paquets du venv du skill (numpy, scipy, piper-tts). |
 | [settings.local.example.json](settings.local.example.json) | Les autorisations de ce PC, pour information seulement (voir l'étape 7). |
 
@@ -24,7 +24,7 @@ Non inclus, car trop lourds ou régénérables : les rendus (`out/`, `renders/`,
 
 Prérequis : la config de base est installée ([INSTALL.md](../INSTALL.md)), avec le skill `cartoon-3d-short` et ce que liste son `DEPENDENCIES.md`, ainsi que le plugin HyperFrames installé avec [HYPERFRAMES.md](../HYPERFRAMES.md).
 
-1. **Modifications HyperFrames** : appliquer la section 4 de [HYPERFRAMES.md](../HYPERFRAMES.md) aux skills du plugin. Elle ajoute les sources audio de Gavri dans `media-use` et le modèle multilingue `--model small` dans `media-use` et `hyperframes-cli`. Ne pas sauter cette étape.
+1. **Modifications HyperFrames** : appliquer la section 4 de [HYPERFRAMES.md](../HYPERFRAMES.md) aux skills du plugin, avec [hyperframes/apply_local_edits.py](hyperframes/apply_local_edits.py). Elle ajoute les sources audio de Gavri dans `media-use` et le modèle multilingue `--model small` dans `media-use` et `hyperframes-cli`. Ne pas sauter cette étape.
 2. **Variable de rendu** : ajouter dans `~/.claude/settings.json`
    ```json
    "env": { "PRODUCER_LOW_MEMORY_MODE": "false" }
@@ -46,7 +46,7 @@ Prérequis : la config de base est installée ([INSTALL.md](../INSTALL.md)), ave
    Les zips téléchargés sur ce PC sont aussi sauvegardés dans `Setup-Videos/kenney-kits/` sur le Drive. Les extraire dans `~/remotion-shorts/assets-src/<kit>/`, puis copier les `.glb` voulus dans `public/<film>/kenney/`.
 7. **Films et leçons** : copier `lessons/*` et `films/*` dans `~/claude-server/`, sauf `films/ice-short` et `films/whale-short`, qui vont dans `~/`. La mémoire et le skill citent ces chemins.
 8. **Mémoire de Claude** : copier `memory/*` dans `~/.claude/projects/<dossier-projet>/memory/`. `<dossier-projet>` est le chemin du dossier de travail où Claude est lancé, avec chaque `/` (ou `\` et `:`) remplacé par `-`. Par exemple `~/claude-server` devient `-home-<utilisateur>-claude-server`. Si une mémoire existe déjà, fusionner les fichiers et les lignes de `MEMORY.md`.
-9. **Autorisations** : `settings.local.example.json` est seulement indicatif. Il contient des chemins propres à ce PC (Linux, version 0.8.171 du plugin). Ne pas l'appliquer tel quel. Ne reprendre une autorisation que si la même commande sert sur la nouvelle machine.
+9. **Autorisations** : `settings.local.example.json` est seulement indicatif. Il contient des chemins propres à ce PC (Linux). Ne pas l'appliquer tel quel. Ne reprendre une autorisation que si la même commande sert sur la nouvelle machine.
 10. **Vérification** : relancer Claude Code, ouvrir une session dans le dossier de travail et demander de citer la règle sur les bruitages et la voix Fish par défaut. Les réponses attendues sont dans [DECISIONS.md](DECISIONS.md). Tester ensuite `make_fish_voice.py` du skill sur une ligne courte.
 
 ## Mise à jour

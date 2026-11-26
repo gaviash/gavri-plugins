@@ -47,7 +47,7 @@
       "source": {
         "source": "github",
         "repo": "heygen-com/hyperframes",
-        "ref": "v0.9.56"
+        "ref": "v0.9.99"
       }
     },
     "claude-kit": {

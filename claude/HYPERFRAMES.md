@@ -1,6 +1,6 @@
 # HyperFrames : installation, transcription et sons gratuits
 
-Ce guide complète [INSTALL.md](INSTALL.md) pour le plugin `hyperframes@hyperframes` (version 0.9.56).
+Ce guide complète [INSTALL.md](INSTALL.md) pour le plugin `hyperframes@hyperframes` (version 0.9.99, mise à jour le 26 novembre 2026).
 
 Pour la création de vidéos, des instructions supplémentaires sont dans [decisions-setup-cartoon-short-hyperframes/](decisions-setup-cartoon-short-hyperframes/README.md) : `PRODUCER_LOW_MEMORY_MODE=false`, Python HyperFrames (`HYPERFRAMES_PYTHON`) et règles de son. Les modifications de la section 4 (sources audio de Gavri dans `media-use`, modèle multilingue `small`) y sont obligatoires.
 
@@ -8,7 +8,7 @@ Pour la création de vidéos, des instructions supplémentaires sont dans [decis
 
 ```bash
 winget install Gyan.FFmpeg          # Node >= 22 et Chrome sont aussi requis
-claude plugin marketplace add "heygen-com/hyperframes#v0.9.56"
+claude plugin marketplace add "heygen-com/hyperframes#v0.9.99"
 claude plugin install hyperframes@hyperframes --scope user
 ```
 
@@ -76,6 +76,12 @@ Le catalogue HeyGen et MusicGen ne servent que sur demande.
 ## 4. Modifications locales des skills du plugin
 
 Le plugin est installé tel quel depuis HeyGen. Les modifications ci-dessous sont faites à la main dans `~/.claude/plugins/cache/hyperframes/hyperframes/<version>/skills/` et **disparaissent à chaque mise à jour du plugin**. Les réappliquer après chaque changement de version.
+
+En cas de conflit avec une nouvelle version, ces modifications l'emportent : on les garde, et on prend la nouvelle version pour tout le reste. Le script [apply_local_edits.py](decisions-setup-cartoon-short-hyperframes/hyperframes/apply_local_edits.py) les réapplique à partir de cette section, sans rien dupliquer s'il est relancé. Il s'arrête si un point d'ancrage a disparu : adapter alors cette section à la nouvelle version. Le passer aussi sur les copies autonomes de `~/.claude/skills/` si elles existent :
+
+```bash
+python3 claude/decisions-setup-cartoon-short-hyperframes/hyperframes/apply_local_edits.py ~/.claude/plugins/cache/hyperframes/hyperframes/<version>/skills ~/.claude/skills
+```
 
 1. `media-use/SKILL.md`, ligne `| Transcripts |` du tableau : remplacer la commande par
    `` `npx hyperframes transcribe --model small` (Parakeet or whisper; always pass a multilingual model: `small` by default, `medium` or `large-v3` for hard audio; never `*.en`) ``
