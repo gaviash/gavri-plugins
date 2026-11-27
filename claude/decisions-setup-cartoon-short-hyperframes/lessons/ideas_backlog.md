@@ -30,3 +30,6 @@ Voir ideas-2026-11-09/claude_modes.md, codex_modes.md et options.md (pigeon phot
 - Contenu : 23 invités, 365 jours, il se croit tranquille. Il a pourtant environ une chance sur deux de perdre (50,7 % à 23), parce qu'on compte les paires d'invités (253 paires pour 23 personnes), pas les invités.
 - Plan : 1. hook, le pari ; 2. la salle, 23 invités contre 365 jours, il est sûr de lui ; 3. il fait monter la mise ; 4. on compare les dates une à une, tout va bien ; 5. deux invités lèvent la main ; 6. "comment est-ce possible ?" ; 7. la science : les paires, montrées par des fils entre les invités ; 8. chute.
 - À vérifier : chiffres exacts (50,7 % à 23 invités, 253 paires).
+
+## Idées du 2026-11-27 (Claude + Codex, en attente du choix de Gavri)
+Voir ~/claude-server/ideas-2026-11-27/ : claude_ideas.md, codex/codex_ideas.md, rick_lessons.md.

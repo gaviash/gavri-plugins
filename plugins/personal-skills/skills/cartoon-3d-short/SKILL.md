@@ -82,6 +82,7 @@ What costs: on Fram, stills at scale 0.5 take ~7 s to start, then ~3.2 s each; t
 
 **1. Topic and facts.** Absurd science or lunar: follow ABSURD.md. Otherwise pick a story with visible causes and consequences and an exploitable contradiction: a solution that worsens the problem, an overconfident person, a rule got around, a small action with huge consequences. A surprising fact alone is not a story.
 - Research 8 to 10 candidates and give Gavri **3 options**, each with: the hook, the story in 8 beats (STAGING "Script recipes"), 2+ reliable sources, the hardest shot to animate, and a score out of 30 (1-5 each): one-picture strangeness, real doubt, proof with a number, science in 2 sentences, an ending people will argue about, can our templates draw it.
+- Fridge-like pitches (invented hero + real mechanism, the mode of our best film and of the reference's biggest hits): give the confident wrong fix, how the same mistake escalates, the mute doubter object, the re-hook question, the reframe sentence ("X doesn't do A, it does B"), the rival's one line, and the pending action the last line finishes (STAGING "Ideas that worked" and "What the reference's biggest films do").
 - Skip the topics in `~/claude-server/topics_used.txt` (ours, and the reference channel's own topics). Add the chosen topic there.
 - Check that the doubt really happened: many "everyone laughed" stories are myths.
 - Write the facts with their sources at the top of `SCRIPT.md`, then fill the comedy plan (STAGING).

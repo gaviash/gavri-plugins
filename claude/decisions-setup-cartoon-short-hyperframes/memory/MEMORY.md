@@ -10,9 +10,10 @@
 - [Objectif de style](style-match-goal.md) — coller au maximum au style de la chaîne de référence, avec nos histoires et personnages
 - [Kit ReachMora évalué](reachmora-kit-eval.md) — verdict piocher (matières, costumes), garder notre moteur
 - [Étude de référence dense](ref-study-many-excerpts.md) — regarder un max d'extraits image par image (8-10 i/s + carte de différence) avant de conclure
+- [Noms des workflows](workflow-names.md) — main = le nôtre, master = Ricks Clips, nicole et animated = kits concurrents testés le 2026-11-09
 - [Mise à niveau du skill du 2026-11-09](skill-upgrade-2026-11-09.md) — outils alive/check_film/film_manifest, effets du template, essai FramFx, ce qui reste
 - [Idées en réserve](ideas-backlog.md) — citron, cheval qui compte, pari des anniversaires gardés le 2026-11-10 ; Köpenick rejeté ; liste dans ~/claude-server/ideas_backlog.md
-- [Short frigo](fridge-short-project.md) — livré totalement (confirmé le 2026-11-10)
+- [Short frigo](fridge-short-project.md) — livré totalement (confirmé le 2026-11-10) ; Codex à lancer avec --ignore-user-config
 - [Extérieurs premium](exterior-light-premium.md) — dehors aussi beau que dedans : lumière chaude de côté, ombres froides profondes, palette contrastée pas criarde
 - [Pas de phrases inutiles](no-filler-sentences.md) — chaque phrase courte = un fait frappant ; couper les gags et détails accessoires
 - [Short citron](lemon-short-project.md) — braquage au jus de citron ; premier montage complet v1 sur Drive, revue Codex, puis son et sous-titres
@@ -21,3 +22,4 @@
 - [Spot UACN v2](uacn-spot-v2.md) — promo HyperFrames UACN : emplacement, captures, décisions (sans voix off, début très clair, séquence récompenses)
 - [Bruitages sans voix](sfx-no-voices.md) — lire les tags Freesound (male, voice, spell…) avant d'utiliser un son ; aucune voix dans le sound design
 - [Outils de transcription](transcription-tools.md) — timecodes Fish par l'API, openai-whisper, whisper.cpp de HyperFrames ; ~/.cache en go-w
+- [Chaîne Ricks Clips](ricks-clips-channel.md) — @RicksClips3000 ; transcrire par audio + whisper (sous-titres en 429)

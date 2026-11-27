@@ -125,6 +125,20 @@ The fridge film (invented story with a bit of real science, `~/claude-server/fri
 - **An ending that names the real thing.** Flexible, one idea among others: "He just reinvented the air conditioner. The ugliest one ever." / "That's called [the real thing]." / "That's exactly how [a real object] works." / a dry judgement, or anything else that fits.
 - **Props that serve twice, and a hook that plants the ending.** The butter is a gag, then the proof; the hot back of the fridge and the window are in the first shots and become the solution. See also DENSITY "Visual hook".
 
+## What the reference's biggest films do (optional, 16 Shorts transcribed on 2026-11-27)
+
+Constructions only: never reuse their topics, lines or characters. Like the fridge ideas above, these are ideas to propose, not rules.
+- **Its biggest hits are in the fridge's mode.** The films with 12 to 31 M views are invented tales with an anonymous hero ("he", "the new guy") wrapped around one real mechanism. A strict true story is the exception. The fridge's shape (a fix that makes the problem worse, the same mistake repeated) shows up there too: a warning sign added to a hazard doubles the accidents.
+- **"You see," right after the hook** gives the stakes in one sentence (a race, an army at the gate, pirates behind), before any backstory.
+- **A doubter or rival with one funny line in quotes,** a concrete jab at the plan (the hero is "making soup" with his oil). The doubter looks right for a long time: the rival finishes first, the crowd laughs, the hero's result looks worse.
+- **A concrete absurd comparison** for a trait, built in two steps: a slow horse lost a race to something, and that something was even slower.
+- **Planted precise numbers** the image can show: a count of holes, a gap every so many feet, a 15-minute rule.
+- **The science comes late,** around 60-75 % of the film, after the mystery has been held. It opens with "You see," or "Well, it's called [X]," and uses one lived analogy ("Ever [familiar action]?").
+- **The ending finishes the pending action** instead of commenting on it: the danger set up before the explanation lands on the last line, often on the doubter (the rival's rail buckles, the wave falls on the pursuers). The last image is the climax, with no moral after it.
+- **Invented worlds with no science** (a city where memories are money) get far fewer views than the tale-plus-mechanism films: prefer a real mechanism when a lunar idea has a weak hook.
+
+To study more: the channel's Shorts tab lists them; YouTube subtitles often answer 429, so download the audio (`yt-dlp -f bestaudio -x --audio-format mp3`) and run `whisper --model tiny.en`.
+
 ## Story modes and truth
 
 - **True story:** events, dates, numbers, mechanisms and what real people said or did are documented and sourced in `SCRIPT.md`. Humour comes from the wording, comparisons and visual play. Never invent an event or a historical quotation to make a joke. Good shapes: someone doubted then proved right; an old practice that looks silly but works; a famous person's strange habit and the science behind it.

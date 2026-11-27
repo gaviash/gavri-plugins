@@ -18,5 +18,6 @@ Image (2026-11-10) : 7 rounds de revue Codex (mistakes_round_1..7.md dans fridge
 
 Extérieur (Gavri, 2026-11-10) : le rendu dehors était fade (soleil à contre-jour). Il veut un rendu premium aussi beau que l'intérieur : belle lumière, belle saturation, MAIS une colorimétrie contrastée et agréable, jamais criarde (comme Ricks Clips). Solution : preset `summer` (soleil chaud derrière la caméra, ombres froides bleu-violet profondes), palette calme avec quelques accents vifs, ombres de feuillage tachetées, lumière locale de l'objet chaud.
 
+Codex (2026-11-10) : `codex exec` se figeait au démarrage à cause d'un plugin de ~/.codex/config.toml (pas Apify seul). Lancer avec `--ignore-user-config -c model="gpt-6.1-sol" -c model_reasoning_effort="high"` (et stdin fermé ou prompt sur stdin).
 
 **Statut 2026-11-10 :** Gavri confirme le film livré totalement. Plus rien en attente ; les « prochaines étapes » et attentes d'avis ci-dessus sont caduques.
