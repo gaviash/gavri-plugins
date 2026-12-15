@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "humanizer",
-  "version": "3.1.0",
+  "version": "5.0.0",
   "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says.",
   "extensions": {
     "com.openai": {
