@@ -3,6 +3,8 @@
     "defaultMode": "bypassPermissions"
   },
   "skipDangerousModePermissionPrompt": true,
+  "model": "opus",
+  "theme": "dark",
   "enableWorkflows": true,
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
@@ -27,7 +29,8 @@
     "humanizer": {
       "source": {
         "source": "github",
-        "repo": "blader/humanizer"
+        "repo": "blader/humanizer",
+        "ref": "v3.1.0"
       }
     },
     "claude-video": {
@@ -64,7 +67,7 @@
     }
   },
   "language": "French",
-  "effortLevel": "medium",
+  "effortLevel": "high",
   "autoUpdatesChannel": "latest",
   "includeCoAuthoredBy": false,
   "attribution": {

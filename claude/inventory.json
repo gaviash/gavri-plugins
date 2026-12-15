@@ -15,7 +15,7 @@
   "plugins": [
     { "id": "frontend-design@claude-plugins-official", "version": "1.1.1" },
     { "id": "superpowers@claude-plugins-official", "version": "7.0.2", "hooks": ["SessionStart"] },
-    { "id": "ponytail@ponytail", "version": "5.3.2", "hooks": ["SessionStart", "SubagentStart", "UserPromptSubmit"], "user_config": "defaults (ledger=true, no webhook)" },
+    { "id": "ponytail@ponytail", "version": "5.3.3", "hooks": ["SessionStart", "SubagentStart", "UserPromptSubmit"], "user_config": "defaults (ledger=true, no webhook)" },
     { "id": "humanizer@humanizer", "version": "3.1.0" },
     { "id": "watch@claude-video", "version": "0.3.2", "hooks": ["SessionStart"], "requires": ["python>=3.10", "ffmpeg", "yt-dlp", "deno"] },
     { "id": "apify@apify", "version": "1.0.2", "requires": ["apify-cli"], "auth": "/mcp -> plugin:apify:apify -> Authenticate (OAuth)" },
