@@ -6,9 +6,9 @@ Instructions pour un agent Claude Code qui doit reproduire cette config sur une 
 
 Le dépôt liste les outils que Gavri veut garder ; rien n'est obligatoire sauf la base.
 
-- **Base** (`"tier": "base"` dans l'inventaire) : toujours installée. Plugins superpowers, ponytail, session-band, cc-plugin-you-should-know, handoff et cache-warm ; skills i-have-adhd (avec son hook) et find-skills.
+- **Base** (`"tier": "base"` dans l'inventaire) : toujours installée. Plugins superpowers, ponytail, frontend-design, session-band, cc-plugin-you-should-know, handoff et cache-warm ; skills i-have-adhd (avec son hook), find-skills, impeccable et playwright (CLI). Le `settings.json` coupe la carte du code de ponytail (`PONYTAIL_MAP=0`).
 - **Options** (`"tier": "optional"`) : avant d'installer, présenter à l'utilisateur la liste des options (plugins, skills, serveurs MCP et `video_setup`), une ligne chacune avec son usage, et n'installer que ce qu'il choisit. Une option absente d'une machine n'est pas une erreur.
-- **Retirés** (`removed`) : ne jamais les réinstaller.
+- **Retirés** (`removed`) : ne jamais les réinstaller. Cela vaut aussi pour les connecteurs claude.ai qui y figurent.
 
 Dans les étapes ci-dessous, « chaque entrée » veut dire chaque entrée de la base et des options choisies. Les dépendances système ne s'installent que si un élément choisi en a besoin.
 

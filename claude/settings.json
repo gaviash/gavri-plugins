@@ -4,6 +4,9 @@
   },
   "skipDangerousModePermissionPrompt": true,
   "model": "opus",
+  "env": {
+    "PONYTAIL_MAP": "0"
+  },
   "theme": "dark",
   "enableWorkflows": true,
   "enabledPlugins": {
