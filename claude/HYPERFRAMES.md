@@ -58,8 +58,21 @@ Vérifié le 26 novembre 2026 : `doctor` retrouve whisper-cli sans aucune variab
 | Outil | Sert à | Où |
 |---|---|---|
 | Fish Audio, `with-timestamp` | timecodes des mots des voix Fish des shorts (`words.json`), en même temps que l'audio | `make_fish_voice.py` et `make_fish_lines.py` du skill `cartoon-3d-short` : aucune transcription nécessaire |
-| openai-whisper (Python) | voix Piper, contrôle des timings, transcription d'une voix existante pour les shorts | Homebrew (`brew install openai-whisper`), commande `whisper`, modèles dans `~/.cache/whisper` (`small`, `medium` et `large-v3-turbo` sont multilingues) |
+| openai-whisper (Python) | voix Piper, contrôle des timings, transcription d'une voix existante pour les shorts | `uv tool install openai-whisper`, commande `whisper`, modèles dans `~/.cache/whisper` (`small`, `medium` et `large-v3-turbo` sont multilingues) |
 | whisper.cpp | `hyperframes transcribe` (sous-titres, timecodes des vidéos HyperFrames) | ce guide |
+
+### Lequel choisir
+
+Test du 16 décembre 2026, voix anglaise de 66 s (217 mots), i5-1145G7 :
+
+| Modèle | Voix seule | Avec musique et bruitages | Temps |
+|---|---|---|---|
+| whisper.cpp `small` | 0 faute | 2 fautes | 18 s |
+| openai-whisper `small.en` | 0 faute | 2 fautes | 39 s |
+| openai-whisper `large-v3-turbo` | 0 faute | 0 faute | 87 s |
+
+- Voix propre : whisper.cpp `small` (`hyperframes transcribe --model small`).
+- Audio avec musique ou accent : `large-v3-turbo`.
 
 ## 3. Sons et musiques gratuits
 

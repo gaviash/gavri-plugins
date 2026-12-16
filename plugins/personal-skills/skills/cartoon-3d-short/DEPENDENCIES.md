@@ -12,7 +12,8 @@ Installation testée sur Linux le 2026-11-03. Source du skill : https://github.c
 | Python 3.13 | scripts audio et QA | `uv venv -p 3.13` (Python 3.15 n'a pas de roues pour onnxruntime/piper) |
 | uv | création du venv | Homebrew |
 | FFmpeg | conversion audio, mux, QA | Homebrew |
-| openai-whisper | timing des mots (`words.json`) | Homebrew (`whisper`) ; modèles `base.en` / `small.en` téléchargés au premier lancement dans `~/.cache/whisper` |
+| openai-whisper | timing des mots (`words.json`) | outil uv (`~/.local/bin/whisper`) ; modèles `base.en`, `small.en`, `large-v3-turbo` dans `~/.cache/whisper` |
+| whisper.cpp | transcription rapide | `~/.local/bin/whisper-cli` ; modèle `~/.cache/hyperframes/whisper/models/ggml-small.bin` (installé par HyperFrames) |
 
 ## Environnement Python dédié
 `~/.local/share/cartoon-short-venv` (Python 3.13) :
@@ -93,3 +94,20 @@ mkdir -p ~/.config/fish-audio && read -rsp 'Clé Fish Audio : ' k && printf '%s'
 ```
 
 Le modèle `s2.1-pro-free` est gratuit. Whisper reste nécessaire pour contrôler les timings.
+
+## Transcription : quelle option choisir
+Test du 2026-12-16, voix du désert (66 s, 217 mots) :
+
+| Option | Voix seule | Mix | Temps |
+|---|---|---|---|
+| whisper.cpp small | 0 faute | 2 fautes | 18 s |
+| openai-whisper small.en | 0 faute | 2 fautes | 39 s |
+| openai-whisper large-v3-turbo | 0 faute | 0 faute | 87 s |
+
+- Voix seule : whisper.cpp (`-ml 1 -sow -oj` donne un mot par segment, en ms).
+  ```bash
+  ffmpeg -y -i voice.wav -ar 16000 -ac 1 v16.wav
+  whisper-cli -m ~/.cache/hyperframes/whisper/models/ggml-small.bin -f v16.wav -t 8 -l en -ml 1 -sow -oj -of out
+  ```
+- Mix ou audio sale : `whisper mix.wav --model large-v3-turbo --language en --word_timestamps True --output_format json --fp16 False`
+- `make_voice.sh` garde small.en (format JSON attendu).

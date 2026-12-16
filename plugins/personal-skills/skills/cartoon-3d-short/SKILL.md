@@ -63,7 +63,7 @@ Files to read:
 ## This PC (Linux, Intel HD 620, no NVIDIA)
 - Remotion project `~/remotion-shorts`. Kenney GLBs in `public/bridge/kenney/` and `public/whale/kenney/`. Install details: `DEPENDENCIES.md`.
 - Python: `~/.local/share/cartoon-short-venv/bin/python` (3.13: numpy, scipy, pillow, piper-tts). System python is 3.15: never pip into it.
-- Fish key: `~/.config/fish-audio/api_key` (or `FISH_API_KEY`). Whisper is in `/home/linuxbrew/.linuxbrew/bin` (add it to PATH).
+- Fish key: `~/.config/fish-audio/api_key` (or `FISH_API_KEY`). Whisper (`whisper`, `whisper-cli`) is in `~/.local/bin`. Which one to use: `DEPENDENCIES.md`, section Transcription.
 - Temp: `export REMOTION_TMP=~/remotion-tmp TEMP=~/remotion-tmp TMP=~/remotion-tmp` before any still or render.
 - Long jobs: `setsid nohup script.sh > log 2>&1 < /dev/null &` with a DONE/FAILED marker. Never `pkill -f <pattern>` (it matches its own shell). Chrome takes all 4 cores. Don't pass `--log=error` (it hides the progress). If Chrome reports `llvmpipe`, see DEPENDENCIES.md.
 - Drive: one folder per film (Gavri, 2026-11-09), holding everything of that film (voice takes, hooks, animatics, final, thumbnail, description): `~/.local/bin/rclone copyto file.mp4 "drive:Shorts/<film>/<name>.mp4"`, check with `rclone md5sum`. Never `rclone link` (it makes the file public).
