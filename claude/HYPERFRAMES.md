@@ -1,4 +1,4 @@
-# HyperFrames : installation, transcription et sons gratuits
+# HyperFrames : installation, transcription, sons gratuits et spots pub
 
 Ce guide complète [INSTALL.md](INSTALL.md) pour le plugin `hyperframes@hyperframes` (version 0.9.99, mise à jour le 26 novembre 2026).
 
@@ -107,6 +107,8 @@ Licences : CC0 et CC BY de préférence. La plupart des morceaux Jamendo sont CC
 
 Le catalogue HeyGen et MusicGen ne servent que sur demande.
 
+**Choisir la musique quand Codex est installé** : télécharger 3 à 5 candidats, puis faire écouter chacun en entier par `gpt-6.3-astra` (`codex exec … -m gpt-6.3-astra -c model_reasoning_effort=medium`). Il les entend par extraits sortis en WAV base64 dans le terminal (`ffmpeg -v error -ss <s> -t 20 -i <f> -ac 1 -ar 22050 -f wav - | base64 -w0`), sans whisper. Il rend ambiance, tempo, voix éventuelles (rédhibitoires), meilleur passage avec la seconde d'entrée sur une mesure forte, puis son choix.
+
 ## 4. Modifications locales des skills du plugin
 
 Le plugin est installé tel quel depuis HeyGen. Les modifications ci-dessous sont faites à la main dans `~/.claude/plugins/cache/hyperframes/hyperframes/<version>/skills/` et **disparaissent à chaque mise à jour du plugin**. Les réappliquer après chaque changement de version.
@@ -137,3 +139,8 @@ Get music and sound effects from these sources, in this order. Use the HeyGen ca
 
 Licences: prefer CC0 and CC BY. Most Jamendo tracks are NonCommercial (BY-NC). Use one only when the video is non-commercial and the person agrees. Credit every non-CC0 file in `CREDITS.md`, as the SFX rules require. When a key is missing, ask the person for it once, then fall back to the next source.
 ````
+5. `hyperframes/references/types/launch.md` : insérer avant `## Real UI, never a mockup` le renvoi vers [references/spots-1600](references/spots-1600/README.md) (texte : `SPOTS_1600` du script).
+
+## 5. Spots publicitaires (référence 1600.agency)
+
+Pour un spot pub en motion design, lire d'abord [references/spots-1600/README.md](references/spots-1600/README.md) : veille terminée sur 12 films de 1600.agency (descriptions plan par plan par astra), gabarit de spot muet de 51 s, règles de lecture, recette de production HyperFrames (captures réelles, gros plans, appuis, son), pièges et défauts que les revues relèvent toujours, modèles de prompts. Pas de nouvelle veille à faire. Le skill installé y renvoie aussi (point 5 de la section 4).

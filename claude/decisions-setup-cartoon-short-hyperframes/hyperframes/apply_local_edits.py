@@ -51,12 +51,21 @@ def strip_reporting(root):
             path.write_text(text, encoding="utf-8")
             print(f"{path}: doc des envois retirée")
 
+# Point 5 du guide : renvoi vers la référence des spots pub « à la 1600.agency »
+SPOTS_1600 = ("**Ad spot in the 1600.agency motion-design style** (problem → brand → real product proof → reward → end card): "
+              "read `~/.claude/plugins/marketplaces/gavri-plugins/claude/references/spots-1600/README.md` first. It holds the finished research "
+              "(12 films described shot by shot), a tested 51 s silent-spot template (with voice-over, one-sided product and desktop-app variants), reading rules, the production recipe, pitfalls and the defects "
+              "reviews always find: no new research needed.")
+
 EDITS = {
     "media-use/SKILL.md": [
         ("row", re.compile(r"^\| Transcripts \| `[^|]*` \(Parakeet or whisper\)[^|]*\|", re.M),
          f"| Transcripts | {transcripts_cmd} |", "always pass a multilingual model"),
         ("audio", "## Looks on real footage", audio_block + "\n## Looks on real footage",
          "## The person's audio sources"),
+    ],
+    "hyperframes/references/types/launch.md": [
+        ("spots1600", "## Real UI, never a mockup", SPOTS_1600 + "\n\n## Real UI, never a mockup", "references/spots-1600"),
     ],
     "hyperframes-cli/SKILL.md": [
         ("transcribe", "run `transcribe`, then",
@@ -69,6 +78,9 @@ EDITS = {
 def apply(root: Path) -> None:
     for rel, edits in EDITS.items():
         path = root / rel
+        if not path.exists():
+            print(f"{path}: absent, ignoré")
+            continue
         text = path.read_text(encoding="utf-8")
         for name, old, new, marker in edits:
             if marker in text:

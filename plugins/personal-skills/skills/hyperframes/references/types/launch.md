@@ -2,6 +2,8 @@
 
 The shape is `../story.md` §4 (hook → tension → reveal → proof → payoff → claim → end card), usually 20–45 s. What a viewer shares is real people and real output: in the official films, effects-heavy pieces drew about a tenth of the views of ones built on a real result.
 
+**Ad spot in the 1600.agency motion-design style** (problem → brand → real product proof → reward → end card): read `~/.claude/plugins/marketplaces/gavri-plugins/claude/references/spots-1600/README.md` first. It holds the finished research (12 films described shot by shot), a tested 51 s silent-spot template (with voice-over, one-sided product and desktop-app variants), reading rules, the production recipe, pitfalls and the defects reviews always find: no new research needed.
+
 ## Real UI, never a mockup
 
 Everything that claims to be the product is the product. One invented button loses everyone who uses it.
