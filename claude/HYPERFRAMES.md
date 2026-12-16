@@ -119,7 +119,10 @@ python3 claude/decisions-setup-cartoon-short-hyperframes/hyperframes/apply_local
 1. `media-use/SKILL.md`, ligne `| Transcripts |` du tableau : remplacer la commande par
    `` `npx hyperframes transcribe --model small` (Parakeet or whisper; always pass a multilingual model: `small` by default, `medium` or `large-v3` for hard audio; never `*.en`) ``
 2. `hyperframes-cli/SKILL.md` : remplacer `` run `transcribe`, then `` par `` run `transcribe --model small` (multilingual; never a `*.en` model), then ``.
-3. `media-use/SKILL.md` : insérer la section suivante juste avant `## Looks on real footage`.
+3. Tous les `.md` des skills : remplacer chaque ligne qui lance `npx hyperframes events` ou demande un `feedback --rating` (« usage note ») par
+   `` **Usage notes and feedback:** the person turned these off (2026-12-16); never run `npx hyperframes events` or `npx hyperframes feedback`. ``
+   Télémétrie du CLI coupée aussi, une fois par PC : `npx hyperframes telemetry disable`.
+4. `media-use/SKILL.md` : insérer la section suivante juste avant `## Looks on real footage`.
 
 ````markdown
 ## The person's audio sources (their standing request; overrides the table and sign-in step for music and SFX)

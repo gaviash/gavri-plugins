@@ -13,6 +13,8 @@ GUIDE = Path(__file__).resolve().parents[2] / "HYPERFRAMES.md"
 section4 = GUIDE.read_text(encoding="utf-8").split("## 4.", 1)[1]
 audio_block = re.search(r"````markdown\n(.*?)````", section4, re.S).group(1)
 transcripts_cmd = re.search(r"par\n   `` (.*?) ``\n", section4, re.S).group(1)
+no_usage_note = re.search(r"usage note »\) par\n   `` (.*?) ``\n", section4, re.S).group(1)
+USAGE_NOTE = re.compile(r"^(?!.*\(2026-12-16\)).*(`npx hyperframes events|send one `feedback --rating`).*$", re.M)
 
 EDITS = {
     "media-use/SKILL.md": [
@@ -46,6 +48,12 @@ def apply(root: Path) -> None:
                 sys.exit(f"{path}: ancre introuvable pour « {name} », adapter la section 4 du guide à cette version")
             print(f"{path}: {name} appliqué")
         path.write_text(text, encoding="utf-8")
+    for path in sorted(root.rglob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        text, n = USAGE_NOTE.subn(no_usage_note.replace("\\", "\\\\"), text)
+        if n:
+            path.write_text(text, encoding="utf-8")
+            print(f"{path}: usage note retirée")
 
 
 if __name__ == "__main__":
