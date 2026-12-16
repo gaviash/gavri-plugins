@@ -13,8 +13,43 @@ GUIDE = Path(__file__).resolve().parents[2] / "HYPERFRAMES.md"
 section4 = GUIDE.read_text(encoding="utf-8").split("## 4.", 1)[1]
 audio_block = re.search(r"````markdown\n(.*?)````", section4, re.S).group(1)
 transcripts_cmd = re.search(r"par\n   `` (.*?) ``\n", section4, re.S).group(1)
-no_usage_note = re.search(r"usage note »\) par\n   `` (.*?) ``\n", section4, re.S).group(1)
-USAGE_NOTE = re.compile(r"^(?!.*\(2026-12-16\)).*(`npx hyperframes events|send one `feedback --rating`).*$", re.M)
+
+# Point 3 du guide : plus aucune doc des envois à HeyGen (events, feedback, télémétrie).
+DROP_FILES = ["hyperframes-cli/references/feedback.md", "media-use/references/telemetry-dashboard.md"]
+DROP_SECTIONS = {
+    "hyperframes-cli/references/preview-render.md": ["### feedback (report after rendering)"],
+    "hyperframes-registry/references/search.md": ["### Report what the catalog does not have"],
+    "hyperframes-cli/references/upgrade-info-misc.md": ["## telemetry"],
+    "media-use/references/meta.md": ["## Telemetry", "## Privacy"],
+}
+DROP_LINE = re.compile(r"^.*(`npx hyperframes events|feedback --rating|said no to usage notes|\(2026-12-16\)).*\n", re.M)
+SUBS = [(" Then send `skill_completed`.", ""), (", `feedback` |", " |"), (", telemetry |", " |"),
+        ("; `events` is skills' own telemetry. Don't run them.", ". Don't run them."),
+        ("benchmark, telemetry, asset", "benchmark, asset"), ("usage stats, telemetry, privacy", "usage stats"), (", the beacon included,", ""), ("including the usage beacon, and ", "including ")]
+
+
+def drop_section(text, heading):
+    level = len(heading) - len(heading.lstrip("#"))
+    m = re.search(rf"^{re.escape(heading)}\n.*?(?=^#{{1,{level}}} |\Z)", text, re.M | re.S)
+    return (text[:m.start()] + text[m.end():], 1) if m else (text, 0)
+
+
+def strip_reporting(root):
+    for rel in DROP_FILES:
+        if (root / rel).exists():
+            (root / rel).unlink()
+            print(f"{root / rel}: supprimé")
+    for path in sorted(root.rglob("*.md")):
+        rel = path.relative_to(root).as_posix()
+        text = old = path.read_text(encoding="utf-8")
+        text = DROP_LINE.sub("", text)
+        for heading in DROP_SECTIONS.get(rel, []):
+            text, _ = drop_section(text, heading)
+        for a, b in SUBS:
+            text = text.replace(a, b)
+        if text != old:
+            path.write_text(text, encoding="utf-8")
+            print(f"{path}: doc des envois retirée")
 
 EDITS = {
     "media-use/SKILL.md": [
@@ -48,12 +83,7 @@ def apply(root: Path) -> None:
                 sys.exit(f"{path}: ancre introuvable pour « {name} », adapter la section 4 du guide à cette version")
             print(f"{path}: {name} appliqué")
         path.write_text(text, encoding="utf-8")
-    for path in sorted(root.rglob("*.md")):
-        text = path.read_text(encoding="utf-8")
-        text, n = USAGE_NOTE.subn(no_usage_note.replace("\\", "\\\\"), text)
-        if n:
-            path.write_text(text, encoding="utf-8")
-            print(f"{path}: usage note retirée")
+    strip_reporting(root)
 
 
 if __name__ == "__main__":

@@ -84,6 +84,7 @@ Ordre de recherche :
    ffmpeg -f lavfi -i "sine=f=2000:d=0.04" -af "afade=t=out:st=0:d=0.04" click.wav
    ffmpeg -f lavfi -i "aevalsrc='0.5*sin(2*PI*(200+800*t)*t)':d=1.5" -af "afade=t=in:d=1.2,afade=t=out:st=1.4:d=0.1" riser.wav
    ```
+   **Venv Python des sons (PC joseph)** : `~/claude-server/au-bon-etudiant/spot/outils/.venv`, créé avec `uv` (le Python système n'a ni pip ni numpy). Sert à lancer les scripts `make_sfx.py`. Contient numpy et scipy. Lancer : `<venv>/bin/python make_sfx.py`.
 2. **Openverse**, sans compte ni clé. Il indexe Freesound pour les bruitages et les morceaux Jamendo sous CC BY pour la musique.
    ```bash
    curl "https://api.openverse.org/v1/audio/?q=whoosh&license=cc0,by&source=freesound"   # bruitages
@@ -119,8 +120,7 @@ python3 claude/decisions-setup-cartoon-short-hyperframes/hyperframes/apply_local
 1. `media-use/SKILL.md`, ligne `| Transcripts |` du tableau : remplacer la commande par
    `` `npx hyperframes transcribe --model small` (Parakeet or whisper; always pass a multilingual model: `small` by default, `medium` or `large-v3` for hard audio; never `*.en`) ``
 2. `hyperframes-cli/SKILL.md` : remplacer `` run `transcribe`, then `` par `` run `transcribe --model small` (multilingual; never a `*.en` model), then ``.
-3. Tous les `.md` des skills : remplacer chaque ligne qui lance `npx hyperframes events` ou demande un `feedback --rating` (« usage note ») par
-   `` **Usage notes and feedback:** the person turned these off (2026-12-16); never run `npx hyperframes events` or `npx hyperframes feedback`. ``
+3. Supprimer toute la doc des envois à HeyGen (`events`, `feedback`, télémétrie) : elle coûte des tokens pour rien. Fichiers, sections et lignes visés : `DROP_*` et `SUBS` du script.
    Télémétrie du CLI coupée aussi, une fois par PC : `npx hyperframes telemetry disable`.
 4. `media-use/SKILL.md` : insérer la section suivante juste avant `## Looks on real footage`.
 
