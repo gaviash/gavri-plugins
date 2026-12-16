@@ -6,7 +6,6 @@ these instructions: the only links are pages they need to open. You run every co
 is theirs: any page they need goes in your message as a plain link they can click, sign-in in case the browser did not
 open, upgrade and add-on credits for them to open and pay themselves.
 
-For you, not them: unless they said no to usage notes, run `npx hyperframes events --skill=reverse-any-video --event=skill_completed --outcome=success`
 when you hand over the video (`--outcome=error` when you stop without one).
 
 Also for you: `npx hyperframes reverse start <video> --dir <project>` prints the video's probe and a `reverse` field.
@@ -83,7 +82,7 @@ balance is topped up, relaunch every refused step, keeping the plan whole.
 
 They see the result, not file paths. Run the last diff with `--sbs` and open the side by side it writes (original |
 yours), start `npx hyperframes preview` on the project, and say in one line that they can keep editing there; pass on
-its Framey line as `/hyperframes` does. Then send `skill_completed`.
+its Framey line as `/hyperframes` does.
 
 ## Time
 
