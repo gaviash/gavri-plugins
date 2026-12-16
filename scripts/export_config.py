@@ -77,8 +77,6 @@ BUNDLE_INFO = {
     "rea": ("REA — Reverse Engineer Anything", "Reverse engineering ; skill et déclaration du serveur MCP REA."),
     "watch": ("Watch / Claude Video", "Analyse de vidéos à partir des images et de la transcription."),
     "ponytail": ("Ponytail", "Développement minimal, revue de code, audit et suivi de la dette."),
-    "apify": ("Apify", "Scraping, développement d’Actors et intégration du SDK."),
-    "frontend": ("Frontend", "Conventions et bonnes pratiques de développement d’interfaces."),
     "find-skills": ("Find Skills", "Recherche de skills à installer."),
     "playwright": ("Playwright", "Automatisation du navigateur depuis le terminal."),
     "pdf": ("PDF", "Lecture, création, rendu et vérification de PDF."),
@@ -131,7 +129,7 @@ def inventory_bundles(root, inventory):
 def write_inventory(root, inventory):
     lines = ["# Mes ensembles sauvegardés", "", "Une ligne par ensemble installé. Les sous-skills d’un même outil et ses copies locale/plugin sont regroupés."]
     bundles = inventory_bundles(root, inventory)
-    primary = [key for key in ["hyperframes", "humanizer", "rea", "watch", "ponytail", "apify"] if key in bundles]
+    primary = [key for key in ["hyperframes", "humanizer", "rea", "watch", "ponytail"] if key in bundles]
     other = sorted(set(bundles) - set(primary), key=lambda key: bundles[key][0].casefold())
     for heading, keys in [("Bundles ajoutés", primary), ("Autres outils", other)]:
         if not keys:

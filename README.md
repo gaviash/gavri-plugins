@@ -25,7 +25,7 @@ La version **1.5.1** ajoute un [guide de mise en scène](plugins/personal-skills
 | Plugin | Usage | Source |
 | --- | --- | --- |
 | [Humanizer](plugins/humanizer/skills/humanizer/SKILL.md) | Réécrire un texte naturellement en conservant son sens et ses faits | [blader/humanizer](https://github.com/blader/humanizer), licence MIT |
-| [Skills personnels](plugins/personal-skills/skills) | Frontend, PDF, Playwright, vidéo, HyperFrames et reverse engineering | Copie des 14 autres skills personnels conservés (skills HyperFrames de la version 0.9.99, avec les modifications manuelles), avec leurs ressources locales |
+| [Skills personnels](plugins/personal-skills/skills) | PDF, Playwright, vidéo, HyperFrames et reverse engineering | Copie des 14 autres skills personnels conservés (skills HyperFrames de la version 0.9.99, avec les modifications manuelles), avec leurs ressources locales |
 
 ## Installer depuis ce lien
 
@@ -78,7 +78,7 @@ Une archive `humanizer.zip` est créée comme artefact du workflow de vérificat
 
 ## Sauvegarde de la configuration personnelle
 
-Export du 18 octobre 2026 : **27 skills personnels** et **5 plugins supplémentaires sauvegardés** : Apify, Watch, Ponytail, GitHub et Mermaid Chart. Humanizer est dans son plugin dédié ; les 26 autres skills sont dans **Gavri — Skills personnels**. Les composants intégrés à Codex et Base44 sont exclus du dépôt et des prochains exports.
+Export du 18 octobre 2026 : **26 skills personnels** et **4 plugins supplémentaires sauvegardés** : Watch, Ponytail, GitHub et Mermaid Chart. Humanizer est dans son plugin dédié ; les 25 autres skills sont dans **Gavri — Skills personnels**. Les composants intégrés à Codex et Base44 sont exclus du dépôt et des prochains exports.
 
 | Chemin | Contenu |
 | --- | --- |

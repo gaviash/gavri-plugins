@@ -8,7 +8,6 @@
       "Bash(rm ghidra.zip)",
       "Bash(/home/linuxbrew/.linuxbrew/bin/brew --prefix openjdk@21)",
       "Bash(claude mcp *)",
-      "Bash(command -v pdfcraft-cli pdfcraft)",
       "Bash(git lfs *)",
       "Bash(nvidia-smi -L)",
       "Bash(brew uses *)",

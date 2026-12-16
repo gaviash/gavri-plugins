@@ -97,17 +97,10 @@ source = "https://github.com/DietrichGebert/ponytail.git"
 source_type = "git"
 source = "https://github.com/bradautomates/claude-video.git"
 
-[marketplaces.apify-plugins]
-source_type = "git"
-source = "https://github.com/apify/apify-codex-plugin.git"
-
 [plugins."ponytail@ponytail"]
 enabled = true
 
 [plugins."watch@claude-video"]
-enabled = true
-
-[plugins."apify@apify-plugins"]
 enabled = true
 
 [tui]

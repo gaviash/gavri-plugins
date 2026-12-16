@@ -12,7 +12,6 @@
     "ponytail@ponytail": true,
     "humanizer@humanizer": true,
     "watch@claude-video": true,
-    "apify@apify": true,
     "hyperframes@hyperframes": true,
     "session-band@claude-kit": true,
     "handoff@gavri-plugins": true,
@@ -37,12 +36,6 @@
       "source": {
         "source": "github",
         "repo": "bradautomates/claude-video"
-      }
-    },
-    "apify": {
-      "source": {
-        "source": "github",
-        "repo": "apify/apify-claude-code-plugin"
       }
     },
     "hyperframes": {

@@ -11,18 +11,18 @@ Une ligne par ensemble installé. Les sous-skills d’un même outil et ses copi
 | **REA — Reverse Engineer Anything** | Reverse engineering ; skill et déclaration du serveur MCP REA. | [Fichiers](plugins/personal-skills/skills/reverse-engineer-anything/SKILL.md) |
 | **Watch / Claude Video** | Analyse de vidéos à partir des images et de la transcription. | [Fichiers](vendor/plugins/claude-video/watch/0.3.2) |
 | **Ponytail** | Développement minimal, revue de code, audit et suivi de la dette. | [Fichiers](vendor/plugins/ponytail/ponytail/5.3.2) |
-| **Apify** | Scraping, développement d’Actors et intégration du SDK. | [Fichiers](vendor/plugins/apify-plugins/apify/1.1.0) |
 
 ## Autres outils
 
 | Ensemble | À quoi il sert | Référence |
 | --- | --- | --- |
 | **Find Skills** | Recherche de skills à installer. | [Fichiers](plugins/personal-skills/skills/find-skills/SKILL.md) |
-| **Frontend** | Conventions et bonnes pratiques de développement d’interfaces. | [Fichiers](plugins/personal-skills/skills/frontend/SKILL.md) |
 | **GitHub** | Accès aux dépôts, issues et pull requests. | [Fichiers](vendor/plugins/openai-curated-remote/github/0.1.12-5f7cd798dc99) |
 | **Mermaid Chart** | Création, validation et affichage de diagrammes Mermaid. | [Fichiers](vendor/plugins/openai-curated-remote/app-696609ce0304819185fafa6a660e0f1e/2.0.0) |
 | **PDF** | Lecture, création, rendu et vérification de PDF. | [Fichiers](plugins/personal-skills/skills/pdf/SKILL.md) |
 | **Playwright** | Automatisation du navigateur depuis le terminal. | [Fichiers](plugins/personal-skills/skills/playwright/SKILL.md) |
+| **reverse-any-video** | Skill personnel sauvegardé. | [Fichiers](plugins/personal-skills/skills/reverse-any-video/SKILL.md) |
+| **style-sampling** | Skill personnel sauvegardé. | [Fichiers](plugins/personal-skills/skills/style-sampling/SKILL.md) |
 
 HyperFrames comprend tous ses workflows vidéo et ses modules techniques. REA regroupe le skill et le MCP. Watch et Ponytail incluent leurs propres sous-skills. Le détail de chaque fichier et les versions restent dans l’[inventaire technique](config/inventory.json).
 

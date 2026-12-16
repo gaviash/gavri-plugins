@@ -2,10 +2,20 @@
 
 Instructions pour un agent Claude Code qui doit reproduire cette config sur une autre machine. La liste exhaustive est dans [inventory.json](inventory.json). Ce dossier ne contient pas les fichiers des plugins ni des skills, seulement de quoi les réinstaller.
 
+## C'est une checklist
+
+Le dépôt liste les outils que Gavri veut garder ; rien n'est obligatoire sauf la base.
+
+- **Base** (`"tier": "base"` dans l'inventaire) : toujours installée. Plugins superpowers, ponytail, session-band, cc-plugin-you-should-know, handoff et cache-warm ; skills i-have-adhd (avec son hook) et find-skills.
+- **Options** (`"tier": "optional"`) : avant d'installer, présenter à l'utilisateur la liste des options (plugins, skills, serveurs MCP et `video_setup`), une ligne chacune avec son usage, et n'installer que ce qu'il choisit. Une option absente d'une machine n'est pas une erreur.
+- **Retirés** (`removed`) : ne jamais les réinstaller.
+
+Dans les étapes ci-dessous, « chaque entrée » veut dire chaque entrée de la base et des options choisies. Les dépendances système ne s'installent que si un élément choisi en a besoin.
+
 ## Étapes
 
 1. **Dépendances système** : installer chaque entrée de `system_dependencies` absente de la machine (`winget`, `npm`). Vérifier les SHA-256 indiqués avant d'extraire Ghidra et le JAR JADX.
-2. **Réglages** : fusionner [settings.json](settings.json) dans `~/.claude/settings.json`, sans écraser les clés déjà présentes sur la machine cible. Ce fichier déclare les marketplaces (`extraKnownMarketplaces`) et active les plugins (`enabledPlugins`).
+2. **Réglages** : fusionner [settings.json](settings.json) dans `~/.claude/settings.json`, sans écraser les clés déjà présentes sur la machine cible. Ce fichier déclare les marketplaces (`extraKnownMarketplaces`) et active les plugins (`enabledPlugins`) : n'y garder que les plugins de la base et des options choisies.
 3. **Marketplaces et plugins** :
    ```bash
    claude plugin marketplace add <repo>          # pour chaque entrée de marketplaces (sauf claude-plugins-official)
@@ -17,10 +27,10 @@ Instructions pour un agent Claude Code qui doit reproduire cette config sur une 
    **HyperFrames** : suivre [HYPERFRAMES.md](HYPERFRAMES.md) (version fixée, whisper.cpp, modèle multilingue, sources de sons gratuites et modifications locales des skills à réappliquer après chaque mise à jour du plugin).
    **i-have-adhd** : après son installation, le hook `SessionStart` de [settings.json](settings.json) (fusionné à l'étape 2) le charge dans chaque nouvelle session. Il lit `~/.claude/skills/i-have-adhd/SKILL.md` : le skill doit donc être installé avec `-a claude-code`.
 5. **Serveurs MCP** : suivre la commande `install` de chaque entrée de `mcp_servers`. Pour REA, définir d'abord `GHIDRA_INSTALL_DIR` et `REA_JADX_MCP_JAR`.
-6. **Connexions** (à faire par l'utilisateur) : `/mcp` → `plugin:apify:apify` → Authenticate, puis `apify login`. Les clés API facultatives de `watch` se règlent à sa première utilisation.
+6. **Connexions** : les clés API facultatives de `watch` se règlent à sa première utilisation.
 7. **Extension VS Code** : fusionner [vscode-settings.json](vscode-settings.json) dans les réglages utilisateur de VS Code (`%APPDATA%\Code\User\settings.json` sous Windows), sans toucher aux autres clés. Ces réglages ne concernent que l'extension Claude Code ; le reste de la config est partagé avec la CLI.
 8. **Facultatif, création de vidéos** : pour produire des vidéos avec la même qualité que le PC d'origine, suivre en plus [decisions-setup-cartoon-short-hyperframes/README.md](decisions-setup-cartoon-short-hyperframes/README.md). Ce sont des instructions supplémentaires : décisions de Gavri, mémoire de Claude, films livrés, projet Remotion et modèles 3D, Python HyperFrames, clé Fish Audio sur le Drive. Inutile sur un PC qui ne fait pas de vidéo.
-9. Redémarrer Claude Code, puis vérifier avec `claude plugin list` et `claude mcp list`. Vérifier séparément les skills personnels : `/security-audit` doit être disponible, ainsi que `/handoff` et `/warm`. Dans `~/.claude/skills/security-audit`, lancer `node --test validate-findings.test.cjs validate-coverage-ledger.test.cjs`.
+9. Redémarrer Claude Code, puis vérifier avec `claude plugin list` et `claude mcp list`. Vérifier séparément les skills personnels : `/handoff` et `/warm` doivent être disponibles, ainsi que chaque skill choisi. Si security-audit a été choisi, lancer dans `~/.claude/skills/security-audit` `node --test validate-findings.test.cjs validate-coverage-ledger.test.cjs`.
 
 ## Adaptation locale du bandeau au cache partagé
 
@@ -38,5 +48,7 @@ Pour VS Code, utiliser **Developer: Reload Window** après la mise à jour, puis
 - Tout outil ajouté à Claude Code s'installe aussi dans Codex (voir la branche `main`), et inversement. Exception : les mods (`kind: "mod"`) reposent sur l'API de mods de Claude Code et n'ont pas d'équivalent Codex.
 
 ## Mettre à jour cet inventaire
+
+Quand l'utilisateur retire un outil de sa config, le retirer aussi du dépôt (inventaire, `settings.json`, fichiers copiés, côté Codex compris) et l'ajouter à `removed` avec la date et la raison. Un outil simplement absent d'une machine reste dans le dépôt comme option.
 
 Après un ajout ou un retrait, relire `~/.claude/settings.json`, `~/.claude/plugins/installed_plugins.json`, `~/.claude/skills/` et la clé `mcpServers` de `~/.claude.json`, puis mettre à jour `settings.json` et `inventory.json`.
