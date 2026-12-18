@@ -23,6 +23,7 @@ Une ligne par ensemble installé. Les sous-skills d’un même outil et ses copi
 | **Playwright** | Automatisation du navigateur depuis le terminal. | [Fichiers](plugins/personal-skills/skills/playwright/SKILL.md) |
 | **reverse-any-video** | Skill personnel sauvegardé. | [Fichiers](plugins/personal-skills/skills/reverse-any-video/SKILL.md) |
 | **style-sampling** | Skill personnel sauvegardé. | [Fichiers](plugins/personal-skills/skills/style-sampling/SKILL.md) |
+| **vitrine-premium** | Site vitrine ou landing premium très animé, de la V1 à la livraison. Manuel : `/vitrine-premium`. | [Fichiers](plugins/personal-skills/skills/vitrine-premium/SKILL.md) |
 
 HyperFrames comprend tous ses workflows vidéo et ses modules techniques. REA regroupe le skill et le MCP. Watch et Ponytail incluent leurs propres sous-skills. Le détail de chaque fichier et les versions restent dans l’[inventaire technique](config/inventory.json).
 
