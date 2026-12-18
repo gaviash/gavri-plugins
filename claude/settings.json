@@ -81,5 +81,34 @@
         ]
       }
     ]
-  }
+  },
+  "deniedMcpServers": [
+    {
+      "serverName": "claude.ai Teamtailor"
+    },
+    {
+      "serverName": "claude.ai Pigment"
+    },
+    {
+      "serverName": "claude.ai QLIK MCP"
+    },
+    {
+      "serverName": "claude.ai wispr flow"
+    },
+    {
+      "serverName": "claude.ai EULER"
+    },
+    {
+      "serverName": "claude.ai Snowflake"
+    },
+    {
+      "serverName": "claude.ai Grata(pour M&A)"
+    },
+    {
+      "serverName": "claude.ai Microsoft 365"
+    },
+    {
+      "serverName": "claude.ai Figma"
+    }
+  ]
 }

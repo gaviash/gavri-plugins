@@ -51,7 +51,7 @@
       "version": "6.7.0",
       "install": "npx -y rea-agents@6.7.0 setup --client claude_code --yes",
       "env": ["GHIDRA_INSTALL_DIR", "JAVA_HOME", "REA_JADX_MCP_JAR"],
-      "note": "set the env vars before running setup so it writes them into the registration"
+      "note": "set the env vars before running setup so it writes them into the registration. Off by default (about 200 tools in every session otherwise): after setup, save the registration with the mcpServers.rea value of ~/.claude.json to ~/.claude/mcp-off/rea.json, then claude mcp remove rea -s user. When the user asks for REA: claude mcp add-json rea \"$(cat ~/.claude/mcp-off/rea.json)\" -s user, then reload the window; remove it again afterwards."
     }
   ],
   "system_dependencies": [
@@ -67,6 +67,7 @@
   ],
   "video_setup": {"path": "claude/decisions-setup-cartoon-short-hyperframes", "optional": true, "guide": "claude/decisions-setup-cartoon-short-hyperframes/README.md", "note": "extra instructions for video creation only: Gavri's decisions (DECISIONS.md), Claude memory, delivered films' scripts/plans/reviews/audio tools, Remotion project with Kenney models, HyperFrames Python (HYPERFRAMES_PYTHON, PRODUCER_LOW_MEMORY_MODE=false), media-use audio sources and multilingual whisper model (HYPERFRAMES.md section 4). Fish Audio key on Gavri's Drive: Setup-Videos/fish-audio/api_key; Kenney zips: Setup-Videos/kenney-kits/"},
   "removed": [
+    {"name": "claude.ai connectors Teamtailor, Pigment, QLIK MCP, wispr flow, EULER, Snowflake, Grata (pour M&A), Microsoft 365, Figma", "date": "2026-12-17", "reason": "never authenticated, listed in every session; blocked on every machine by deniedMcpServers in settings.json (claude mcp remove cannot remove claude.ai connectors). Remove them from the account at https://claude.ai/customize/connectors; some may be provided by the Keyrus organization. Google Calendar, Claude Docs and Claude Data are kept"},
     { "name": "claude.ai connector HyperFrames by HeyGen", "date": "2026-12-16", "reason": "never used and never authenticated; the hyperframes plugin and local CLI do the work. Do not reconnect it on claude.ai" },
     { "id": "apify@apify", "date": "2026-12-16", "reason": "removed at the user's request, with apify-cli and the Codex apify-plugins copy" },
     { "name": "pdfcraft (MCP)", "date": "2026-12-16", "reason": "removed at the user's request; Windows-only desktop app" },
