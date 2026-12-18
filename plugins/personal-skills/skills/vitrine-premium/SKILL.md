@@ -12,7 +12,7 @@ Une V1 « propre » de site de marque est presque toujours jugée fade. Les réf
 
 ## Déroulé
 
-**0. Cadrer** (une question groupée) : fidélité (pour une vitrine, « maquette » = rendu final animé) ; intensité du mouvement ; politique `prefers-reduced-motion` ; stack finale ; ce qui doit rester honnête (panier absent, prix à valider). Signaler tout frein du brief qui contredit les références.
+**0. Cadrer.** Vérifier ce qui est fourni (identité, logo, photos, contenus) ; demander ce qui manque, ne rien inventer. Puis une question groupée : fidélité (pour une vitrine, « maquette » = rendu final animé) ; intensité du mouvement ; politique `prefers-reduced-motion` ; stack finale ; ce qui doit rester honnête (panier absent, prix à valider). Signaler tout frein du brief qui contredit les références.
 
 **1. Étudier les références en vrai** (~10 min/site) : `scripts/sonder_reference.mjs` (intro, souris, paliers, stack). Noter l'entrée, ce qui suit la souris, ce qui est lié au scroll, les changements de fond, le moment signature. Copier le niveau et la technique, jamais le contenu.
 
