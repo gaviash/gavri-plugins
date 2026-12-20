@@ -8,11 +8,22 @@ description: Read first to make, edit, animate or render any video with HyperFra
 
 # HyperFrames
 
-HyperFrames renders HTML to video by seeking a paused timeline frame by frame, so every render is identical; the person edits the same files in the Studio preview. Use it unless another framework or a plain browser recording is asked for. Run the CLI as `npx hyperframes <command>` (`/hyperframes-cli`); at the start of a new video, `npx hyperframes usage --json` reports the person's remaining plan usage (say "unknown" when it is).
+HyperFrames renders HTML to video by seeking a paused timeline frame by frame, so every render is identical; the person edits the same files in the Studio preview. Use it for every video unless another framework or a plain browser recording is asked for, and push it to its limits: Blender, Python and FFmpeg feed it whenever the film gains from it (Studio standard below). Run the CLI as `npx hyperframes <command>` (`/hyperframes-cli`); at the start of a new video, `npx hyperframes usage --json` reports the person's remaining plan usage (say "unknown" when it is).
 
 `index.html` is the root composition: it declares the video's variables and mounts one scene per sub-composition from `compositions/`. Media and fonts live in `assets/`. A new project: `npx hyperframes init <dir> --skip-skills --skill=hyperframes`. A website as the subject: `npx hyperframes capture <url> --json`.
 
 Build what was asked: no voiceover or captions and no new aspect ratio unless the request or the source calls for them; a film over ~15 s that tells something gets music and sound on its visible actions unless the person asked for silence (`references/sound.md`). A new video is 1920×1080 at 30 fps. A question, a hold or a loose idea gets an answer or a proposal, not an edit. Before hand-writing a named effect, transition, caption style, chart or card, search the registry (`/hyperframes-registry`). Any media (a presenter or avatar, footage, voice, music): `/media-use`, which says when HeyGen is needed and what is free. Show real things from their source (the product's screens, the brand's logo, a real place's imagery); draw only what has none.
+
+## Studio standard (every film: launch, promo, 1600 spot, explainer)
+
+Read `~/.claude/plugins/marketplaces/gavri-plugins/claude/references/studio-films/README.md` in full before writing STORYLINES.md, and again before the first render. What the person explicitly asks for always wins over this standard.
+
+1. Reference study first, never skipped. Look on this PC first (`gavri-plugins/claude/references/`, earlier `references/` folders in `~/claude-server/`); else find and download the best references (yt-dlp). Watch them yourself, since you build the film: timestamped sheets, 8–10 fps on fast passages, stills either side of each cut. Read the transcript: YouTube captions, else whisper. Astra (Codex) watches and listens as a second opinion. Nothing relevant found: ask the person for references.
+2. The person picks a storyline (three, per `references/story.md`), then validates the script. From then on, work autonomously to the delivered file: no validation stops, take the hours needed (2 h and more), never stop at the first correct version.
+3. Push HyperFrames to its maximum: it is a full motion-design and editing tool (registry blocks, masks, transitions, canvas, WebGL, three.js, shaders, motion blur, kinetic type), not only an assembly layer. Use everything else as well whenever the film gains from it: Blender for 3D that must look real (about 80 % of 3D shots: pre-rendered plates or passes, or baked GLB when HyperFrames must drive the object), Python (NumPy, OpenCV, Pillow) for compositing and measuring, FFmpeg for encoding and sound. The tool table is in the guide.
+4. Every shot has a visual action; transitions are caused by objects on screen (match cuts, morphs, an object becoming the next world); motion design is dense, rich and polished, with one carrier the eye follows. Sound is designed with the picture from the first cut.
+5. Loop: render, watch it yourself, Astra watches and listens, Sol (Codex) reviews art direction, story and honesty, fix with timestamps, re-render, until both answer "ready". Check the numbers: frame count, freezes, LUFS, clipped highlights, pixel-exact handoffs between tools.
+6. Deliver on Drive (master in 5 MB parts with a PowerShell joiner, plus a phone 720p version under 5 MB). Then retro: write the lessons into the guide's log; a lesson that extends or contradicts this skill is edited here through `claude/HYPERFRAMES.md` § 4 and `apply_local_edits.py`: add what proved better, remove what proved wrong. Never a new skill.
 
 ## Contract
 
@@ -44,9 +55,9 @@ Studio edits the tags you write.
 ## Work loop
 
 - An existing project: `npx hyperframes timeline --json` shows what plays when; before any change, `npx hyperframes history --since mine --who <you>` shows what the person changed since your last turn: build on it (`/hyperframes-cli`).
-- A new film over ~15 s that tells something: its type's file (below), then `references/story.md`: three storylines that are three different films, in words only; the person picks unless they asked for the file or no stops. Then `SPEC.md` (`references/spec.md`): every adjective as a number, the defaults banned by name, the shots by frame.
+- A new film over ~15 s that tells something: the reference study and the studio guide (Studio standard), its type's file (below), then `references/story.md`: three storylines that are three different films, in words only; the person picks unless they asked for the file or no stops. Then `SPEC.md` (`references/spec.md`): every adjective as a number, the defaults banned by name, the shots by frame.
 - After your last edit: `npx hyperframes check --json`; fix every error, weigh every warning. A film: `npx hyperframes snapshot --review` and `references/review.md`, ending in `REVIEW.md`. A small edit: snapshot what you changed (`--at`, `--range`, `--composition`) and look before you reply.
-- Render when the person approves the Studio preview, asks for the file or asks for no stops, after your check and review pass; otherwise stop at the preview and wait.
+- Render drafts as often as the review loop needs. Once the person has picked the storyline and validated the script, work autonomously to the delivered file (Studio standard); otherwise render when the person approves the Studio preview, asks for the file or asks for no stops, after your check and review pass.
 
 ## The HyperFrames desktop app
 

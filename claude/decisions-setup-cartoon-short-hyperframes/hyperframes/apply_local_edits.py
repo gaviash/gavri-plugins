@@ -11,7 +11,9 @@ from pathlib import Path
 
 GUIDE = Path(__file__).resolve().parents[2] / "HYPERFRAMES.md"
 section4 = GUIDE.read_text(encoding="utf-8").split("## 4.", 1)[1]
-audio_block = re.search(r"````markdown\n(.*?)````", section4, re.S).group(1)
+_blocks = re.findall(r"````markdown\n(.*?)````", section4, re.S)
+audio_block = next(b for b in _blocks if b.startswith("## The person's audio sources"))
+studio_block = next(b for b in _blocks if b.startswith("## Studio standard"))
 transcripts_cmd = re.search(r"par\n   `` (.*?) ``\n", section4, re.S).group(1)
 
 # Point 3 du guide : plus aucune doc des envois à HeyGen (events, feedback, télémétrie).
@@ -57,7 +59,41 @@ SPOTS_1600 = ("**Ad spot in the 1600.agency motion-design style** (problem → b
               "(12 films described shot by shot), a tested 51 s silent-spot template (with voice-over, one-sided product and desktop-app variants), reading rules, the production recipe, pitfalls and the defects "
               "reviews always find: no new research needed.")
 
+# Points 7 à 11 du guide : le skill HyperFrames suit le Studio standard (film Astra, 2026-12-20)
+USE_LINE = ("Use it for every video unless another framework or a plain browser recording is asked for, and push it to its limits: "
+            "Blender, Python and FFmpeg feed it whenever the film gains from it (Studio standard below).")
+RENDER_LINE = ("- Render drafts as often as the review loop needs. Once the person has picked the storyline and validated the script, "
+               "work autonomously to the delivered file (Studio standard); otherwise render when the person approves the Studio preview, "
+               "asks for the file or asks for no stops, after your check and review pass.")
+SOUND_LINE = ("With no music source, use the person's audio sources (`/media-use`) and let Astra (Codex) choose by ear and validate designed sounds; "
+              "never deliver a film silent without asking. Sound is designed with the picture from the first cut, not added at the end.")
+BLENDER_3D = ("**Blender or three.js.** Blender (EEVEE on the GPU, driven in Python with `blender -b`) is the default for anything that must look real, "
+              "about 80 % of 3D shots: a pre-rendered plate (PNG sequence composited in Python, played as `<video>`) for a cinematic shot, separate passes "
+              "(lines, clay, final) to recombine, or a GLB with baked textures and light when HyperFrames must drive the object. three.js for small or "
+              "interactive pieces built from timeline time. Recipes, robustness and checks: `~/.claude/plugins/marketplaces/gavri-plugins/claude/references/studio-films/README.md`.")
+
 EDITS = {
+    "hyperframes/SKILL.md": [
+        ("studio", "## Contract", studio_block + "\n## Contract", "## Studio standard"),
+        ("use-line", "Use it unless another framework or a plain browser recording is asked for.", USE_LINE, "push it to its limits: Blender"),
+        ("work-loop", "- A new film over ~15 s that tells something: its type's file (below),",
+         "- A new film over ~15 s that tells something: the reference study and the studio guide (Studio standard), its type's file (below),",
+         "the reference study and the studio guide (Studio standard)"),
+        ("render-line", re.compile(r"^- Render when the person approves the Studio preview, asks for the file or asks for no stops, after your check and review pass; otherwise stop at the preview and wait\.$", re.M),
+         RENDER_LINE, "work autonomously to the delivered file (Studio standard)"),
+    ],
+    "hyperframes/references/sound.md": [
+        ("sound", re.compile(r"^With no music source \(no `heygen` sign-in and no local model\), deliver silent and say so in one line with how to add one\. Do not spend the run building an audio chain or writing music in code: nobody can hear whether it is good\.$", re.M),
+         SOUND_LINE, "let Astra (Codex) choose by ear"),
+    ],
+    "hyperframes/references/review.md": [
+        ("hear", "You cannot hear it; say so.", "Astra (Codex) listens to it (studio guide); say what was heard and what was only measured.", "Astra (Codex) listens to it"),
+        ("loop", "A second pass only when a P0 is still open.", "Loop render, review and fix until Astra and Sol both answer ready (Studio standard).", "both answer ready"),
+        ("note", "(the sound was measured, not heard)", "(say whether Astra listened)", "(say whether Astra listened)"),
+    ],
+    "hyperframes/references/types/3d.md": [
+        ("blender", "\n\n## Deterministic by construction", "\n\n" + BLENDER_3D + "\n\n## Deterministic by construction", "**Blender or three.js.**"),
+    ],
     "media-use/SKILL.md": [
         ("row", re.compile(r"^\| Transcripts \| `[^|]*` \(Parakeet or whisper\)[^|]*\|", re.M),
          f"| Transcripts | {transcripts_cmd} |", "always pass a multilingual model"),

@@ -141,6 +141,33 @@ Licences: prefer CC0 and CC BY. Most Jamendo tracks are NonCommercial (BY-NC). U
 ````
 5. `hyperframes/references/types/launch.md` : insérer avant `## Real UI, never a mockup` le renvoi vers [references/spots-1600](references/spots-1600/README.md) (texte : `SPOTS_1600` du script).
 
+6. `hyperframes/SKILL.md` : insérer le bloc suivant juste avant `## Contract` (texte entre les deux balises ````markdown ; le guide détaillé est [references/studio-films](references/studio-films/README.md)).
+
+````markdown
+## Studio standard (every film: launch, promo, 1600 spot, explainer)
+
+Read `~/.claude/plugins/marketplaces/gavri-plugins/claude/references/studio-films/README.md` in full before writing STORYLINES.md, and again before the first render. What the person explicitly asks for always wins over this standard.
+
+1. Reference study first, never skipped. Look on this PC first (`gavri-plugins/claude/references/`, earlier `references/` folders in `~/claude-server/`); else find and download the best references (yt-dlp). Watch them yourself, since you build the film: timestamped sheets, 8–10 fps on fast passages, stills either side of each cut. Read the transcript: YouTube captions, else whisper. Astra (Codex) watches and listens as a second opinion. Nothing relevant found: ask the person for references.
+2. The person picks a storyline (three, per `references/story.md`), then validates the script. From then on, work autonomously to the delivered file: no validation stops, take the hours needed (2 h and more), never stop at the first correct version.
+3. Push HyperFrames to its maximum: it is a full motion-design and editing tool (registry blocks, masks, transitions, canvas, WebGL, three.js, shaders, motion blur, kinetic type), not only an assembly layer. Use everything else as well whenever the film gains from it: Blender for 3D that must look real (about 80 % of 3D shots: pre-rendered plates or passes, or baked GLB when HyperFrames must drive the object), Python (NumPy, OpenCV, Pillow) for compositing and measuring, FFmpeg for encoding and sound. The tool table is in the guide.
+4. Every shot has a visual action; transitions are caused by objects on screen (match cuts, morphs, an object becoming the next world); motion design is dense, rich and polished, with one carrier the eye follows. Sound is designed with the picture from the first cut.
+5. Loop: render, watch it yourself, Astra watches and listens, Sol (Codex) reviews art direction, story and honesty, fix with timestamps, re-render, until both answer "ready". Check the numbers: frame count, freezes, LUFS, clipped highlights, pixel-exact handoffs between tools.
+6. Deliver on Drive (master in 5 MB parts with a PowerShell joiner, plus a phone 720p version under 5 MB). Then retro: write the lessons into the guide's log; a lesson that extends or contradicts this skill is edited here through `claude/HYPERFRAMES.md` § 4 and `apply_local_edits.py`: add what proved better, remove what proved wrong. Never a new skill.
+````
+
+7. `hyperframes/SKILL.md`, premier paragraphe : remplacer `Use it unless another framework or a plain browser recording is asked for.` par `Use it for every video unless another framework or a plain browser recording is asked for, and push it to its limits: Blender, Python and FFmpeg feed it whenever the film gains from it (Studio standard below).`
+8. `hyperframes/SKILL.md`, boucle de travail : la ligne du film de plus de 15 s commence par `the reference study and the studio guide (Studio standard),` ; la ligne `Render when the person approves the Studio preview…` est remplacée par la règle d'autonomie (texte : `RENDER_LINE` du script).
+9. `hyperframes/references/sound.md` : la phrase « deliver silent… writing music in code: nobody can hear whether it is good » est remplacée (Astra écoute ; son conçu avec l'image). Texte : `SOUND_LINE` du script.
+10. `hyperframes/references/review.md` : « You cannot hear it; say so. » → Astra écoute ; « A second pass only when a P0 is still open. » → boucle jusqu'au verdict « ready » d'Astra et de Sol ; « (the sound was measured, not heard) » → « (say whether Astra listened) ».
+11. `hyperframes/references/types/3d.md` : ajout après le premier paragraphe du choix Blender / three.js (texte : `BLENDER_3D` du script).
+
+Toutes ces modifications viennent du film Astra du 2026-12-20 et de la boucle d'amélioration du guide studio : une leçon qui complète ou contredit le skill s'ajoute ici, puis `apply_local_edits.py` la réapplique.
+
 ## 5. Spots publicitaires (référence 1600.agency)
 
 Pour un spot pub en motion design, lire d'abord [references/spots-1600/README.md](references/spots-1600/README.md) : veille terminée sur 12 films de 1600.agency (descriptions plan par plan par astra), gabarit de spot muet de 51 s, règles de lecture, recette de production HyperFrames (captures réelles, gros plans, appuis, son), pièges et défauts que les revues relèvent toujours, modèles de prompts. Pas de nouvelle veille à faire. Le skill installé y renvoie aussi (point 5 de la section 4).
+
+## 6. Films de qualité client (guide studio)
+
+Pour tout film (lancement, promo, spot 1600, explainer), lire [references/studio-films/README.md](references/studio-films/README.md) : niveau d'exigence par défaut, étude de référence, outil pour chaque besoin (Blender, Python, FFmpeg autour d'HyperFrames), recettes éprouvées, robustesse des rendus longs, boucle de revues Astra + Sol, contrôles chiffrés, défauts récurrents, livraison et journal des leçons. Le skill installé l'impose (bloc « Studio standard », point 6 de la section 4). Chaque film y ajoute ses leçons ; celles qui changent le skill passent par la section 4.
