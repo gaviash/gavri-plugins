@@ -62,7 +62,7 @@ The log is a working artifact, not committed: `decisions.tsv` in the work dir, o
 
 ### 1. Audit the log against the transcript
 
-Skip when there is no log. Check the log told the truth. Read the session file of the work under `~/.codex/sessions/` (`rollout-*.jsonl`). Find it by content, not by date, since other sessions may run at the same time: the file holding a distinctive line of the user's first message for that work. Use that same file for the facts. When none or several match, ask the user. Don't read other sessions. Walk this run's rows against what actually happened. Each stretch of them begins at one of this run's `start` rows, or at the first row if this run created the log, and ends at the next `start` row of another run:
+Skip when there is no log. Check the log told the truth. Read the session file of the work under `~/.codex/sessions/` (`rollout-*.jsonl`). Find it by content, not by date, since other sessions may run at the same time: the file holding a distinctive line of the user's first message for that work. Use that same file for the storyboard. When none or several match, ask the user. Don't read other sessions. Walk this run's rows against what actually happened. Each stretch of them begins at one of this run's `start` rows, or at the first row if this run created the log, and ends at the next `start` row of another run:
 
 - Check that every row maps to a real decision or action.
 - Check that each row's evidence resolves and shows what the row claims.
@@ -79,14 +79,14 @@ Reuse the Claude reviews the run already made; the report never needs a review o
 - Choices that look risky in hindsight (premature, scope-creeping, papering over a symptom).
 - Gaps the user would miss on a casual skim.
 
-### 3. Write the facts
+### 3. Write the storyboard
 
-You did the work, so you write `report/facts.md` from what you know, in the shape given in [`references/report-brief.md`](references/report-brief.md). Facts only, at most about 80 lines: no HTML, no styling. When the work happened in an earlier session, rebuild them from the log, the plan, `git log --stat` and that session's transcript.
+You did the work, so you decide what the deck says: write `report/storyboard.md`, slide by slide, in the shape given in [`references/report-brief.md`](references/report-brief.md). You choose each slide's message, its diagram and its few words; you check every claim yourself, so a claim you cannot back goes on the limits slide. When the work happened in an earlier session, or your context was summarized since, rebuild what happened from the log, the plan, `git log --stat` and that session's transcript before you write.
 
-### 4. Build the deck
+### 4. Draw the deck
 
-Build `report/deck.html` from the facts, following the deck rules in [`references/report-brief.md`](references/report-brief.md). When subagents are available, give that brief to one on a smaller model, so the main session spends no context on HTML.
+Draw `report/deck.html` from the storyboard, following the deck brief in [`references/report-brief.md`](references/report-brief.md), and add nothing to it. When subagents are available, give that brief to one on a smaller model, so the main session spends no context on HTML.
 
 ### 5. Hand off
 
-Give the user the deck's path in one line, opened in the browser, then the "Attention" list: `reviewed by <model>` on its own line (`no cross-model review` when none ran), then each flag and each claim the subagent found unproven. "No flags" is a valid value. Log a `report` row with the deck's path as evidence. Each report is a new deck; change an earlier one only when the user asks.
+Give the user the deck's path in one line, opened in the browser, then the "Attention" list: `reviewed by <model>` on its own line (`no cross-model review` when none ran), then each flag and each limit from the storyboard. "No flags" is a valid value. Log a `report` row with the deck's path as evidence. Each report is a new deck; change an earlier one only when the user asks.
