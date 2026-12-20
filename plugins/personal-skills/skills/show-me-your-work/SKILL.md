@@ -75,7 +75,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ### 2. Cross-model review
 
-Reuse the Codex reviews the run already made. When none covers the whole run, ask Codex for one into `report/review.md`: `codex exec -m gpt-6.2-sol -c model_reasoning_effort=high -c service_tier=fast -s read-only --skip-git-repo-check -o <report/review.md> "<prompt>" </dev/null`, with the log, the plan and the git range as file paths in the prompt. It flags, it does not redo:
+Reuse the Codex reviews the run already made; the report never needs a review of its own. Ask for a new one only when a large piece of the work (a plan part, a refactor, new logic) had none; small edits you can check yourself need none. Then ask Codex into `report/review.md`: `codex exec -m gpt-6.2-sol -c model_reasoning_effort=high -c service_tier=fast -s read-only --skip-git-repo-check -o <report/review.md> "<prompt>" </dev/null`, with the log, the plan and the git range as file paths in the prompt. It flags, it does not redo:
 
 - Decisions with weak or absent evidence.
 - Verification steps skipped or claimed without proof.
