@@ -1,0 +1,21 @@
+diff --git a/skills/ponytail/SKILL.md b/skills/ponytail/SKILL.md
+index d64edd3..8834919 100644
+--- a/skills/ponytail/SKILL.md
++++ b/skills/ponytail/SKILL.md
+@@ -43,6 +43,16 @@ Take the first option that fully works:
+ 
+ Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, anything the user asked for.
+ 
++## Deciding what to change
++
++For every change (a review finding from Codex or anyone, a defect found along the way, a new feature), weigh its value against its cost in time, effort and complexity:
++
++1. Costly or complex: only for significant value or an essential need.
++2. Costly niche case: skip it, and name what you skipped and why in one line.
++3. Simple, quick niche case: do it as soon as it adds value.
++
++Decide on your own with this rule unless the user says otherwise. A reviewer's "not mergeable" that rests only on costly niche cases does not block.
++
+ ## Levels
+ 
+ | Level | Behavior |
