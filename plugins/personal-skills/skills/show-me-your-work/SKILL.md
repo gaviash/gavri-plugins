@@ -72,7 +72,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ### 2. Cross-model review
 
-Reuse the Claude reviews the run already made. When none covers the whole run, and the `claude` command is installed, ask Claude Code for a read-only one into `report/review.md`: `claude -p --permission-mode plan "<prompt>" > report/review.md`; without it, skip the review and say so in the Attention list. Give it the log, the plan and the git range as file paths in the prompt. It flags, it does not redo:
+Reuse the Claude reviews the run already made; the report never needs a review of its own. Only when a large piece of the work (a plan part, a refactor, new logic) had none, and the `claude` command is installed, ask Claude Code for a read-only one into `report/review.md`: `claude -p --permission-mode plan "<prompt>" > report/review.md`; without it, skip the review and say so in the Attention list. Give it the log, the plan and the git range as file paths in the prompt. It flags, it does not redo:
 
 - Decisions with weak or absent evidence.
 - Verification steps skipped or claimed without proof.
