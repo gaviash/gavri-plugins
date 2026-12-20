@@ -82,7 +82,7 @@
     }
   },
   "removed": {
-    "apify": "removed on 2026-12-16 at the user's request, with apify-cli and this Codex copy (claude/inventory.json, removed); still in config/inventory.json until the next export: never install",
+    "apify": "deleted everywhere on 2026-12-20 at the user's request (Codex config, plugin cache, vendor copy, apify-cli): never install",
     "frontend": "removed on 2026-12-16: impeccable and frontend-design cover it (claude/inventory.json, removed); still in config/inventory.json until the next export: never install"
   }
 }

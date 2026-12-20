@@ -11,7 +11,6 @@ Une ligne par ensemble installé. Les sous-skills d’un même outil et ses copi
 | **REA — Reverse Engineer Anything** | Reverse engineering ; skill et déclaration du serveur MCP REA. | [Fichiers](plugins/personal-skills/skills/reverse-engineer-anything/SKILL.md) |
 | **Watch / Claude Video** | Analyse de vidéos à partir des images et de la transcription. | [Fichiers](vendor/plugins/claude-video/watch/0.3.2) |
 | **Ponytail** | Développement minimal, revue de code, audit et suivi de la dette. | [Fichiers](vendor/plugins/ponytail/ponytail/5.3.2) |
-| **Apify** | Scraping, développement d’Actors et intégration du SDK. | [Fichiers](vendor/plugins/apify-plugins/apify/1.1.0) |
 
 ## Autres outils
 

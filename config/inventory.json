@@ -153,15 +153,6 @@
   ],
   "plugins": [
     {
-      "marketplace": "apify-plugins",
-      "name": "apify",
-      "versions": [
-        "1.1.0"
-      ],
-      "enabled": true,
-      "path": "vendor/plugins/apify-plugins/apify"
-    },
-    {
       "marketplace": "claude-video",
       "name": "watch",
       "versions": [
@@ -206,10 +197,6 @@
     "claude-video": {
       "source_type": "git",
       "source": "https://github.com/bradautomates/claude-video.git"
-    },
-    "apify-plugins": {
-      "source_type": "git",
-      "source": "https://github.com/apify/apify-codex-plugin.git"
     }
   },
   "system_skills": [],

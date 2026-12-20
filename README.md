@@ -17,7 +17,7 @@ Le setup se découpe en **bases**, décrites dans [config/bases.json](config/bas
 
 1. Installer les skills **comme dossiers** : pour chaque skill retenu, copier son `path` vers `~/<restore_to>` (voir [config/inventory.json](config/inventory.json)). Ne pas installer le plugin « Gavri — Skills personnels » : il contient toutes les bases à la fois. Humanizer s'installe comme plugin s'il est choisi.
 2. Installer les plugins retenus depuis leur catalogue, puis les activer.
-3. Dans `config/portable/config.toml`, ne reprendre que les plugins des bases choisies, les catalogues (marketplaces) de ces plugins, et le MCP REA seulement avec l'option reverse-engineer-anything : la copie entière réactiverait Watch, Apify et REA.
+3. Dans `config/portable/config.toml`, ne reprendre que les plugins des bases choisies, les catalogues (marketplaces) de ces plugins, et le MCP REA seulement avec l'option reverse-engineer-anything : la copie entière réactiverait Watch et REA.
 4. Ne jamais installer les entrées de `removed` (Apify, frontend), retirées le 16 décembre 2026.
 
 | Base | Pour quoi | Cœur | Options |
@@ -81,7 +81,7 @@ Une archive `humanizer.zip` est créée comme artefact du workflow de vérificat
 
 ## Sauvegarde de la configuration personnelle
 
-Export du 18 octobre 2026 : **27 skills personnels** et **5 plugins supplémentaires sauvegardés** : Apify, Watch, Ponytail, GitHub et Mermaid Chart. Humanizer est dans son plugin dédié ; les 26 autres skills sont dans **Gavri — Skills personnels**. Les composants intégrés à Codex et Base44 sont exclus du dépôt et des prochains exports.
+Export du 18 octobre 2026 : **27 skills personnels** et **4 plugins supplémentaires sauvegardés** : Watch, Ponytail, GitHub et Mermaid Chart (Apify supprimé le 20 décembre 2026). Humanizer est dans son plugin dédié ; les 26 autres skills sont dans **Gavri — Skills personnels**. Les composants intégrés à Codex et Base44 sont exclus du dépôt et des prochains exports.
 
 | Chemin | Contenu |
 | --- | --- |
