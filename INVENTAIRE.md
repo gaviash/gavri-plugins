@@ -16,6 +16,7 @@ Une ligne par ensemble installé. Les sous-skills d’un même outil et ses copi
 
 | Ensemble | À quoi il sert | Référence |
 | --- | --- | --- |
+| **Blender Agent Skills** (option) | 28 skills Blender sans fenêtre d’EL4CTEO : export glTF vérifié, LOD, retopo/UV, baking, rig, contrôle qualité. Manuels : `/blender-core`. | [Source](https://github.com/EL4CTEO/blender-skills) · [installeur](scripts/install_blender_agent_skills.py) |
 | **Find Skills** | Recherche de skills à installer. | [Fichiers](plugins/personal-skills/skills/find-skills/SKILL.md) |
 | **GitHub** | Accès aux dépôts, issues et pull requests. | [Fichiers](vendor/plugins/openai-curated-remote/github/0.1.12-5f7cd798dc99) |
 | **Mermaid Chart** | Création, validation et affichage de diagrammes Mermaid. | [Fichiers](vendor/plugins/openai-curated-remote/app-696609ce0304819185fafa6a660e0f1e/2.0.0) |
