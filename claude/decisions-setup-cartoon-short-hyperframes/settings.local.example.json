@@ -12,12 +12,12 @@
       "Bash(nvidia-smi -L)",
       "Bash(brew uses *)",
       "Read(//home/linuxbrew/.linuxbrew/opt/**)",
-      "Bash(node ~/.claude/plugins/cache/hyperframes/hyperframes/0.9.99/skills/hyperframes/scripts/plugin-cli.mjs auth login --help)",
+      "Bash(node ~/.claude/plugins/cache/hyperframes/hyperframes/0.10.56/hyperframes/scripts/plugin-cli.mjs auth login --help)",
       "Bash(lscpu)",
       "Bash(lspci)",
       "Read(//dev/dri/**)",
       "Bash(vainfo)",
-      "Bash(node ~/.claude/plugins/cache/hyperframes/hyperframes/0.9.99/skills/hyperframes/scripts/plugin-cli.mjs render --help)",
+      "Bash(node ~/.claude/plugins/cache/hyperframes/hyperframes/0.10.56/hyperframes/scripts/plugin-cli.mjs render --help)",
       "Bash(~/.local/share/hyperframes/venv/bin/python -I -c ' *)",
       "Bash(/home/gavriel/.local/share/hyperframes/python-4threads -c \"import torch;print\\('threads torch:',torch.get_num_threads\\(\\)\\)\")"
     ]

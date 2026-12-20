@@ -1,6 +1,6 @@
 # HyperFrames : installation, transcription, sons gratuits et spots pub
 
-Ce guide complète [INSTALL.md](INSTALL.md) pour le plugin `hyperframes@hyperframes` (version 0.9.99, mise à jour le 26 novembre 2026).
+Ce guide complète [INSTALL.md](INSTALL.md) pour le plugin `hyperframes@hyperframes` (version 0.10.56, mise à jour le 20 décembre 2026).
 
 Pour la création de vidéos, des instructions supplémentaires sont dans [decisions-setup-cartoon-short-hyperframes/](decisions-setup-cartoon-short-hyperframes/README.md) : `PRODUCER_LOW_MEMORY_MODE=false`, Python HyperFrames (`HYPERFRAMES_PYTHON`) et règles de son. Les modifications de la section 4 (sources audio de Gavri dans `media-use`, modèle multilingue `small`) y sont obligatoires.
 
@@ -8,7 +8,7 @@ Pour la création de vidéos, des instructions supplémentaires sont dans [decis
 
 ```bash
 winget install Gyan.FFmpeg          # Node >= 22 et Chrome sont aussi requis
-claude plugin marketplace add "heygen-com/hyperframes#v0.9.99"
+claude plugin marketplace add "heygen-com/hyperframes#v0.10.56"
 claude plugin install hyperframes@hyperframes --scope user
 ```
 
@@ -111,12 +111,12 @@ Le catalogue HeyGen et MusicGen ne servent que sur demande.
 
 ## 4. Modifications locales des skills du plugin
 
-Le plugin est installé tel quel depuis HeyGen. Les modifications ci-dessous sont faites à la main dans `~/.claude/plugins/cache/hyperframes/hyperframes/<version>/skills/` et **disparaissent à chaque mise à jour du plugin**. Les réappliquer après chaque changement de version.
+Le plugin est installé tel quel depuis HeyGen. Les modifications ci-dessous sont faites à la main dans `~/.claude/plugins/cache/hyperframes/hyperframes/<version>/` (les skills sont à la racine du plugin depuis la 0.10 ; dans `skills/` avant) et **disparaissent à chaque mise à jour du plugin**. Les réappliquer après chaque changement de version.
 
 En cas de conflit avec une nouvelle version, ces modifications l'emportent : on les garde, et on prend la nouvelle version pour tout le reste. Le script [apply_local_edits.py](decisions-setup-cartoon-short-hyperframes/hyperframes/apply_local_edits.py) les réapplique à partir de cette section, sans rien dupliquer s'il est relancé. Il s'arrête si un point d'ancrage a disparu : adapter alors cette section à la nouvelle version. Le passer aussi sur les copies autonomes de `~/.claude/skills/` si elles existent :
 
 ```bash
-python3 claude/decisions-setup-cartoon-short-hyperframes/hyperframes/apply_local_edits.py ~/.claude/plugins/cache/hyperframes/hyperframes/<version>/skills ~/.claude/skills
+python3 claude/decisions-setup-cartoon-short-hyperframes/hyperframes/apply_local_edits.py ~/.claude/plugins/cache/hyperframes/hyperframes/<version> plugins/personal-skills/skills
 ```
 
 1. `media-use/SKILL.md`, ligne `| Transcripts |` du tableau : remplacer la commande par
@@ -159,7 +159,7 @@ Read `~/.claude/plugins/marketplaces/gavri-plugins/claude/references/studio-film
 7. `hyperframes/SKILL.md`, premier paragraphe : remplacer `Use it unless another framework or a plain browser recording is asked for.` par `Use it for every video unless another framework or a plain browser recording is asked for, and push it to its limits: Blender, Python and FFmpeg feed it whenever the film gains from it (Studio standard below).`
 8. `hyperframes/SKILL.md`, boucle de travail : la ligne du film de plus de 15 s commence par `the reference study and the studio guide (Studio standard),` ; la ligne `Render when the person approves the Studio preview…` est remplacée par la règle d'autonomie (texte : `RENDER_LINE` du script).
 9. `hyperframes/references/sound.md` : la phrase « deliver silent… writing music in code: nobody can hear whether it is good » est remplacée (Astra écoute ; son conçu avec l'image). Texte : `SOUND_LINE` du script.
-10. `hyperframes/references/review.md` : « You cannot hear it; say so. » → Astra écoute ; « A second pass only when a P0 is still open. » → boucle jusqu'au verdict « ready » d'Astra et de Sol ; « (the sound was measured, not heard) » → « (say whether Astra listened) ».
+10. `hyperframes/references/review.md` : « Say that you measured the audio without hearing it. » → dire si Astra a écouté ; « A second pass only when a P0 is still open. » → boucle jusqu'au verdict « ready » d'Astra et de Sol ; la note de livraison (« mark the audio as unmeasured… ») précise si Astra a écouté.
 11. `hyperframes/references/types/3d.md` : ajout après le premier paragraphe du choix Blender / three.js (texte : `BLENDER_3D` du script).
 
 Toutes ces modifications viennent du film Astra du 2026-12-20 et de la boucle d'amélioration du guide studio : une leçon qui complète ou contredit le skill s'ajoute ici, puis `apply_local_edits.py` la réapplique.

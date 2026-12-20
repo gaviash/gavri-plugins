@@ -2,7 +2,7 @@
 """Réapplique les modifications manuelles de HYPERFRAMES.md (section 4) aux skills HyperFrames.
 
 Usage : python3 apply_local_edits.py <dossier skills> [<dossier skills> ...]
-Exemple : python3 apply_local_edits.py ~/.claude/plugins/cache/hyperframes/hyperframes/0.9.99/skills ~/.claude/skills
+Exemple : python3 apply_local_edits.py ~/.claude/plugins/cache/hyperframes/hyperframes/0.10.56 plugins/personal-skills/skills
 Le texte vient de ../../HYPERFRAMES.md ; relancer le script ne duplique rien.
 """
 import re
@@ -87,9 +87,11 @@ EDITS = {
          SOUND_LINE, "let Astra (Codex) choose by ear"),
     ],
     "hyperframes/references/review.md": [
-        ("hear", "You cannot hear it; say so.", "Astra (Codex) listens to it (studio guide); say what was heard and what was only measured.", "Astra (Codex) listens to it"),
+        ("hear", "Say that you measured the audio without hearing it.",
+         "Say whether Astra (Codex) listened to it (studio guide) or the audio was only measured.", "Say whether Astra (Codex) listened"),
         ("loop", "A second pass only when a P0 is still open.", "Loop render, review and fix until Astra and Sol both answer ready (Studio standard).", "both answer ready"),
-        ("note", "(the sound was measured, not heard)", "(say whether Astra listened)", "(say whether Astra listened)"),
+        ("note", "(mark the audio as unmeasured until you have a render)",
+         "(mark the audio as unmeasured until you have a render; say whether Astra listened)", "say whether Astra listened"),
     ],
     "hyperframes/references/types/3d.md": [
         ("blender", "\n\n## Deterministic by construction", "\n\n" + BLENDER_3D + "\n\n## Deterministic by construction", "**Blender or three.js.**"),

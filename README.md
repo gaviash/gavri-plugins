@@ -27,7 +27,7 @@ La version **1.5.1** ajoute un [guide de mise en scène](plugins/personal-skills
 | Plugin | Usage | Source |
 | --- | --- | --- |
 | [Humanizer](plugins/humanizer/skills/humanizer/SKILL.md) | Réécrire un texte naturellement en conservant son sens et ses faits | [blader/humanizer](https://github.com/blader/humanizer), licence MIT |
-| [Skills personnels](plugins/personal-skills/skills) | PDF, Playwright, vidéo, HyperFrames et reverse engineering | Copie des 14 autres skills personnels conservés (skills HyperFrames de la version 0.9.99, avec les modifications manuelles), avec leurs ressources locales |
+| [Skills personnels](plugins/personal-skills/skills) | PDF, Playwright, vidéo, HyperFrames et reverse engineering | Copie des 14 autres skills personnels conservés (skills HyperFrames de la version 0.10.56, avec les modifications manuelles), avec leurs ressources locales |
 
 ## Installer depuis ce lien
 
