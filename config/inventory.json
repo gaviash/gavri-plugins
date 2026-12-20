@@ -134,6 +134,21 @@
       "name": "playwright",
       "restore_to": ".codex/skills/playwright",
       "path": "plugins/personal-skills/skills/playwright"
+    },
+    {
+      "name": "statechart",
+      "restore_to": ".agents/skills/statechart",
+      "path": "plugins/personal-skills/skills/statechart"
+    },
+    {
+      "name": "correct",
+      "restore_to": ".agents/skills/correct",
+      "path": "plugins/personal-skills/skills/correct"
+    },
+    {
+      "name": "show-me-your-work",
+      "restore_to": ".agents/skills/show-me-your-work",
+      "path": "plugins/personal-skills/skills/show-me-your-work"
     }
   ],
   "plugins": [

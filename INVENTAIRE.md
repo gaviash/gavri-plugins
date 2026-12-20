@@ -17,12 +17,15 @@ Une ligne par ensemble installé. Les sous-skills d’un même outil et ses copi
 
 | Ensemble | À quoi il sert | Référence |
 | --- | --- | --- |
+| **correct** | Skill personnel sauvegardé. | [Fichiers](plugins/personal-skills/skills/correct/SKILL.md) |
 | **Find Skills** | Recherche de skills à installer. | [Fichiers](plugins/personal-skills/skills/find-skills/SKILL.md) |
 | **Frontend** | Conventions et bonnes pratiques de développement d’interfaces. | [Fichiers](plugins/personal-skills/skills/frontend/SKILL.md) |
 | **GitHub** | Accès aux dépôts, issues et pull requests. | [Fichiers](vendor/plugins/openai-curated-remote/github/0.1.12-5f7cd798dc99) |
 | **Mermaid Chart** | Création, validation et affichage de diagrammes Mermaid. | [Fichiers](vendor/plugins/openai-curated-remote/app-696609ce0304819185fafa6a660e0f1e/2.0.0) |
 | **PDF** | Lecture, création, rendu et vérification de PDF. | [Fichiers](plugins/personal-skills/skills/pdf/SKILL.md) |
 | **Playwright** | Automatisation du navigateur depuis le terminal. | [Fichiers](plugins/personal-skills/skills/playwright/SKILL.md) |
+| **show-me-your-work** | Skill personnel sauvegardé. | [Fichiers](plugins/personal-skills/skills/show-me-your-work/SKILL.md) |
+| **statechart** | Skill personnel sauvegardé. | [Fichiers](plugins/personal-skills/skills/statechart/SKILL.md) |
 
 HyperFrames comprend tous ses workflows vidéo et ses modules techniques. REA regroupe le skill et le MCP. Watch et Ponytail incluent leurs propres sous-skills. Le détail de chaque fichier et les versions restent dans l’[inventaire technique](config/inventory.json).
 

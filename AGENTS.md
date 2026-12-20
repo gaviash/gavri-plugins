@@ -3,6 +3,7 @@
 Ce dépôt privé est la source de distribution des plugins personnels de Gavri.
 
 - Un plugin par dossier `plugins/<nom>`, déclaré dans `.agents/plugins/marketplace.json`.
+- Les bases (`commun`, `code`, `video`) sont dans `config/bases.json`, tenu à la main : l'export ne l'écrit pas. Chaque skill et chaque plugin de l'inventaire figure dans une seule base (`tests/test_bases.py`). Après un ajout ou un retrait, le placer dans sa base, et reporter tout changement de base sur la branche `claude`.
 - Conserver les licences et l'origine des contenus tiers. Humanizer vient de `blader/humanizer`.
 - Ne pas importer de secrets, de configuration de connexion, d'historique ou de données de sessions Codex. Les fichiers des packages de plugins sont sauvegardés dans `vendor/`, sans dépendances installées ni métadonnées d'installation.
 - Pour Humanizer, lancer `python scripts/sync_humanizer.py`, examiner le diff et lancer `python -m unittest discover -s tests`.

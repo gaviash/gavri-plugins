@@ -1,0 +1,5 @@
+interface:
+  display_name: "Show me your work"
+  short_description: "Decision log before a plan, visual slide report after"
+policy:
+  allow_implicit_invocation: false

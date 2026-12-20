@@ -1,0 +1,88 @@
+{
+  "how_to_use": "Ask the user which base(s) to install; several may be chosen. Always install commun's core, then the core of each chosen base, then offer the optional entries of commun and of the chosen bases one by one and install only what they pick. Install skills as folders: copy each chosen skill's path to ~/<restore_to> (config/inventory.json); do not install the whole personal-skills plugin, which holds every base. Install chosen plugins from their catalogs. Never install anything in removed. The Claude Code side uses the same bases: claude/inventory.json on the claude branch.",
+  "how_to_add": "Add a key under bases (short id, label, purpose) with its core and optional lists, mirror it in claude/inventory.json and claude/INSTALL.md on the claude branch, then run python -m unittest discover -s tests. A skill or plugin belongs to exactly one base; one every base needs goes in commun. Edit this file by hand: export_config.py does not write it.",
+  "bases": {
+    "commun": {
+      "label": "Socle commun",
+      "always": true,
+      "purpose": "tools every setup uses, whatever the work",
+      "core": {
+        "skills": [
+          "find-skills"
+        ],
+        "plugins": []
+      },
+      "optional": {
+        "skills": [
+          "humanizer",
+          "pdf"
+        ],
+        "plugins": [
+          "app-696609ce0304819185fafa6a660e0f1e"
+        ]
+      }
+    },
+    "code": {
+      "label": "Base code",
+      "purpose": "software development: method, browser automation, verification (Lauren Tan's pstack: statechart, correct, show-me-your-work)",
+      "core": {
+        "skills": [
+          "playwright",
+          "statechart",
+          "correct",
+          "show-me-your-work"
+        ],
+        "plugins": [
+          "ponytail",
+          "github"
+        ]
+      },
+      "optional": {
+        "skills": [
+          "reverse-engineer-anything",
+          "figma"
+        ],
+        "plugins": []
+      }
+    },
+    "video": {
+      "label": "Base montage vidéo",
+      "purpose": "video creation and editing with HyperFrames and its workflows, and video analysis",
+      "core": {
+        "skills": [
+          "hyperframes",
+          "hyperframes-animation",
+          "hyperframes-audio",
+          "hyperframes-cli",
+          "hyperframes-core",
+          "hyperframes-creative",
+          "hyperframes-keyframes",
+          "hyperframes-registry",
+          "hyperframes-studio",
+          "media-use",
+          "remotion-to-hyperframes",
+          "embedded-captions",
+          "faceless-explainer",
+          "general-video",
+          "motion-graphics",
+          "music-to-video",
+          "pr-to-video",
+          "product-launch-video",
+          "slideshow",
+          "talking-head-recut"
+        ],
+        "plugins": [
+          "watch"
+        ]
+      },
+      "optional": {
+        "skills": [],
+        "plugins": []
+      }
+    }
+  },
+  "removed": {
+    "apify": "removed on 2026-12-16 at the user's request, with apify-cli and this Codex copy (claude/inventory.json, removed); still in config/inventory.json until the next export: never install",
+    "frontend": "removed on 2026-12-16: impeccable and frontend-design cover it (claude/inventory.json, removed); still in config/inventory.json until the next export: never install"
+  }
+}
