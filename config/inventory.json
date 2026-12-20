@@ -144,6 +144,16 @@
       "name": "show-me-your-work",
       "restore_to": ".agents/skills/show-me-your-work",
       "path": "plugins/personal-skills/skills/show-me-your-work"
+    },
+    {
+      "name": "reverse-any-video",
+      "restore_to": ".agents/skills/reverse-any-video",
+      "path": "plugins/personal-skills/skills/reverse-any-video"
+    },
+    {
+      "name": "style-sampling",
+      "restore_to": ".agents/skills/style-sampling",
+      "path": "plugins/personal-skills/skills/style-sampling"
     }
   ],
   "plugins": [

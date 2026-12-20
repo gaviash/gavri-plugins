@@ -96,6 +96,8 @@ def inventory_bundles(root, inventory):
         key = sources.get(origins.get(name, {}).get("source"), name)
         if name == "reverse-engineer-anything":
             key = "rea"
+        if name in ("reverse-any-video", "style-sampling"):
+            key = "hyperframes"  # HyperFrames skills since 0.9.99, copied from the claude branch
         target = f"{skill['path']}/SKILL.md"
         bundles.setdefault(key, (name, "Skill personnel sauvegardé.", target))
         if name == key:

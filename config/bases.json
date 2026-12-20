@@ -58,6 +58,8 @@
           "hyperframes-keyframes",
           "hyperframes-registry",
           "hyperframes-studio",
+          "reverse-any-video",
+          "style-sampling",
           "media-use",
           "remotion-to-hyperframes",
           "embedded-captions",

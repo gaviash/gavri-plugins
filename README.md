@@ -9,7 +9,7 @@ Catalogue privé de plugins réutilisables dans ChatGPT et Codex.
 | Plugin | Usage | Source |
 | --- | --- | --- |
 | [Humanizer](plugins/humanizer/skills/humanizer/SKILL.md) | Réécrire un texte naturellement en conservant son sens et ses faits | [blader/humanizer](https://github.com/blader/humanizer), licence MIT |
-| [Skills personnels](plugins/personal-skills/skills) | PDF, Playwright, vérification (pstack), vidéo, HyperFrames et reverse engineering | Copie des 28 autres skills personnels conservés, avec leurs ressources locales |
+| [Skills personnels](plugins/personal-skills/skills) | PDF, Playwright, vérification (pstack), vidéo, HyperFrames et reverse engineering | Copie des 30 autres skills personnels conservés, avec leurs ressources locales |
 
 ## Installer par base
 
@@ -24,7 +24,7 @@ Le setup se découpe en **bases**, décrites dans [config/bases.json](config/bas
 | --- | --- | --- | --- |
 | **commun** | Installé avec n'importe quelle base | find-skills, Humanizer | PDF, Mermaid Chart |
 | **code** | Développement logiciel | playwright, statechart, correct, show-me-your-work ; plugins Ponytail et GitHub | reverse-engineer-anything |
-| **video** (montage vidéo) | Création et montage de vidéos | HyperFrames et ses workflows (20 skills) ; plugin Watch | aucune pour l'instant |
+| **video** (montage vidéo) | Création et montage de vidéos | HyperFrames et ses workflows (22 skills, dont reverse-any-video et style-sampling) ; plugin Watch | aucune pour l'instant |
 
 `statechart`, `correct` et `show-me-your-work` viennent de [pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan, MIT), modifiés et figés : ne pas les mettre à jour depuis pstack. `show-me-your-work` est manuel (`$show-me-your-work`) : tapé avant un gros plan, il démarre un journal de décisions ; tapé après, il produit `report/deck.html`, un diaporama de ce qui a été fait. `statechart` trouve TLC par la variable d'environnement `TLA2TOOLS`, qui pointe vers `tla2tools.jar` 1.7.4 (SHA-256 `936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88`), avec un JDK ; sans elle, son premier lancement installe TLC et Java avec `mise` (accès réseau).
 
