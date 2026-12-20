@@ -8,13 +8,13 @@
       "purpose": "tools every setup uses, whatever the work",
       "core": {
         "skills": [
-          "find-skills"
+          "find-skills",
+          "humanizer"
         ],
         "plugins": []
       },
       "optional": {
         "skills": [
-          "humanizer",
           "pdf"
         ],
         "plugins": [
@@ -39,8 +39,7 @@
       },
       "optional": {
         "skills": [
-          "reverse-engineer-anything",
-          "figma"
+          "reverse-engineer-anything"
         ],
         "plugins": []
       }
@@ -83,6 +82,7 @@
   },
   "removed": {
     "apify": "deleted everywhere on 2026-12-20 at the user's request (Codex config, plugin cache, vendor copy, apify-cli): never install",
-    "frontend": "removed on 2026-12-16: impeccable and frontend-design cover it (claude/inventory.json, removed); still in config/inventory.json until the next export: never install"
+    "frontend": "deleted everywhere on 2026-12-20 at the user's request (impeccable and frontend-design cover it): never install",
+    "figma": "disabled in Codex on 2026-12-20 at the user's request ([[skills.config]] enabled = false); its folder stays with the HyperFrames copies: never install or enable"
   }
 }

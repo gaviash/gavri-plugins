@@ -9,7 +9,7 @@ Catalogue privé de plugins réutilisables dans ChatGPT et Codex.
 | Plugin | Usage | Source |
 | --- | --- | --- |
 | [Humanizer](plugins/humanizer/skills/humanizer/SKILL.md) | Réécrire un texte naturellement en conservant son sens et ses faits | [blader/humanizer](https://github.com/blader/humanizer), licence MIT |
-| [Skills personnels](plugins/personal-skills/skills) | Frontend, PDF, Playwright, vérification (pstack), vidéo, HyperFrames et reverse engineering | Copie des 29 autres skills personnels conservés, avec leurs ressources locales |
+| [Skills personnels](plugins/personal-skills/skills) | PDF, Playwright, vérification (pstack), vidéo, HyperFrames et reverse engineering | Copie des 28 autres skills personnels conservés, avec leurs ressources locales |
 
 ## Installer par base
 
@@ -18,12 +18,12 @@ Le setup se découpe en **bases**, décrites dans [config/bases.json](config/bas
 1. Installer les skills **comme dossiers** : pour chaque skill retenu, copier son `path` vers `~/<restore_to>` (voir [config/inventory.json](config/inventory.json)). Ne pas installer le plugin « Gavri — Skills personnels » : il contient toutes les bases à la fois. Humanizer s'installe comme plugin s'il est choisi.
 2. Installer les plugins retenus depuis leur catalogue, puis les activer.
 3. Dans `config/portable/config.toml`, ne reprendre que les plugins des bases choisies, les catalogues (marketplaces) de ces plugins, et le MCP REA seulement avec l'option reverse-engineer-anything : la copie entière réactiverait Watch et REA.
-4. Ne jamais installer les entrées de `removed` (Apify, frontend), retirées le 16 décembre 2026.
+4. Ne jamais installer les entrées de `removed` : Apify et frontend, supprimés partout le 20 décembre 2026, et Figma, désactivé dans Codex le même jour.
 
 | Base | Pour quoi | Cœur | Options |
 | --- | --- | --- | --- |
-| **commun** | Installé avec n'importe quelle base | find-skills | Humanizer, PDF, Mermaid Chart |
-| **code** | Développement logiciel | playwright, statechart, correct, show-me-your-work ; plugins Ponytail et GitHub | reverse-engineer-anything, figma |
+| **commun** | Installé avec n'importe quelle base | find-skills, Humanizer | PDF, Mermaid Chart |
+| **code** | Développement logiciel | playwright, statechart, correct, show-me-your-work ; plugins Ponytail et GitHub | reverse-engineer-anything |
 | **video** (montage vidéo) | Création et montage de vidéos | HyperFrames et ses workflows (20 skills) ; plugin Watch | aucune pour l'instant |
 
 `statechart`, `correct` et `show-me-your-work` viennent de [pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan, MIT), modifiés et figés : ne pas les mettre à jour depuis pstack. `show-me-your-work` est manuel (`$show-me-your-work`) : tapé avant un gros plan, il démarre un journal de décisions ; tapé après, il produit `report/deck.html`, un diaporama de ce qui a été fait. `statechart` trouve TLC par la variable d'environnement `TLA2TOOLS`, qui pointe vers `tla2tools.jar` 1.7.4 (SHA-256 `936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88`), avec un JDK ; sans elle, son premier lancement installe TLC et Java avec `mise` (accès réseau).
@@ -98,7 +98,7 @@ Les connexions, clés API, jetons, `auth.json`, fichiers `.env`, conversations, 
 
 ### Restaurer sur une autre installation
 
-Pour installer une base, suivre plutôt [Installer par base](#installer-par-base). La restauration complète ci-dessous reprend toute la configuration de la machine source ; elle aussi exclut les entrées `removed` de [config/bases.json](config/bases.json) (Apify, frontend).
+Pour installer une base, suivre plutôt [Installer par base](#installer-par-base). La restauration complète ci-dessous reprend toute la configuration de la machine source ; elle aussi exclut les entrées `removed` de [config/bases.json](config/bases.json) (Apify, frontend, Figma).
 
 1. Cloner ce dépôt privé avec un accès GitHub autorisé.
 2. Sauvegarder le dossier `.codex` existant avant de remplacer des fichiers.

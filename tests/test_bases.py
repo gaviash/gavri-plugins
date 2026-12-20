@@ -27,7 +27,7 @@ class BasesTests(unittest.TestCase):
         self.assertEqual([k for k, base in data["bases"].items() if base.get("always")], ["commun"])
         for name in ("statechart", "correct", "show-me-your-work"):
             self.assertIn(name, data["bases"]["code"]["core"]["skills"])
-        self.assertLessEqual({"apify", "frontend"}, set(data["removed"]))
+        self.assertLessEqual({"apify", "frontend", "figma"}, set(data["removed"]))
 
 
 if __name__ == "__main__":

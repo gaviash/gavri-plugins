@@ -21,11 +21,6 @@
       "path": "plugins/personal-skills/skills/find-skills"
     },
     {
-      "name": "frontend",
-      "restore_to": ".agents/skills/frontend",
-      "path": "plugins/personal-skills/skills/frontend"
-    },
-    {
       "name": "general-video",
       "restore_to": ".agents/skills/general-video",
       "path": "plugins/personal-skills/skills/general-video"

@@ -77,7 +77,6 @@ BUNDLE_INFO = {
     "rea": ("REA — Reverse Engineer Anything", "Reverse engineering ; skill et déclaration du serveur MCP REA."),
     "watch": ("Watch / Claude Video", "Analyse de vidéos à partir des images et de la transcription."),
     "ponytail": ("Ponytail", "Développement minimal, revue de code, audit et suivi de la dette."),
-    "frontend": ("Frontend", "Conventions et bonnes pratiques de développement d’interfaces."),
     "find-skills": ("Find Skills", "Recherche de skills à installer."),
     "playwright": ("Playwright", "Automatisation du navigateur depuis le terminal."),
     "pdf": ("PDF", "Lecture, création, rendu et vérification de PDF."),
