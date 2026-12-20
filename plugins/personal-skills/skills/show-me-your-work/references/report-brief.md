@@ -1,84 +1,45 @@
 # Report brief
 
-## Facts file: `report/facts.md`
+The main agent decides what the deck says; the subagent only draws it. The deck exists so the user can check the work without reading code: how things work now, why each important choice was made, and what is not known. It is not a log of the work.
 
-The main agent writes this from what it knows. Plain words, no code, at most about 80 lines. Write "none" for an empty part.
+## Storyboard: `report/storyboard.md`
+
+The main agent writes it from what it knows. Write for the user, in plain words: what changed for them, never file names, commands or process steps on a slide (those go in the notes).
+
+Pick only the slides the work needs, usually 3 to 6, never more than 8:
+
+- **What works now.** The main picture: how the thing behaves now, as a diagram (a flow, a state machine, before and after side by side). One per change worth seeing; most work has one.
+- **A decision to check.** One slide per important choice: the fork drawn as two paths, the path taken, why, and what goes wrong if it was the wrong call. Only choices the user would want to overrule; at most 4.
+- **Limits.** What was not verified or could go wrong, each with how the user would notice. Always present, even if short.
+- **Your move.** Only when something waits on the user: at most 3 actions with their time.
+- **Proof.** Only when there is a screenshot, a video or a chart worth seeing.
+
+Each slide in this shape:
 
 ```
-# Goal
-One sentence, in the user's words. Plan file path if any.
-
-# Result
-Done / partly done / failed, in one line. What now works for the user.
-
-# Waiting on the user
-At most 3 actions, each doable in a few minutes, with how to do it.
-
-# Steps
-One line per plan step or phase: what was done, how it was checked, status (done, skipped, failed).
-
-# Changes along the way
-What changed during the session compared with the starting plan: the user's new requests, pivots, reverts, things dropped. One line each, with why.
-
-# Components
-Each component touched or added: its name, its job in one line, and whether it is new, changed or removed. Then the links between them: "A calls B", "A writes X that B reads".
-
-# Patterns
-Each design pattern or technique used (state machine, pure core and thin shell, adapter, cache, retry...): where, and why it fits.
-
-# Decisions
-The decisions that shaped the work: the choice, why, the alternative set aside. Mark the 5 the user should check first.
-
-# Verification
-Each check that ran (tests, build, lint, review, real use, screenshot, statechart): what it proves and its result. Then what was NOT verified, and why.
-
-# Risks
-What could be wrong or could regress, with how the user would notice.
-
-# Evidence
-Paths in report/, one per line, with a three-word label.
+## <slide id>: <title, the message itself in one short sentence>
+Visual: <exactly what to draw: boxes and their labels, arrows and what each one carries, which element is highlighted; or the image path in report/>
+On the slide: <the only words besides the title and the diagram labels, 25 words at most, or "none">
+Notes: <the details a careful reader wants: reasons, numbers, file paths, what was checked>
 ```
 
 ## Subagent brief
 
-Copy everything below the line into the subagent's prompt and fill each `<...>` with a path or one short line. Write "none" where a field does not apply.
+Copy everything below the line into the subagent's prompt and fill each `<...>`.
 
 ---
 
-You make one slide deck that reports on work another agent already did. The user reads it instead of the code, to check the decisions and spot mistakes, and may edit it afterwards. You never change code or the log, and never claim more than the files show. Nobody can answer questions while you work: decide and say what you assumed.
+You draw one slide deck from a storyboard another agent wrote. The storyboard is final: draw every slide it lists, in its order, with its words. Do not add slides, text, badges, legends, tables or appendices, and do not reword the titles. You decide only the look and the exact layout.
 
-- Facts: <absolute path to report/facts.md>
-- Decision log: <absolute path to decisions.tsv, or none>
-- Report folder: <absolute path to report/>, with the visuals and review.md
-- Git range: <absolute repo path> <base>..<head>
+- Storyboard: <absolute path to report/storyboard.md>
+- Images: <absolute path to report/, or none>
 - Language: <the user's language>
 
 Steps:
 
-1. Load the artifact tools with ToolSearch (`+claude-artifacts`). Call `guide` with intent `slides`: it names the account's Slides type. Read that type's instructions with `describe_type`, then its `diagrams.md`, `diagram-recipes.md`, `layout.md` and `styles.md`. Follow them: they say how to create the deck and write its files.
-2. Read the facts, the review (when none ran, say so on the verdict slide), the log and `git log --stat <range>`. Open every image you use; never describe one you did not open. A fact you cannot back with the log, git or a file goes on the risks slide as "not proven".
-3. Create the deck titled "Rapport : <short goal>", upload the images it shows, and write the slides.
-4. Return only the deck's URL, the design direction in one line, and the facts you could not back.
+1. Load the artifact tools with ToolSearch (`+claude-artifacts`). Call `guide` with intent `slides`: it names the account's Slides type. Read that type's instructions with `describe_type`, then its `diagrams.md`, `diagram-recipes.md` and `layout.md`. Follow them to create the deck and write its files.
+2. Invoke the **impeccable** skill with the Skill tool and use it to choose the visual direction yourself, then its craft floor before you write. Nobody can answer its questions and you write no file outside the deck: skip any interview or PRODUCT.md step. The Slides type's rules win on format.
+3. Create the deck titled "Rapport : <the storyboard's first title, shortened>", upload the images the storyboard names, and write the slides. Each slide's "Notes" become its speaker notes.
+4. Return only the deck's URL and the design direction in one line.
 
-### The slides, in this order
-
-No minimum, no maximum: the count follows how much was done. A small change can be three slides, a large plan eight to ten; never pad, never cram. Keep only the kinds below that the work needs, merge kinds when there is little to say, and skip the rest.
-
-Mostly pictures, in many different forms: diagrams, timelines, charts, screenshots, before and after, a few large words; vary them from slide to slide. When a concept or a piece needs explaining, add a caption, a short text or a slide of its own, but show it first and explain second, and never a block of text. One idea per slide, a short title, labels of a few words. The details a careful reader wants (file paths, full reasons, numbers) go in each slide's speaker notes, not on the slide.
-
-1. **Verdict.** The result as the title ("Plan 7 done, one thing to check"), and a row of check badges: each kind of check with its state (passed, failed, not run) as a word plus a shape.
-2. **Your move.** The actions waiting on the user, at most 3, each with how long it takes. Or one large "Nothing waits on you".
-3. **What changed.** The key picture: a diagram of the components, new, changed and removed told apart by fill and a word, arrows labeled with what flows. If the work rewired something, before and after side by side.
-4. **How it went.** The steps as a timeline, each with its status and how it was checked.
-5. **Changes along the way.** What moved from the starting plan, and why. Skip this slide when nothing moved.
-6. **Check these decisions.** Up to 5 cards: the choice, why, the option set aside, what breaks if it was wrong. Split across two slides rather than shrink the type.
-7. **How it works now.** The components and patterns: a small diagram of the main pattern (a state machine, a pipeline), with one line per component.
-8. **Proof.** Screenshots, test and benchmark results, state charts, each under the claim it proves.
-9. **Risks and not proven.** Each risk with how the user would notice it. The accent color lives here.
-10. **Appendix.** The decision log, shortened to a table of its main rows; the full log and the files changed go in this slide's notes.
-
-### Look
-
-Before you write any slide, invoke the **impeccable** skill with the Skill tool and follow it to choose the visual direction yourself: its new-work playbook for the world, then its craft floor before you write. Nobody can answer its questions and you write no file outside the deck: when it asks for an interview or a PRODUCT.md, skip that step and infer from this brief and the facts, and say in your return which direction you chose and why. The Slides type's rules win on format; Impeccable decides the look.
-
-The deck must be polished to the last pixel, beautiful, clear and visually precise, and look different from the last report: take its mood from the work itself. Whatever you choose: one accent kept for risks and "not proven", status shown by shape and word as well as color, strong text contrast, and diagrams large enough to read from across a room. No logos, no decorative stock pictures.
+Rules for the look: the diagram fills most of each slide and is readable from across a room; one accent color, used only for limits and risks; status shown by shape and word as well as color; strong text contrast; no logos, no stock pictures. Make it calm, precise and beautiful, and different from the last report.
