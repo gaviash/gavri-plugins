@@ -8,9 +8,9 @@ Le setup se découpe en **bases**. Avant toute installation, demander à l'utili
 
 | Base | Pour quoi | Cœur, toujours installé avec la base | Options, proposées une par une |
 | --- | --- | --- | --- |
-| **commun** | Installé avec n'importe quelle base | Plugins session-band, cc-plugin-you-should-know, handoff, cache-warm ; skills i-have-adhd (avec son hook) et find-skills | Humanizer, excalidraw-diagram-generator |
+| **commun** | Installé avec n'importe quelle base | Plugins session-band, cc-plugin-you-should-know, handoff, cache-warm ; skills i-have-adhd (avec son hook) et find-skills ; plugin Humanizer | excalidraw-diagram-generator |
 | **code** | Développement logiciel | Plugins superpowers, ponytail, frontend-design ; skills impeccable, playwright (CLI), improve-codebase-architecture (avec codebase-design, domain-modeling et grilling), create-verification-skill, maintain-verification-skill, statechart, correct, show-me-your-work | security-audit, reverse-engineer-anything et le MCP REA (avec Ghidra, le JDK et JADX), vitrine-premium |
-| **video** (montage vidéo) | Création et montage de vidéos | Plugins hyperframes et watch ; skill cartoon-3d-short | blender-agent-skills ; `video_setup` (décisions vidéo de Gavri, demande l'accès à son Drive) |
+| **video** (montage vidéo) | Création et montage de vidéos | Plugins hyperframes et watch | cartoon-3d-short, blender-agent-skills ; `video_setup` (décisions vidéo de Gavri, demande l'accès à son Drive) |
 
 Chaque entrée de [inventory.json](inventory.json) porte `"base"` (`commun`, `code`, `video`) et `"tier"` : `core` pour le cœur, `optional` pour une option.
 
