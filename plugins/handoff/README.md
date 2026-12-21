@@ -17,7 +17,7 @@ claude plugin marketplace add https://github.com/gaviash/gavri-plugins.git#claud
 claude plugin install handoff@gavri-plugins --scope user
 ```
 
-Dépôt privé : la machine doit déjà avoir un accès git à github.com (`gh auth login` puis `gh auth setup-git`).
+Dépôt public : aucun compte GitHub n'est nécessaire.
 
 ## Vérifier
 
