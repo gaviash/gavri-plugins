@@ -15,6 +15,8 @@ class InstagramReelsOptionTests(unittest.TestCase):
         self.assertRegex(sha, r"^[0-9a-f]{40}$")
         self.assertIn(f"checkout {sha}", entry["install"])          # l'installation suit le commit déclaré
         self.assertIn("install.sh --link", entry["install"])
+        self.assertIn("install.ps1\" -Link", entry["install"])           # Windows PowerShell
+        self.assertEqual(entry["install"].count(f"checkout {sha}"), 2)    # les deux shells suivent le même commit
         self.assertIn("uv", {d["name"] for d in inventory["system_dependencies"]})
         for doc in ("claude/INSTALL.md", "INVENTAIRE.md"):
             self.assertIn("instagram-reels", (ROOT / doc).read_text(encoding="utf-8"), doc)
