@@ -1,0 +1,23 @@
+diff --git a/domain-modeling/SKILL.md b/domain-modeling/SKILL.md
+index 310b16e..5a33c10 100644
+--- a/domain-modeling/SKILL.md
++++ b/domain-modeling/SKILL.md
+@@ -1,4 +1,5 @@
+ ---
++disable-model-invocation: true
+ name: domain-modeling
+ description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+ ---
+diff --git a/improve-codebase-architecture/SKILL.md b/improve-codebase-architecture/SKILL.md
+index a639f12..9c17f01 100644
+--- a/improve-codebase-architecture/SKILL.md
++++ b/improve-codebase-architecture/SKILL.md
+@@ -61,7 +61,7 @@ Do NOT propose interfaces yet. After the file is written, ask the user: "Which o
+ 
+ ### 3. Grilling loop
+ 
+-Once the user picks a candidate, call the Skill tool twice, for "grilling" and "domain-modeling". Walk the decision tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
++Once the user picks a candidate, call the Skill tool with "grilling", and read `~/.claude/skills/domain-modeling/SKILL.md` in full with the Read tool (it is manual: the Skill tool cannot load it) and follow it. Walk the decision tree with them: constraints, dependencies, the shape of the deepened module, what sits behind the seam, what tests survive.
+ 
+ Side effects happen inline as decisions crystallize:
+ 
