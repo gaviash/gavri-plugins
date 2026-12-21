@@ -1,6 +1,6 @@
 # Gavri Plugins
 
-Catalogue privé de plugins réutilisables dans ChatGPT et Codex.
+Catalogue public de plugins réutilisables dans ChatGPT et Codex.
 
 **[Voir les ensembles inclus](INVENTAIRE.md)** : HyperFrames, Humanizer, REA, Watch et les autres outils ajoutés, regroupés sans doublons. Les fichiers et versions sont détaillés dans l'[inventaire technique](config/inventory.json). La liste est actualisée à chaque export.
 
@@ -39,14 +39,14 @@ Lien du catalogue : **https://github.com/gaviash/gavri-plugins**
 1. Ouvrir **Admin → Plugins → Add → Import marketplace** avec un compte administrateur.
 2. Entrer `https://github.com/gaviash/gavri-plugins` comme Source.
 3. Laisser Path vide et choisir la branche `main` pour recevoir les mises à jour.
-4. Autoriser l'accès GitHub au dépôt privé, puis importer et installer Humanizer.
+4. Importer puis installer Humanizer. Le dépôt est public : aucun accès GitHub à autoriser.
 5. Dans une nouvelle conversation, sélectionner Humanizer avec `@`, puis donner le texte.
 
 L'import GitHub vérifie quotidiennement les commits du catalogue. Les mises à jour amont proposées par PR doivent d'abord être fusionnées ici. L'import peut aussi être déclenché avec **Sync now**.
 
 ### Codex / ChatGPT de bureau avec accès local
 
-Sur une machine authentifiée à GitHub et disposant de Codex :
+Sur une machine disposant de Codex (dépôt public, aucun compte GitHub requis) :
 
 ```sh
 codex plugin marketplace add https://github.com/gaviash/gavri-plugins.git --ref main
@@ -60,9 +60,9 @@ codex plugin marketplace upgrade gavri-plugins
 
 ### Message à donner à ChatGPT ou Codex
 
-> Voici mon catalogue privé : https://github.com/gaviash/gavri-plugins. Lis son README avec mon accès GitHub et aide-moi à installer Humanizer dans cet environnement. Si tu as accès à un terminal local avec Codex, ajoute ce catalogue puis indique l'étape d'installation restante. Ne confonds pas la lecture du skill pour cette conversation avec une installation persistante.
+> Voici mon catalogue public : https://github.com/gaviash/gavri-plugins. Lis son README et aide-moi à installer Humanizer dans cet environnement. Si tu as accès à un terminal local avec Codex, ajoute ce catalogue puis indique l'étape d'installation restante. Ne confonds pas la lecture du skill pour cette conversation avec une installation persistante.
 
-Coller le lien dans une conversation ne garantit pas une installation. Le dépôt privé doit être autorisé dans la connexion GitHub et l'environnement doit permettre l'import ou l'installation. Sans menu Admin ni client local compatible, utiliser le skill dans la conversation si les fichiers sont accessibles, ou passer par un environnement compatible.
+Coller le lien dans une conversation ne garantit pas une installation. L'environnement doit permettre l'import ou l'installation. Sans menu Admin ni client local compatible, utiliser le skill dans la conversation si les fichiers sont accessibles, ou passer par un environnement compatible.
 
 ## Mises à jour
 
@@ -100,7 +100,7 @@ Les connexions, clés API, jetons, `auth.json`, fichiers `.env`, conversations, 
 
 Pour installer une base, suivre plutôt [Installer par base](#installer-par-base). La restauration complète ci-dessous reprend toute la configuration de la machine source ; elle aussi exclut les entrées `removed` de [config/bases.json](config/bases.json) (Apify, frontend, Figma).
 
-1. Cloner ce dépôt privé avec un accès GitHub autorisé.
+1. Cloner ce dépôt public (aucun compte GitHub requis).
 2. Sauvegarder le dossier `.codex` existant avant de remplacer des fichiers.
 3. Fusionner les préférences de `config/portable/config.toml` dans `~/.codex/config.toml`. Conserver les chemins locaux et les réglages de la nouvelle installation. L'instantané Windows sert de référence pour la machine source ; ses chemins de runtimes et de projets ne se transportent pas tels quels.
 4. Ajouter ce catalogue, puis installer **Humanizer** et **Gavri — Skills personnels**. Si les skills sont installés comme plugins, ne pas les copier aussi dans les dossiers personnels : ils apparaîtraient en double.
