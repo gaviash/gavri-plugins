@@ -38,5 +38,15 @@ class BasesTests(unittest.TestCase):
                 self.assertTrue((ROOT / match.group(1) / "SKILL.md").is_file(), skill["name"])
 
 
+    def test_docs_list_every_entry(self):
+        inventory = json.loads((ROOT / "claude/inventory.json").read_text(encoding="utf-8"))
+        names = [(e.get("id") or e["name"]).split("@")[0] for k in ("plugins", "skills", "mcp_servers") for e in inventory[k]]
+        names += ["vscode-settings", "video_setup"]
+        for doc in ("claude/INSTALL.md", "README.md", "INVENTAIRE.md"):
+            text = (ROOT / doc).read_text(encoding="utf-8").lower()
+            missing = [n for n in names if n.lower() not in text]
+            self.assertEqual(missing, [], doc)
+
+
 if __name__ == "__main__":
     unittest.main()

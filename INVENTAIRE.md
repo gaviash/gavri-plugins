@@ -1,51 +1,54 @@
-# Mes ensembles sauvegardés
+# Inventaire Claude Code
 
-Une ligne par ensemble installé. Les sous-skills d’un même outil et ses copies locale/plugin sont regroupés.
+Une ligne par outil, classée par base. Les versions, sources et commandes sont dans [claude/inventory.json](claude/inventory.json) ; l'installation suit [claude/INSTALL.md](claude/INSTALL.md).
 
-## Bundles ajoutés
+## Socle commun (toujours installé)
 
-| Ensemble | À quoi il sert | Référence |
+| Outil | Niveau | À quoi il sert |
 | --- | --- | --- |
-| **HyperFrames** | Création vidéo et animation : promos, vidéos explicatives, sous-titres, musique, Figma et présentations. | [Fichiers](plugins/personal-skills/skills/hyperframes/SKILL.md) |
-| **Humanizer** | Réécriture naturelle en conservant le sens et les faits. | [Fichiers](plugins/humanizer/skills/humanizer/SKILL.md) |
-| **REA — Reverse Engineer Anything** | Reverse engineering ; skill et déclaration du serveur MCP REA. | [Fichiers](plugins/personal-skills/skills/reverse-engineer-anything/SKILL.md) |
-| **Watch / Claude Video** | Analyse de vidéos à partir des images et de la transcription. | [Fichiers](vendor/plugins/claude-video/watch/0.3.2) |
-| **Ponytail** | Développement minimal, revue de code, audit et suivi de la dette. | [Fichiers](vendor/plugins/ponytail/ponytail/5.3.2) |
+| **Humanizer** (plugin) | cœur | Réécrire un texte qui sonne IA sans changer le sens. |
+| **session-band** (mod) | cœur | Bandeau au-dessus du prompt : tour, vitesse, coût, compte à rebours du cache, contexte. Patch local pour afficher cache-warm. |
+| **cc-plugin-you-should-know** (mod intégré) | cœur | Note sous le prompt quand un agent annexe repère un oubli. |
+| **handoff** (mod maison) | cœur | `/handoff` rédige le contexte à coller dans une nouvelle session. |
+| **cache-warm** (mod maison) | cœur | `/warm 3h` garde le cache du prompt chaud pendant une pause, `/warm off` l'arrête. |
+| **i-have-adhd** (skill et hook) | cœur | Réponses pour un lecteur TDAH, chargées à chaque session par le hook `SessionStart`. |
+| **find-skills** | cœur | Chercher et installer un skill. |
+| **Réglages VS Code** (`vscode-settings`) | cœur | Réglages de l'extension Claude Code, seulement si VS Code est installé. |
+| **excalidraw-diagram-generator** | option | Diagrammes Excalidraw. |
 
-## Autres outils
+## Base code
 
-| Ensemble | À quoi il sert | Référence |
+| Outil | Niveau | À quoi il sert |
 | --- | --- | --- |
-| **Instagram Reels** (option vidéo, veille) | CLI `reels` et son skill, faits maison : recherche de Reels publics par mot-clé ou hashtag (vues, mots-clés associés), tendances, détails et audio, likes, commentaires et date via `--enrich ytdlp`, téléchargement MP4 via yt-dlp. Sans compte, cookie ni proxy. Sorties compactes (~30 fois moins de tokens). Code 5 = Instagram refuse, arrêter. | [Dépôt](https://github.com/gaviash/instagram-reels-cli) · [guide](https://github.com/gaviash/instagram-reels-cli/blob/main/docs/GUIDE.md) |
-| **Blender Agent Studio** (option vidéo, objets) | Skill Blender sans fenêtre d’ifbars, choisi pour modéliser un objet seul : contrat, pièces tournées (`lathe_mesh.py`), preuves en 6 vues, contrôle technique, textures Poly Haven. 2e au benchmark des objets (7,3/10), deux fois moins cher que kiln. Routeur `blender-agent-studio` (chargé par Claude si besoin), 12 spécialistes lus par chemin. | [Source](https://github.com/ifbars/blender-agent-studio) · [installeur](scripts/install_ifbars_blender_skills.py) |
-| **Scenario Blender Skills** (option vidéo) | 15 skills Blender sans fenêtre de Scenario : protocole d’expert (blockout → détail, mesurer, corriger), hard-surface, matières, UV, lumière. 1er au benchmark du chalet. Point d’entrée `scenario-blender-expert` (chargé par Claude si besoin), spécialistes manuels. | [Source](https://github.com/scenario-labs/skills/tree/main/skills/dcc/blender) · [installeur](scripts/install_scenario_blender_skills.py) |
-| **Blender Agent Skills** (option) | 28 skills Blender sans fenêtre d’EL4CTEO : export glTF vérifié, LOD, retopo/UV, baking, rig, contrôle qualité. Point d’entrée `blender-core` (chargé par Claude si besoin), spécialistes manuels. | [Source](https://github.com/EL4CTEO/blender-skills) · [installeur](scripts/install_blender_agent_skills.py) |
-| **Find Skills** | Recherche de skills à installer. | [Fichiers](plugins/personal-skills/skills/find-skills/SKILL.md) |
-| **GitHub** | Accès aux dépôts, issues et pull requests. | [Fichiers](vendor/plugins/openai-curated-remote/github/0.1.12-5f7cd798dc99) |
-| **Mermaid Chart** | Création, validation et affichage de diagrammes Mermaid. | [Fichiers](vendor/plugins/openai-curated-remote/app-696609ce0304819185fafa6a660e0f1e/2.0.0) |
-| **PDF** | Lecture, création, rendu et vérification de PDF. | [Fichiers](plugins/personal-skills/skills/pdf/SKILL.md) |
-| **Playwright** | Automatisation du navigateur depuis le terminal. | [Fichiers](plugins/personal-skills/skills/playwright/SKILL.md) |
-| **reverse-any-video** | Skill personnel sauvegardé. | [Fichiers](plugins/personal-skills/skills/reverse-any-video/SKILL.md) |
-| **style-sampling** | Skill personnel sauvegardé. | [Fichiers](plugins/personal-skills/skills/style-sampling/SKILL.md) |
-| **vitrine-premium** | Site vitrine ou landing premium très animé, de la V1 à la livraison. Manuel : `/vitrine-premium`. | [Fichiers](plugins/personal-skills/skills/vitrine-premium/SKILL.md) |
+| **Superpowers** (plugin) | cœur | Méthode : brainstorming, plans, TDD, débogage, revue. |
+| **Ponytail** (plugin) | cœur | Plus petit changement complet, revue, audit, dette ; règle valeur/coût ajoutée par patch, carte du code coupée (`PONYTAIL_MAP=0`). |
+| **frontend-design** (plugin) | cœur | Direction visuelle des interfaces. |
+| **impeccable** | cœur | Design, critique et finition d'interfaces (UX, accessibilité, typo, motion). |
+| **playwright** (CLI) | cœur | Piloter un navigateur depuis le terminal, sans écran. |
+| **improve-codebase-architecture** (avec codebase-design, domain-modeling et grilling) | cœur | `/improve-codebase-architecture` : modules creux, couplages, zones difficiles à tester, rapport HTML. domain-modeling est manuel. |
+| **create-verification-skill** · **maintain-verification-skill** | cœur | Créer puis entretenir un skill `verify-<app>` par projet (pstack). Manuels. |
+| **statechart** | cœur | Vérifier une logique d'états avec TLA+/TLC et tracer le diagramme Mermaid (pstack). |
+| **correct** | cœur | Rendre impossible une erreur corrigée par l'utilisateur (pstack). |
+| **show-me-your-work** | cœur | `/show-me-your-work` : journal de décisions, puis présentation du travail (pstack). |
+| **security-audit** | option | Audit de sécurité de Cloudflare. |
+| **reverse-engineer-anything** et **MCP REA** | option | Rétro-ingénierie (Ghidra, JDK, JADX) ; MCP coupé par défaut, activé à la demande. |
+| **vitrine-premium** (maison) | option | `/vitrine-premium` : site vitrine ou landing très animé dès la V1. |
 
-HyperFrames comprend tous ses workflows vidéo et ses modules techniques. REA regroupe le skill et le MCP. Watch et Ponytail incluent leurs propres sous-skills. Le détail de chaque fichier et les versions restent dans l’[inventaire technique](config/inventory.json).
+## Base video (montage vidéo)
 
-## Installation depuis ce dépôt
+| Outil | Niveau | À quoi il sert |
+| --- | --- | --- |
+| **HyperFrames** (plugin) | cœur | Faire des vidéos en HTML : spots, lancements, explainers, sous-titres, musique, rendu. Avec whisper.cpp multilingue, sources de sons de Gavri et guides [studio-films](claude/references/studio-films/README.md) et [spots-1600](claude/references/spots-1600/README.md) ([HYPERFRAMES.md](claude/HYPERFRAMES.md)). |
+| **Watch** (plugin) | cœur | Regarder une vidéo (URL ou fichier) : images et transcription. |
+| **cartoon-3d-short** (maison) | option | Shorts cartoon : personnages 2D dans un monde 3D, three.js et Remotion, voix Fish Audio. |
+| **instagram-reels** (maison) | option | Veille Instagram sans compte : CLI `reels` et son skill (recherche, tendances, téléchargement). |
+| **blender-agent-studio** (option `ifbars-blender-agent-studio`) | option | Blender sans fenêtre pour modéliser un objet seul. |
+| **scenario-blender-skills** | option | Blender sans fenêtre pour une scène ou de l'architecture (`scenario-blender-expert`). |
+| **blender-agent-skills** | option | Blender sans fenêtre pour l'export glTF, les LOD, l'UV, le baking et le rig (`blender-core`). |
+| **video_setup** | option | Décisions vidéo de Gavri, mémoire, films livrés, projet Remotion, clé Fish Audio sur le Drive. |
 
-Le catalogue distribue les skills personnels dans deux packages : **Humanizer** et **Gavri — Skills personnels**. Ce sont les packages d’installation ; les ensembles ci-dessus décrivent les outils qu’ils contiennent ou dont les fichiers sont sauvegardés.
+Les trois options Blender demandent Blender 5.3.1. Chacune n'expose qu'un point d'entrée au modèle ; ses spécialistes sont lus par chemin.
 
-Voir le [guide d’installation et de restauration](README.md). Les connexions aux services ne sont pas sauvegardées.
+## Retirés
 
-## Configuration et maintenance incluses
-
-- [Configuration Windows](config/windows/.codex/config.toml) et [version portable](config/portable/config.toml).
-- [Instructions, règles et état Ponytail](config/windows/.codex) ; [sources des skills](config/windows/.agents/.skill-lock.json).
-- [Scripts d’export et de mise à jour](scripts), [tests](tests) et [automatisations GitHub](.github/workflows).
-- [Consignes de maintenance](AGENTS.md) et [catalogue d’installation](.agents/plugins/marketplace.json).
-
-## Actualisation
-
-Cette liste est régénérée à chaque export. La tâche hebdomadaire propose les mises à jour Humanizer ; les autres ensembles sont sauvegardés lors des exports ou d’une maintenance demandée.
-
-Les identifiants, clés, jetons, conversations, historiques, mémoires et dépendances installées sont exclus. La présence d’un ensemble dans la sauvegarde ne garantit pas son activation ni sa compatibilité avec tous les agents.
+MCP Blender, connecteurs claude.ai inutilisés (dont HyperFrames by HeyGen), Apify, PdfCraft, plugin skill-creator, plugin MCP Playwright, skill frontend. Raisons et dates : `removed` dans [claude/inventory.json](claude/inventory.json).
