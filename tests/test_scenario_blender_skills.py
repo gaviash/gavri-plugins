@@ -20,8 +20,9 @@ class ScenarioBlenderInstallTests(unittest.TestCase):
             dest = root / "skills"
             dest.mkdir()
             self.assertEqual(install(root / "src", dest), ["scenario-blender-blockout", ENTRY])
-            for name in (ENTRY, "scenario-blender-blockout"):
-                self.assertIn(FLAG, (dest / name / "SKILL.md").read_text(encoding="utf-8").split("\n---", 1)[0])
+            head = lambda n: (dest / n / "SKILL.md").read_text(encoding="utf-8").split("\n---", 1)[0]
+            self.assertNotIn(FLAG, head(ENTRY))
+            self.assertIn(FLAG, head("scenario-blender-blockout"))
             self.assertIn("Installation locale", (dest / ENTRY / "SKILL.md").read_text(encoding="utf-8"))
             self.assertTrue((dest / ENTRY / "LICENSE").is_file())
             with self.assertRaises(SystemExit):

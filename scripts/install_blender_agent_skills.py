@@ -1,4 +1,4 @@
-"""Installe les 28 skills blender-* d'EL4CTEO/blender-skills en mode manuel (slash uniquement).
+"""Installe les 28 skills blender-* d'EL4CTEO/blender-skills : blender-core visible du modèle, les 27 spécialistes manuels.
 
 Usage : python scripts/install_blender_agent_skills.py <checkout EL4CTEO/blender-skills> [dossier skills]
 Le dossier skills vaut ~/.claude/skills par défaut. Un skill déjà présent n'est pas écrasé.
@@ -9,8 +9,8 @@ from pathlib import Path
 
 FLAG = "disable-model-invocation: true"
 NOTE = (
-    "\n> **Installation locale (gavri-plugins, option) :** les 28 skills `blender-*` sont en "
-    "`disable-model-invocation: true` : seul l'utilisateur les charge par `/nom`. Pour ouvrir un "
+    "\n> **Installation locale (gavri-plugins, option) :** `blender-core` est le seul skill de l'ensemble visible du modèle ; "
+    "les 27 spécialistes `blender-*` sont en `disable-model-invocation: true` (pas de contexte ajouté). Pour ouvrir un "
     "spécialiste de la table ci-dessous, lis directement `~/.claude/skills/<nom>/SKILL.md` (l'outil "
     "Skill refuse de les charger). Blender : `BLENDER_EXE=blender`, sans fenêtre, rendus via `sg render -c`.\n"
 )
@@ -46,9 +46,8 @@ def install(checkout: Path, dest: Path) -> list[str]:
     for skill_md in sources:
         target = dest / skill_md.parent.name
         shutil.copytree(skill_md.parent, target)
-        text = manual_only((target / "SKILL.md").read_text(encoding="utf-8"))
-        if target.name == "blender-core":
-            text = add_note(text)
+        text = (target / "SKILL.md").read_text(encoding="utf-8")
+        text = add_note(text) if target.name == "blender-core" else manual_only(text)
         (target / "SKILL.md").write_text(text, encoding="utf-8")
         done.append(target.name)
     shutil.copy(checkout / "LICENSE", dest / "blender-core" / "LICENSE")
@@ -60,4 +59,4 @@ if __name__ == "__main__":
         raise SystemExit(__doc__)
     dest = Path(sys.argv[2]) if len(sys.argv) == 3 else Path.home() / ".claude/skills"
     names = install(Path(sys.argv[1]), dest)
-    print(f"{len(names)} skills installés dans {dest} (manuels, /blender-core pour commencer)")
+    print(f"{len(names)} skills installés dans {dest} (blender-core visible, spécialistes manuels)")

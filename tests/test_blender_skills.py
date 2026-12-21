@@ -17,9 +17,9 @@ class BlenderSkillsInstallTests(unittest.TestCase):
             dest = root / "skills"
             dest.mkdir()
             self.assertEqual(install(root / "src", dest), ["blender-core", "blender-rendering"])
-            for name in ("blender-core", "blender-rendering"):
-                text = (dest / name / "SKILL.md").read_text(encoding="utf-8")
-                self.assertIn(FLAG, text.split("\n---", 1)[0])
+            head = lambda n: (dest / n / "SKILL.md").read_text(encoding="utf-8").split("\n---", 1)[0]
+            self.assertNotIn(FLAG, head("blender-core"))
+            self.assertIn(FLAG, head("blender-rendering"))
             self.assertIn("Installation locale", (dest / "blender-core/SKILL.md").read_text(encoding="utf-8"))
             self.assertTrue((dest / "blender-core/LICENSE").is_file())
             with self.assertRaises(SystemExit):
