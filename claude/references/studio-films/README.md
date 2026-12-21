@@ -38,7 +38,7 @@ HyperFrames est un vrai outil de motion design et de montage, pas seulement d'as
 | Besoin | Outil | Remarque |
 |---|---|---|
 | Motion design, interfaces, typo, transitions, montage | HyperFrames (HTML, GSAP, canvas) | couche principale |
-| Objet ou décor qui doit faire réel (~80 % de la 3D) | **Blender** (EEVEE sur GPU, piloté en Python, `blender -b`) | scène procédurale + textures CC0 |
+| Objet ou décor qui doit faire réel (~80 % de la 3D) | **Blender** (EEVEE sur GPU, piloté en Python, `blender -b`) | scène procédurale + textures CC0 ; skill : objet seul `blender-agent-studio`, scène `scenario-blender-expert` |
 | Petite 3D simple ou pilotée par la timeline | three.js dans HyperFrames | rendu pur fonction du temps |
 | Génératif (particules, réseaux, champs) | canvas 2D ou WebGL dans HyperFrames | graine fixe, `render(t)` pur |
 | Compositing, effets image, raccords, mesures | Python : NumPy, OpenCV, Pillow, SciPy | venv du projet via `uv` |
