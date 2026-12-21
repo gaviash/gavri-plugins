@@ -16,6 +16,7 @@ Une ligne par ensemble installé. Les sous-skills d’un même outil et ses copi
 
 | Ensemble | À quoi il sert | Référence |
 | --- | --- | --- |
+| **Scenario Blender Skills** (option vidéo) | 15 skills Blender sans fenêtre de Scenario : protocole d’expert (blockout → détail, mesurer, corriger), hard-surface, matières, UV, lumière. 1er au benchmark du chalet. Manuels : `/scenario-blender-expert`. | [Source](https://github.com/scenario-labs/skills/tree/main/skills/dcc/blender) · [installeur](scripts/install_scenario_blender_skills.py) |
 | **Blender Agent Skills** (option) | 28 skills Blender sans fenêtre d’EL4CTEO : export glTF vérifié, LOD, retopo/UV, baking, rig, contrôle qualité. Manuels : `/blender-core`. | [Source](https://github.com/EL4CTEO/blender-skills) · [installeur](scripts/install_blender_agent_skills.py) |
 | **Find Skills** | Recherche de skills à installer. | [Fichiers](plugins/personal-skills/skills/find-skills/SKILL.md) |
 | **GitHub** | Accès aux dépôts, issues et pull requests. | [Fichiers](vendor/plugins/openai-curated-remote/github/0.1.12-5f7cd798dc99) |
