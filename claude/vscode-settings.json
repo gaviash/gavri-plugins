@@ -1,6 +1,13 @@
 {
   "claudeCode.preferredLocation": "panel",
-  "claudeCode.useTerminal": true,
   "claudeCode.hideOnboarding": true,
-  "claudeCode.allowDangerouslySkipPermissions": true
+  "claudeCode.allowDangerouslySkipPermissions": true,
+  "claudeCode.newLook": true,
+  "claudeCode.initialPermissionMode": "bypassPermissions",
+  "claudeCode.promptSuggestions": false,
+  "claudeCode.attachSelection": false,
+  "claudeCode.attachOpenFile": false,
+  "claudeCode.contextUsageThreshold": 0,
+  "claudeCode.scrollToBottomOnSend": false,
+  "claudeCode.enableNewConversationShortcut": true
 }

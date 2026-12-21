@@ -11,7 +11,7 @@ class BasesTests(unittest.TestCase):
         inventory = json.loads((ROOT / "claude/inventory.json").read_text(encoding="utf-8"))
         bases = {key for key in inventory["bases"] if key != "how_to_add"}
         self.assertIn("commun", bases)
-        entries = [e for k in ("plugins", "skills", "mcp_servers", "user_hooks") for e in inventory[k]] + [inventory["video_setup"]]
+        entries = [e for k in ("plugins", "skills", "mcp_servers", "user_hooks") for e in inventory[k]] + [inventory["video_setup"], inventory["vscode_settings"]]
         used = set()
         for entry in entries:
             self.assertIn(entry.get("base"), bases, entry)

@@ -9,6 +9,7 @@
     "how_to_add": "To add a base: add a key here (short id, label, purpose), set \"base\" to that id on each entry it owns, with \"tier\": \"core\" (always installed with the base) or \"optional\" (offered), list it in INSTALL.md (section Bases), mirror it in config/bases.json on the main branch for Codex, and run python -m unittest discover -s tests. An entry belongs to exactly one base; a tool every base needs goes in commun."
   },
   "settings_file": "claude/settings.json -> ~/.claude/settings.json",
+  "vscode_settings": {"name": "vscode-settings", "base": "commun", "tier": "core", "path": "claude/vscode-settings.json", "when": "only if VS Code is installed (its user settings folder exists or `code --version` runs); otherwise skip without error", "target": "VS Code user settings.json: %APPDATA%\\Code\\User (Windows), ~/.config/Code/User (Linux), ~/Library/Application Support/Code/User (macOS)", "note": "Claude Code extension settings only (claudeCode.*), exported from Gavri's PC on 2026-12-21. Merge key by key without touching other keys; the file is JSONC, back it up first."},
   "marketplaces": [
     { "name": "claude-plugins-official", "repo": "anthropics/claude-plugins-official", "note": "built in, no need to add" },
     { "name": "ponytail", "repo": "DietrichGebert/ponytail" },
