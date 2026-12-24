@@ -27,7 +27,7 @@ Une ligne par outil, classée par base. Les versions, sources et commandes sont 
 | **playwright** (CLI) | cœur | Piloter un navigateur depuis le terminal, sans écran. |
 | **improve-codebase-architecture** (avec codebase-design, domain-modeling et grilling) | cœur | `/improve-codebase-architecture` : modules creux, couplages, zones difficiles à tester, rapport HTML. domain-modeling est manuel. |
 | **create-verification-skill** · **maintain-verification-skill** | cœur | Créer puis entretenir un skill `verify-<app>` par projet (pstack). Manuels. |
-| **statechart** | cœur | Vérifier une logique d'états avec TLA+/TLC et tracer le diagramme Mermaid (pstack). |
+| **statechart** | cœur | Vérifier une logique d'états avec TLA+/TLC et présenter le diagramme sur un artifact Claude (slides), ou en Mermaid à défaut (pstack). |
 | **correct** | cœur | Rendre impossible une erreur corrigée par l'utilisateur (pstack). |
 | **show-me-your-work** | cœur | `/show-me-your-work` : journal de décisions, puis présentation du travail (pstack). |
 | **security-audit** | option | Audit de sécurité de Cloudflare. **Manuel** : seul `/security-audit` le lance. |

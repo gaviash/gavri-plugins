@@ -75,7 +75,17 @@ Aim for 20 arrows or fewer. First coarsen `state()` labels. Merge values that be
 
 ## Show the chart
 
-Show `chart.mmd` for TLA+, or `lemmas.mmd` first with `proof.mmd` as an optional drill-down for Lean 4, as `mermaid` code blocks.
+Show `chart.mmd` for TLA+, or `lemmas.mmd` first with `proof.mmd` as an optional drill-down for Lean 4, on a Claude artifact. Do not paste the Mermaid text into the reply in its place.
+
+### Put it on a Claude artifact
+
+- Make one deck from the account's Slides type: call the `claude-artifacts` server's `guide` tool with intent `slides`, then follow it.
+- Slide 1 is the state machine, large enough to read, with the same states, arrows, and marks as the chart.
+- Next to it, add two or three slides, in the operator's language and plain words, that explain what the chart leaves unclear: the bug path step by step, before and after the fix, or how a hard-to-follow part works. Skip them when the chart explains itself.
+- State only what `report.md` or the code shows. Put details in the speaker notes.
+- Look at the slides before you hand them off, and say so if you could not.
+- When the model changes later in the same task, update the same artifact instead of making a new one.
+- If the artifact tools are missing or fail, say so and show the chart as a `mermaid` code block.
 
 For TLA+, the chart budget is 500 states counted by TLC on the config as written. Above 500 states, the command draws only bug paths and writes no `chart.mmd` when no rule breaks. It still checks each rule, and `report.md` gives the state count and each bug path. Shrink the model to draw the whole graph.
 
@@ -83,7 +93,7 @@ Render charts with Pele per `references/render.md` when the operator asks for an
 
 ## Hand off
 
-Give the operator each chart, its Mermaid text, and the command to regenerate the files into a new `--out` folder.
+Give the operator the artifact link first, then the paths of the `.mmd` files and the command to regenerate the files into a new `--out` folder.
 
 - For TLA+, add one line per bug with the rule, the operator's sentence for that rule, and the numbered path from `report.md`. State what the model leaves out and any steps hidden by `--view`.
 - For Lean 4, lead with the plain-English lemma chart `lemmas.mmd` and include `proof.mmd` as an optional drill-down. List each unproven path and the exit verdict from `report.md`, and note any supporting lemmas hidden by `--view`.
