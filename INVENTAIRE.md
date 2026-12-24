@@ -30,7 +30,7 @@ Une ligne par outil, classée par base. Les versions, sources et commandes sont 
 | **statechart** | cœur | Vérifier une logique d'états avec TLA+/TLC et tracer le diagramme Mermaid (pstack). |
 | **correct** | cœur | Rendre impossible une erreur corrigée par l'utilisateur (pstack). |
 | **show-me-your-work** | cœur | `/show-me-your-work` : journal de décisions, puis présentation du travail (pstack). |
-| **security-audit** | option | Audit de sécurité de Cloudflare. |
+| **security-audit** | option | Audit de sécurité de Cloudflare. **Manuel** : seul `/security-audit` le lance. |
 | **reverse-engineer-anything** et **MCP REA** | option | Rétro-ingénierie (Ghidra, JDK, JADX) ; skill manuel (`/reverse-engineer-anything`) ; MCP coupé par défaut, activé à la demande. |
 | **vitrine-premium** (maison) | option | `/vitrine-premium` : site vitrine ou landing très animé dès la V1. |
 

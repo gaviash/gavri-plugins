@@ -35,7 +35,7 @@ On choisit une ou plusieurs bases. Le socle `commun` s'installe toujours. Le cœ
 
 ## Règles
 
-- Les skills faits maison sont **manuels** (`disable-model-invocation: true`) : seul `/<nom>` les lance.
+- Les skills faits maison sont **manuels** (`disable-model-invocation: true`) : seul `/<nom>` les lance. `security-audit` et `reverse-engineer-anything` le sont aussi.
 - Un outil retiré par l'utilisateur est supprimé du dépôt et ajouté à `removed` ; un outil seulement absent d'une machine reste une option.
 - Jamais de co-auteur Claude dans les commits ni dans les PR.
 - La maintenance de cette branche est décrite dans [AGENTS.md](AGENTS.md).
