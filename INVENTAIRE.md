@@ -31,7 +31,7 @@ Une ligne par outil, classée par base. Les versions, sources et commandes sont 
 | **correct** | cœur | Rendre impossible une erreur corrigée par l'utilisateur (pstack). |
 | **show-me-your-work** | cœur | `/show-me-your-work` : journal de décisions, puis présentation du travail (pstack). |
 | **security-audit** | option | Audit de sécurité de Cloudflare. |
-| **reverse-engineer-anything** et **MCP REA** | option | Rétro-ingénierie (Ghidra, JDK, JADX) ; MCP coupé par défaut, activé à la demande. |
+| **reverse-engineer-anything** et **MCP REA** | option | Rétro-ingénierie (Ghidra, JDK, JADX) ; skill manuel (`/reverse-engineer-anything`) ; MCP coupé par défaut, activé à la demande. |
 | **vitrine-premium** (maison) | option | `/vitrine-premium` : site vitrine ou landing très animé dès la V1. |
 
 ## Base video (montage vidéo)
