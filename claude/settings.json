@@ -62,6 +62,9 @@
       }
     }
   },
+  "skillOverrides": {
+    "anthropic-skills:android-widget-builder": "user-invocable-only"
+  },
   "language": "French",
   "effortLevel": "high",
   "autoUpdatesChannel": "latest",

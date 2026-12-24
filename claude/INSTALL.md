@@ -24,7 +24,7 @@ Dans les étapes ci-dessous, « chaque entrée » veut dire chaque entrée du c�
 ## Étapes
 
 1. **Dépendances système** : installer chaque entrée de `system_dependencies` absente de la machine et dont un élément retenu a besoin (cœur des bases choisies, options choisies) (`winget`, `npm`). Vérifier les SHA-256 indiqués avant d'extraire Ghidra et le JAR JADX.
-2. **Réglages** : fusionner [settings.json](settings.json) dans `~/.claude/settings.json`, sans écraser les clés déjà présentes sur la machine cible. Ce fichier déclare les marketplaces (`extraKnownMarketplaces`) et active les plugins (`enabledPlugins`) : n'y garder que les plugins installés (cœur des bases choisies et options retenues) et, dans `extraKnownMarketplaces`, seulement les marketplaces de ces plugins. Les clés `env` et `hooks` suivent la même règle : `PONYTAIL_MAP` seulement avec ponytail.
+2. **Réglages** : fusionner [settings.json](settings.json) dans `~/.claude/settings.json`, sans écraser les clés déjà présentes sur la machine cible. Ce fichier déclare les marketplaces (`extraKnownMarketplaces`) et active les plugins (`enabledPlugins`) : n'y garder que les plugins installés (cœur des bases choisies et options retenues) et, dans `extraKnownMarketplaces`, seulement les marketplaces de ces plugins. Les clés `env` et `hooks` suivent la même règle : `PONYTAIL_MAP` seulement avec ponytail. `skillOverrides` passe en manuel (`user-invocable-only`) des skills synchronisés depuis claude.ai, dont le `SKILL.md` est réécrit à chaque synchronisation : `android-widget-builder` (décision de Gavri, 2026-12-24).
 3. **Marketplaces et plugins** :
    ```bash
    claude plugin marketplace add <repo>          # seulement les marketplaces des plugins installés (sauf claude-plugins-official)
